@@ -1,15 +1,28 @@
-# P12S 熱質學Ⅰ V1.0.14
+# Angulus V1.4.08
 
-中央配對：TH 先、DPS 後；先找未占用且相反 Buff 的同類職能（坦補對坦補、DPS 對 DPS），無符合者才跨類；同一優先級內依 MT D→C→B→A、ST A→B→C→D。初始職能分流不變。保留第二次火點名及 AC/BD 教學題庫限制。原始 MT/D2 固定案例仍有 D3/D4 與圖解差異。
+本版以前台 V1.4.07 為基礎，整合 Discord 通知稽核、漏單檢測與安全補發。原 V1.4.07 僅調整網站排版：手機版店舖資訊與商品卡、桌面版橫跨兩欄卡片、深藍色頁尾。
 
-部署：將 index.html、style.css、config.js、engine.js、game.js 上傳 GitHub Pages 根目錄，或直接開啟 standalone.html。執行 node test.js 測試。
+- `styles.css`：新增 V1.4.07 樣式規則至檔案結尾。
+- `index.html`、`orders.html`：版本號與快取參數更新為 1.4.06。
+- `script.js`、`config.js`、`Code.gs` 和試算表均不變。
+- 商品標籤仍由 Google 試算表「商品價格表」管理。
 
-# P12S 熱質學Ⅰ V1.0.13
+部署：直接覆蓋 GitHub Pages 的 `styles.css`、`index.html`、`orders.html`，無須重新部署 Google Apps Script。
 
-中央配對：TH 先、DPS 後，各依 MT 組 D→C→B→A、ST 組 A→B→C→D，找第一個未占用且相反 Buff 的位置。取消 V1.0.12 強制 TH A/D、DPS B/C 的限制。不回溯，不按配對者組別優先。
+---
 
-保留既有第二次火點名 1TH+1D 且 AC/BD 均須合法的教學題庫限制；96 初始組合、192 分支。不是官方完整題庫。原圖固定案例恢復 MT/D2 預備火、D1/H2 風；按方向規則 D3→B、D4→A，仍與原圖不同。
+# Angulus V1.4.05
 
-回報圖推定 ST/D3 預備火、H1/D2 風：D2→A 配 D4；若依圖中 H1→C、H2→D 為已占位，D1→B、D2→A。現行完整方向規則則 H1→C、H2→B、D1→D、D2→A，H2 的優先規則尚待確認。NPC 仍預先計算，不因玩家走位改變路線。
+以 V1.4.04 為基礎的裝備同步容錯、顯示文字與客人提示修正版。
 
-其餘地圖、顯示、操作、NPC 延遲、時間軸及教學估值不變。執行 node test.js 測試。單檔可直接開啟；部署請覆蓋 index.html、style.css、config.js、engine.js、game.js。
+- 裝備訂製清單採逐筆檢查，格式錯誤、重複方案及無效固定售價僅隱藏該方案；一般商品繼續販售。
+- 無 `equipment` 清單時，裝備只保留「其他」自由委託；不會將舊固定價資料當作有效價格。
+- 裝備新增名稱（例如「新套裝（780/7.5）」）顯示成「新套裝」／「品級 780・7.5」；原始完整名稱用於核價與訂單資料。
+- 新加入固定價套裝的提示不再出現雙重括號；待報價方案的說明不再被附在項目名稱上。
+- Code.gs 委託查詢與其他顧客可見訊息改為店主口吻。
+- 既有訂單不會因此回溯修改；已存入試算表的舊項目名稱仍保持歷史紀錄。
+
+## 部署
+
+詳閱《部署與維護教學.md》：更新 `Code.gs` 後發布新的 Apps Script 網頁應用程式版本，再將 `script.js`、`index.html`、`orders.html` 上傳 GitHub Pages。
+不必執行任何初始化函式，不須改動試算表或額外改 `config.js`。
