@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.22（A 款短桿羽毛筆於全站使用位置統一）**
+**目前封包：V1.4.25（載入場景 CSS 整理與共用羽毛筆素材）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -15,6 +15,7 @@
 | `script.js` | 商品同步、前端購物與委託操作 |
 | `config.js` | 店舖前端設定與 Apps Script 端點配置 |
 | `assets/jobs/` | 33 張 FF14 職業圖示 |
+| `assets/angulus-quill.svg` | 首頁與查單頁共用的 A 款短桿羽毛筆 |
 | `google-apps-script/Code.gs` | 接單、目錄及 Discord 相關後端入口 |
 | `google-apps-script/DiscordNotificationV1408.gs` | Discord 發送稽核、漏單檢測及有限重試 |
 | `google-apps-script/CatalogAutoId.gs` | 商品目錄編號輔助程式 |
@@ -23,18 +24,49 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.22 正確部署方法（優先閱讀）
+## 二、目前 V1.4.25 正確部署方法（優先閱讀）
+
+**V1.4.25 新增素材：`assets/angulus-quill.svg`，必須一併上傳 GitHub Pages，否則三個羽毛筆位置將無法顯示。**
+
 
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
 1. 先備份 GitHub Pages 目前的 `index.html`、`orders.html`、`script.js`、`styles.css`。
-2. 取本 ZIP 的 `index.html`、`orders.html`、`script.js`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔。
+2. 取本 ZIP 的 `index.html`、`orders.html`、`script.js`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔；一併新增 `assets/angulus-quill.svg`（不可遺漏）。
 3. GitHub Pages 部署完成後，使用無痕視窗或強制重新整理測試。
 4. 驗證商品載入動畫、裝備訂製等待畫面及商品實際同步結果。
 
 本版本保留已精簡的 `config.js`、訂單查詢頁、後端與原有訂單、報價及結算邏輯。整包上傳前，若線上版本有自訂變更，請先合併差異。
 
 
+
+
+### V1.4.25｜B1～B6 載入場景樣式與共用美術整理
+- B1：將 V1.4.10～V1.4.23 分散的商品載入場景 CSS 整合成一段現行規則；保留商品進場/淡出、帳簿打勾、微光時間軸。
+- B2：刪除已被 SVG 商品取代的茶罐、寶藥、茶點、包裹等舊 CSS 方塊背景、邊框與偽元素。
+- B3：把商品載入畫面的 860／760／720／520px 響應式規則集中管理。
+- B4：新增 `assets/angulus-quill.svg` 作為 A 款短桿羽毛筆單一素材；首頁帳簿、查詢頁標題與查詢等待狀態共用，未更動動畫時序。
+- B5：清除已無必要的 `!important` 圖像覆寫，保留行動版、減少動態設定中必要的優先權。
+- B6：調整 `index.html` 與 `orders.html` 的標記換行，僅加入不影響內容的標籤間空白；不更動 HTML 結構或表單欄位。
+- **新增部署檔**：除 `index.html`、`orders.html`、`script.js`、`styles.css` 外，務必一併上傳 `assets/angulus-quill.svg`。
+- 本版未改 `config.js`、`order-lookup.js` 或六個 Apps Script 後端檔案，無須 GAS 重新部署。
+
+### V1.4.24｜CSS 舊版殘留清理（A1～A3、A5）
+
+- 刪除沒有被現行 HTML、`script.js`、`order-lookup.js` 使用的 `catalog-tick` 關鍵影格（A1）。
+- 刪除舊版首頁 `.hero*` 相關規則（包含 `.hero-copy`、`.hero-photo`、`.hero-actions` 等）（A2）。
+- 刪除不再使用的 `.product-media` 商品圖片區規則（A3）。
+- 刪除 `.catalog-counter-bottle.bottle-two` 舊藥瓶樣式（A5）。
+- 原本共用的多選擇器僅移除廢棄項目，保留 `.steps span`、`.brand-icon`、`.flourish`、`.pin`、`.commission-image` 等仍可能影響目前外觀的規則。
+- 未動 A4 舊裝備樣式，未進行 B1～B5 CSS 重構；不改動前後端邏輯、Discord 通知或商品資料。
+- 網站部署僅須更新 `index.html`、`orders.html`、`styles.css`；不用重新部署 Apps Script。
+
+### V1.4.23｜帳簿筆尖位置與平板流程文字修正
+
+- `styles.css`：帳簿羽毛筆 `.catalog-ledger-quill` 的 `top` 由 `-24px` 調整為 `-30px`，不修改羽毛筆尺寸、勾選動畫或 2.1 秒書寫節奏。
+- 在 761～1000px 寬度，將訂購流程卡片左右內距調整為 `8px`，改善「選擇商品與數量」斷字；保留 `text-wrap: balance`。
+- `index.html`、`orders.html` 的版本、頁尾版本及資源快取參數同步更新到 `1.4.23`。
+- 本次只需更新 GitHub Pages 的 `index.html`、`orders.html`、`styles.css`；無須重新部署 Google Apps Script。
 
 ### V1.4.22｜全站羽毛筆圖樣統一
 

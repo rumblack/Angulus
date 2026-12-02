@@ -139,24 +139,6 @@ img {
   display: none;
 }
 
-.hero {
-  color: white;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(140deg,transparent,transparent 120px,#ffffff06 121px,#ffffff06 122px);
-  pointer-events: none;
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 1;
-}
 
 .eyebrow {
   font: 600 15px "Cormorant Garamond",serif;
@@ -164,26 +146,6 @@ img {
   color: #e1c28e;
 }
 
-.hero h1 em {
-  font-style: normal;
-  color: #ffe6b6;
-}
-
-.hero-english {
-  font: italic 21px "Cormorant Garamond",serif;
-  letter-spacing: .06em;
-  color: #e0c28d;
-}
-
-.hero-copy>p:not(.hero-english) {
-  letter-spacing: .07em;
-  color: #eaf2f6;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-}
 
 .btn {
   border: 0;
@@ -214,28 +176,6 @@ img {
   border: 1px solid #c7aa72;
 }
 
-.hero-photo {
-  position: relative;
-  min-height: 360px;
-  align-self: stretch;
-  overflow: hidden;
-  border-left: 3px solid #d6b57c;
-  box-shadow: inset 17px 0 24px #071c2866;
-}
-
-.hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero-photo:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg,#0d375260,transparent 45%);
-}
 
 .photo-plaque {
   position: absolute;
@@ -329,20 +269,6 @@ img {
   flex-direction: column;
 }
 
-.product-media {
-  height: 150px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 3px;
-  background: #0b2948;
-}
-
-.product-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .3s;
-}
 
 .product-card:hover img {
   transform: scale(1.05);
@@ -824,9 +750,7 @@ dialog::backdrop {
     font-size: 12px;
   }
 
-  .hero h1 {
-    font-size: 42px;
-  }
+  
 }
 
 @media (max-width:760px) {
@@ -879,23 +803,13 @@ dialog::backdrop {
     padding: 11px;
   }
 
-  .hero-inner {
-    grid-template-columns: 1fr;
-  }
+  
 
-  .hero-copy {
-    padding: 42px 7px 35px;
-  }
+  
 
-  .hero h1 {
-    font-size: clamp(35px,8.5vw,50px);
-  }
+  
 
-  .hero-photo {
-    min-height: 240px;
-    border-left: 0;
-    border-top: 2px solid #d6b57c;
-  }
+  
 
   .content-grid {
     display: flex;
@@ -914,9 +828,7 @@ dialog::backdrop {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  .product-media {
-    height: 125px;
-  }
+  
 
   .right-column {
     margin-top: 5px;
@@ -964,9 +876,7 @@ dialog::backdrop {
     gap: 9px;
   }
 
-  .product-media {
-    height: 105px;
-  }
+  
 
   .product-info {
     padding-left: 2px;
@@ -1001,46 +911,6 @@ dialog::backdrop {
 
 /* V1.3：純文字網站：不載入圖片、不使用影像背景或圖片圖示。保留色彩與 CSS 質感。 */
 
-.hero-inner {
-  grid-template-columns: 1.12fr .88fr;
-  gap: 35px;
-  align-items: center;
-}
-
-.hero-text-panel {
-  margin: 34px 0;
-  background: linear-gradient(140deg,#0a2948,#174974);
-  border: 1px solid #c3a16b;
-  padding: 39px 34px;
-  box-shadow: 0 16px 35px #051a2855;
-  color: #f6eddc;
-}
-
-.hero-text-panel small {
-  font: 700 13px "Cormorant Garamond",serif;
-  color: #d9bd8e;
-  letter-spacing: .17em;
-}
-
-.hero-text-panel h2 {
-  font: 600 27px "Noto Serif TC",serif;
-  line-height: 1.5;
-  margin: 18px 0;
-}
-
-.hero-text-panel p {
-  font-size: 14px;
-  line-height: 2;
-  color: #eee5d7;
-}
-
-.hero-panel-signature {
-  font-family: "Cormorant Garamond",serif;
-  letter-spacing: .16em;
-  border-top: 1px solid #c3a16b;
-  padding-top: 17px;
-  margin-top: 25px;
-}
 
 .text-badge {
   align-self: center;
@@ -1063,7 +933,7 @@ dialog::backdrop {
   padding: 35px 38px;
 }
 
-.steps span,.brand-icon,.flourish,.pin,.hero-photo,.commission-image,.product-media {
+.steps span,.brand-icon,.flourish,.pin,.commission-image {
   display: none !important;
 }
 
@@ -1092,19 +962,11 @@ footer {
 }
 
 @media (max-width:760px) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
+  
 
-  .hero-text-panel {
-    margin: 0 5px 32px;
-    padding: 25px 22px;
-  }
+  
 
-  .hero-copy {
-    padding-bottom: 24px;
-  }
+  
 
   .commission-text {
     padding: 24px 20px;
@@ -1212,47 +1074,11 @@ footer {
 
 /* 歷史樣式: Angulus compact single-column hero; right introduction removed. */
 
-.hero h1 {
-  font-size: clamp(32px,3.25vw,47px);
-  line-height: 1.3;
-}
-
-.hero-copy>p:not(.hero-english) {
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 12px 0;
-}
-
-.hero-actions {
-  margin-top: 16px;
-}
 
 .eyebrow {
   font-size: 12px;
 }
 
-@media (max-width:760px) {
-  .hero-inner {
-    display: block;
-  }
-
-  .hero-copy {
-    padding: 30px 0 32px;
-    max-width: none;
-  }
-
-  .hero h1 {
-    font-size: clamp(31px,7vw,40px);
-  }
-
-  .hero-actions {
-    gap: 9px;
-  }
-
-  .hero-actions .btn {
-    padding: 10px 14px;
-  }
-}
 
 /* 歷史樣式: simple illustrative icons, no image assets */
 
@@ -1655,79 +1481,6 @@ label span:not(:only-child) {
   --layout-paper: #f5e8cf;
 }
 
-.hero {
-  background: radial-gradient(ellipse at 50% 10%,#1b5385 0%,#103b65 54%,#0a2848 100%);
-}
-
-.hero-inner {
-  display: block;
-  min-height: 0;
-  max-width: 1160px;
-}
-
-.hero-copy {
-  max-width: 100%;
-  padding: 32px 12px 38px;
-  text-align: center;
-}
-
-.hero-emblem {
-  width: 39px;
-  height: 39px;
-  margin: 0 auto 12px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #d7b782;
-  border-radius: 50%;
-  color: #e4c995;
-}
-
-.hero-emblem .ui-icon {
-  width: 21px;
-  height: 21px;
-}
-
-.hero .eyebrow {
-  font-size: 12px;
-  letter-spacing: .27em;
-}
-
-.hero h1 {
-  font: 700 clamp(37px,4.8vw,57px)/1.2 "Cormorant Garamond",serif;
-  letter-spacing: .13em;
-  margin: 8px 0 4px;
-  color: #fff5e2;
-  text-shadow: none;
-}
-
-.hero-subtitle {
-  font: 600 18px/1.5 "Noto Serif TC",serif;
-  letter-spacing: .24em;
-  color: #ffe2b5;
-  margin: 0 0 6px;
-}
-
-.hero-english {
-  font-size: 16px;
-  margin: 0 0 8px;
-}
-
-.hero-copy>p:not(.hero-english):not(.hero-subtitle) {
-  margin: 7px auto 0;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.hero-actions {
-  margin: 15px auto 0;
-  justify-content: center;
-  gap: 12px;
-}
-
-.hero-actions .btn {
-  padding: 9px 18px;
-  font-size: 13px;
-}
 
 .marble-area {
   padding: 34px 0 65px;
@@ -2042,21 +1795,13 @@ label span:not(:only-child) {
 }
 
 @media (max-width:760px) {
-  .hero-copy {
-    padding: 28px 8px 32px;
-  }
+  
 
-  .hero .eyebrow {
-    font-size: 11px;
-  }
+  
 
-  .hero h1 {
-    font-size: 42px;
-  }
+  
 
-  .hero-subtitle {
-    font-size: 16px;
-  }
+  
 
   .content-grid {
     display: flex;
@@ -2113,13 +1858,9 @@ label span:not(:only-child) {
     font-size: 18px !important;
   }
 
-  .hero-actions {
-    gap: 8px;
-  }
+  
 
-  .hero-actions .btn {
-    padding: 9px 12px;
-  }
+  
 }
 
 /* 歷史樣式 — remove hero and custom commission section from layout */
@@ -4793,258 +4534,173 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
  .shop-location-detail:nth-of-type(4){flex-basis:100%;justify-content:center;margin-top:4px}
 }
 
-/* V1.4.09 — 先同步商品，再顯示價格；避免載入時舊商品閃現 */
-/* V1.4.10b — 工坊備貨氛圍：純 CSS 場景，不載入過期商品資料 */
-.catalog-loader{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;font-family:'Noto Sans TC',sans-serif;}
-.catalog-loader-card{position:relative;box-sizing:border-box;min-height:208px;padding:22px 26px;border:1px solid #d8c9ae;border-radius:12px;background:linear-gradient(145deg,#fffdf8,#f7f0e5);box-shadow:0 6px 20px rgba(52,42,28,.055);overflow:hidden;}
-.catalog-loader-featured{grid-column:1/-1;min-height:205px;padding:27px 30px;}
-.catalog-loader-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #d5bd92;border-radius:99px;background:#f7efdf;color:#896b3e;font-size:11px;font-weight:700;letter-spacing:.08em;}
-.catalog-loader-kicker::before{content:'✧';color:#b18a50;}
-.catalog-loader-eyebrow{margin:14px 0 6px;color:#94754a;font-size:12px;letter-spacing:.08em;}
-.catalog-loader-copy h3{margin:0 0 10px;font-family:'Noto Serif TC',serif;font-size:29px;line-height:1.35;color:#153b64;}
-.catalog-loader-lead{margin:0;color:#5d513e;line-height:1.9;font-size:14px;max-width:46ch;}
-.catalog-counter-scene{position:relative;display:flex;flex-direction:column;justify-content:end;align-items:center;height:164px;padding:12px 15px 0;border-radius:9px;background:radial-gradient(circle at 50% -35%,#fffdfa 20%,#ebdfcc 100%);border:1px solid #e0cfb1;}
-.catalog-counter-note{position:absolute;top:13px;right:16px;font-size:11px;color:#90784f;letter-spacing:.1em;}
-.catalog-counter-shelves{display:flex;align-items:flex-end;justify-content:center;gap:13px;height:100px;width:100%;}
-.catalog-counter-jar{width:41px;height:52px;border:2px solid #bfaa80;border-radius:8px 8px 6px 6px;background:linear-gradient(100deg,#e9d9b4,#f7ecd3,#cfb98b);position:relative;box-shadow:1px 2px 3px #9e87634a;animation:catalog-place-v1411 2s ease-out both;}
-.catalog-counter-jar::before{content:'';position:absolute;top:-9px;left:-3px;right:-3px;height:10px;background:#8b6846;border-radius:4px;}
-.catalog-counter-jar::after{content:'✧';position:absolute;inset:17px 0 auto;text-align:center;color:#93774e;font-size:15px;}
-.catalog-counter-jar.jar-two{height:45px;animation-delay:.25s}.catalog-counter-jar.jar-three{height:57px;animation-delay:.5s}
-.catalog-counter-bottle{position:relative;width:25px;height:52px;border:2px solid #b39c7a;border-radius:12px 12px 7px 7px;background:linear-gradient(90deg,#b7c9d2,#dceaf0,#8eafbf);animation:catalog-place-v1411 2s ease-out .7s both;}
-.catalog-counter-bottle::before{content:'';position:absolute;top:-15px;left:6px;width:9px;height:15px;background:#7c6955;border-radius:2px 2px 0 0;}
-.catalog-counter-bottle.bottle-two{background:linear-gradient(90deg,#c9b1cd,#ead7ec,#b395c0);animation-delay:1s}
-.catalog-counter-front{display:flex;justify-content:space-between;align-items:center;width:100%;height:28px;margin-top:12px;padding:0 16px;color:#eadbc0;letter-spacing:.17em;font-family:'Cormorant Garamond',serif;font-size:15px;border-radius:3px 3px 7px 7px;}
-.catalog-loader-card-title{display:inline-flex;align-items:center;gap:8px;color:#8b7049;font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:14px;}
-.catalog-loader-card-title::before{content:'';width:18px;height:1px;background:#b99a6b;}
-.catalog-loader-shelf{display:flex;flex-direction:column;justify-content:flex-start;min-height:226px;}
-.catalog-shop-shelf{padding:6px 12px 0;border-radius:6px;background:linear-gradient(0deg,#f2e7d6,#faf5ea);border:1px solid #e5d7c1;}
-.catalog-shop-top,.catalog-shop-bottom{display:flex;align-items:flex-end;justify-content:space-around;gap:12px;height:72px;padding:8px 8px 0;}
-.catalog-shop-bottom{height:54px}.catalog-shop-base{height:7px;background:linear-gradient(#bd9666,#8e6b45);border-bottom:2px solid #715438;border-radius:3px;}
-.catalog-goods{display:block;position:relative;flex:none;animation:catalog-place-v1411 1.45s ease-out both;}
-.goods-tea{width:43px;height:45px;background:linear-gradient(115deg,#d6c39d,#fbebc7,#c4aa7b);border:1px solid #b8a079;border-radius:5px;box-shadow:2px 2px 0 #b99f7540;animation-delay:.12s;}
-.goods-tea::after{content:'茶';position:absolute;top:12px;left:0;right:0;text-align:center;color:#937349;font-family:'Noto Serif TC',serif;font-size:14px;}
-.goods-tea-small{width:32px;height:39px;animation-delay:.8s}.goods-tea-small::after{top:9px;font-size:12px}
-.goods-cookies{width:42px;height:32px;background:linear-gradient(115deg,#edddba,#cfb98e);border:1px solid #b89e77;border-radius:6px;animation-delay:.34s;}
-.goods-cookies::after{content:'✦';position:absolute;inset:4px 0 auto;color:#96784a;text-align:center;}
-.goods-potion{width:24px;height:43px;background:linear-gradient(90deg,#d6b16f,#f9e3a4,#c38c42);border:2px solid #bcaa8f;border-radius:8px 8px 5px 5px;animation-delay:.55s;}
-.goods-potion::before{content:'';position:absolute;left:6px;top:-12px;width:9px;height:11px;background:#8a6a4d;}
-.goods-parcel{width:57px;height:35px;background:linear-gradient(120deg,#e2c89c,#f4dfb8);border:2px solid #b69a6c;border-radius:4px;animation-delay:.95s;}
-.goods-parcel::after{content:'';position:absolute;left:50%;height:100%;border-left:6px solid #9a7750;}
-.catalog-shop-caption{font-size:11px;color:#82745f;text-align:center;margin-top:11px;letter-spacing:.04em;}
-.catalog-book{position:relative;display:flex;flex-direction:column;gap:13px;margin-top:1px;padding:17px 16px 17px 21px;min-height:135px;border:1px solid #d9c49e;border-left:5px solid #b99b6d;background:linear-gradient(110deg,#fffaf0,#f5ebd7);border-radius:3px 8px 8px 3px;box-shadow:3px 4px 0 #e2d3bc;}
-.catalog-book-stamp{position:absolute;right:12px;top:5px;color:#c2a87c;opacity:.6;font-size:23px;}
-.catalog-book-line{display:flex;align-items:center;gap:12px;color:#6b5940;font-size:13px;line-height:1.5;}
-.catalog-book-check{width:13px;height:13px;border:1px solid #bba479;border-radius:2px;background:#fffdf6;position:relative;flex:none;}
-/* V1.4.18：筆與勾選共用同一個 2.1s 循環、相同起點；不再使用 animation-delay。 */
-.catalog-book-check::after{content:'✓';position:absolute;left:-1px;top:-7px;font-size:17px;line-height:1;font-weight:700;color:#58766b;opacity:0;transform:scale(.7);animation:catalog-ledger-check-one-v1418 2.1s linear infinite;}
-.catalog-book-line:nth-of-type(2) .catalog-book-check::after{animation-name:catalog-ledger-check-two-v1418;}
-.catalog-book-line:nth-of-type(3) .catalog-book-check::after{animation-name:catalog-ledger-check-three-v1418;}
-.catalog-loader-seal{display:flex;align-items:center;gap:10px;margin-top:14px;}
-.catalog-loader-seal-ring{width:17px;height:17px;flex:none;border-radius:50%;border:2px solid #c9ac78;border-right-color:transparent;animation:catalog-loader-spin 1.5s linear infinite;}
-.catalog-loader-seal-text{color:#705b3d;font-size:12px;}
-.catalog-placeholder-error{grid-column:1/-1;padding:30px;text-align:center;background:#faf6ef;border:1px solid #dacdaf;border-radius:9px;color:#58462d;}
-@keyframes catalog-tick{0%,18%{opacity:.2;transform:scale(.7)}40%,88%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(.7)}}
-@keyframes catalog-loader-spin{to{transform:rotate(360deg)}}
-@media(max-width:860px){.catalog-loader-copy h3{font-size:25px}}
-@media(max-width:720px){.catalog-loader{grid-template-columns:1fr}.catalog-loader-card{padding:20px;min-height:190px}.catalog-loader-featured{padding:21px}.catalog-loader-copy h3{font-size:23px}.catalog-loader-lead{font-size:13px}.catalog-counter-scene{height:150px}.catalog-loader-shelf{min-height:0}}
-@media(prefers-reduced-motion:reduce){.catalog-goods,.catalog-counter-bottle,.catalog-counter-jar,.catalog-book-check::after,.catalog-loader-seal-ring{animation:none;opacity:1;transform:none}}
-.product-grid>.catalog-loader,.product-grid>.catalog-placeholder-error{grid-column:1/-1;}
-
-
-/* V1.4.11 — 商品載入：左側文字／右側櫃台，不讓標籤撐寬或畫面錯位 */
-.catalog-loader-featured{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(255px,.8fr);
-  grid-template-rows:auto minmax(0,1fr);
-  grid-template-areas:'kicker counter' 'copy counter';
-  align-items:start;
-  gap:10px 24px;
+/* ========================================================================
+   Angulus V1.4.25 — Catalog loader (consolidated V1.4.10–V1.4.23)
+   SVG goods; 5s shelf cycle; 2.1s ledger; 6s sparse counter glow.
+   Responsive overrides are grouped at the end of this component.
+   ======================================================================== */
+.catalog-loader {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;font-family:'Noto Sans TC',sans-serif;}
+.catalog-loader-card {position:relative;box-sizing:border-box;min-height:208px;padding:22px 26px;border:1px solid #d8c9ae;border-radius:12px;background:linear-gradient(145deg,#fffdf8,#f7f0e5);box-shadow:0 6px 20px rgba(52,42,28,.055);overflow:hidden;}
+.catalog-loader-featured {
+ display:grid;grid-column:1/-1;min-height:205px;padding:27px 30px;
+ grid-template-columns:minmax(0,1fr) minmax(255px,.8fr);
+ grid-template-rows:auto minmax(0,1fr);
+ grid-template-areas:'kicker counter' 'copy counter';
+ align-items:start;gap:10px 24px;
 }
-.catalog-loader-featured>.catalog-loader-kicker{
-  grid-area:kicker;
-  display:inline-flex;
-  width:max-content;
-  max-width:100%;
-  justify-self:start;
-  align-self:start;
-  box-sizing:border-box;
-  white-space:normal;
+.catalog-loader-kicker {grid-area:kicker;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;width:max-content;max-width:100%;justify-self:start;align-self:start;box-sizing:border-box;white-space:normal;border:1px solid #d5bd92;border-radius:99px;background:#f7efdf;color:#896b3e;font-size:11px;font-weight:700;letter-spacing:.08em;}
+.catalog-loader-kicker::before {content:'✧';color:#b18a50;}
+.catalog-loader-eyebrow {margin:14px 0 6px;color:#94754a;font-size:12px;letter-spacing:.08em;}
+.catalog-loader-featured>.catalog-loader-copy {grid-area:copy;min-width:0;align-self:start;}
+.catalog-loader-copy h3 {margin:0 0 10px;font-family:'Noto Serif TC',serif;font-size:29px;line-height:1.35;color:#153b64;}
+.catalog-loader-lead {margin:0;color:#5d513e;line-height:1.9;font-size:14px;max-width:46ch;}
+.catalog-counter-scene {position:relative;display:flex;flex-direction:column;justify-content:end;align-items:center;height:164px;padding:12px 15px 0;border-radius:9px;background:radial-gradient(circle at 50% -35%,#fffdfa 20%,#ebdfcc 100%);border:1px solid #e0cfb1;}
+.catalog-loader-featured>.catalog-counter-scene {grid-area:counter;justify-self:stretch;align-self:center;min-width:0;box-sizing:border-box;}
+.catalog-counter-note {position:absolute;top:13px;right:16px;font-size:11px;color:#90784f;letter-spacing:.1em;}
+.catalog-counter-shelves {display:flex;align-items:flex-end;justify-content:center;gap:9px;height:100px;width:100%;}
+/* Real SVG goods replaced the historic CSS rectangles and pseudo-lids. */
+.catalog-counter-jar,.catalog-counter-bottle,.catalog-goods {
+ position:relative;display:inline-flex;justify-content:center;align-items:flex-end;flex:none;
+ padding:0;background:none;border:0;border-radius:0;box-shadow:none;
+ animation:catalog-place-v1411 5s ease-in-out infinite both;
 }
-.catalog-loader-featured>.catalog-loader-copy{grid-area:copy;min-width:0;align-self:start;}
-.catalog-loader-featured>.catalog-counter-scene{
-  grid-area:counter;
-  justify-self:stretch;
-  align-self:center;
-  min-width:0;
-  box-sizing:border-box;
+.catalog-counter-jar {width:37px;height:56px;}
+.catalog-counter-jar.jar-two {height:51px;animation-delay:.25s;}
+.catalog-counter-jar.jar-three {height:60px;animation-delay:.5s;}
+.catalog-counter-bottle {width:25px;height:55px;animation-delay:.7s;}
+.catalog-counter-bottle.bottle-strength {animation-delay:.7s;}
+.catalog-counter-bottle.bottle-intelligence {animation-delay:.88s;}
+.catalog-counter-bottle.bottle-dexterity {animation-delay:1.06s;}
+.catalog-counter-bottle.bottle-mind {animation-delay:1.24s;}
+.catalog-counter-front {
+ display:flex;justify-content:space-between;align-items:center;width:100%;height:28px;margin-top:12px;padding:0 16px;
+ color:#e8cc8d;letter-spacing:.17em;font-family:'Cormorant Garamond',serif;font-size:15px;
+ border-top:2px solid #c3a165;border-radius:3px 3px 7px 7px;
+ background:repeating-linear-gradient(0deg,transparent 0px,transparent 6px,rgba(255,255,255,.032) 7px,transparent 9px),linear-gradient(90deg,#102c4d 0%,#20517d 48%,#102c4d 100%);
+ box-shadow:inset 0 1px 0 rgba(255,222,159,.25),0 2px 5px rgba(12,39,70,.15);
 }
-/* 商品上架 → 停留 → 淡出 → 重複，每輪五秒；不同商品仍錯開 */
-@keyframes catalog-place-v1411{
-  0%{opacity:0;transform:translateY(-13px)}
-  17%{opacity:1;transform:translateY(2px)}
-  24%,72%{opacity:1;transform:translateY(0)}
-  86%,100%{opacity:0;transform:translateY(9px)}
+.catalog-loader-card-title {display:inline-flex;align-items:center;gap:8px;color:#8b7049;font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:14px;}
+.catalog-loader-card-title::before {content:'';width:18px;height:1px;background:#b99a6b;}
+.catalog-loader-shelf {display:flex;flex-direction:column;justify-content:flex-start;min-height:226px;}
+.catalog-shop-shelf {padding:6px 12px 0;border-radius:6px;background:linear-gradient(0deg,#f2e7d6,#faf5ea);border:1px solid #e5d7c1;}
+.catalog-shop-top,.catalog-shop-bottom {display:flex;align-items:flex-end;justify-content:space-around;gap:12px;height:72px;padding:8px 8px 0;}
+.catalog-shop-bottom {height:54px;}
+.catalog-shop-base {height:7px;background:linear-gradient(#bd9666,#8e6b45);border-bottom:2px solid #715438;border-radius:3px;}
+.catalog-goods.goods-tea {width:43px;height:49px;animation-delay:.12s;}
+.catalog-goods.goods-tea-small {width:34px;height:40px;animation-delay:.8s;}
+.catalog-goods.goods-cookies {width:49px;height:38px;animation-delay:.34s;}
+.catalog-goods.goods-potion {width:26px;height:50px;animation-delay:.55s;}
+.catalog-goods.goods-parcel {width:57px;height:41px;animation-delay:.95s;}
+.goods-potion.potion-strength {animation-delay:.55s;}
+.goods-potion.potion-intelligence {animation-delay:.71s;}
+.goods-potion.potion-dexterity {animation-delay:.87s;}
+.goods-potion.potion-mind {animation-delay:1.03s;}
+.catalog-item-svg {display:block;width:100%;height:100%;max-width:100%;overflow:visible;pointer-events:none;}
+.catalog-shop-caption {font-size:11px;color:#82745f;text-align:center;margin-top:11px;letter-spacing:.04em;}
+@keyframes catalog-place-v1411 {
+ 0% {opacity:0;transform:translateY(-13px);}
+ 17% {opacity:1;transform:translateY(2px);}
+ 24%,72% {opacity:1;transform:translateY(0);}
+ 86%,100% {opacity:0;transform:translateY(9px);}
 }
-.catalog-counter-jar,.catalog-counter-bottle,.catalog-goods{
-  animation-name:catalog-place-v1411;
-  animation-duration:5s;
-  animation-timing-function:ease-in-out;
-  animation-iteration-count:infinite;
-  animation-fill-mode:both;
+/* Ledger checkmarks and quill share the same 2.1s keyframe timeline. */
+.catalog-book {position:relative;display:flex;flex-direction:column;gap:13px;margin-top:1px;padding:17px 16px 17px 21px;min-height:135px;border:1px solid #d9c49e;border-left:5px solid #b99b6d;background:linear-gradient(110deg,#fffaf0,#f5ebd7);border-radius:3px 8px 8px 3px;box-shadow:3px 4px 0 #e2d3bc;}
+.catalog-book-stamp {position:absolute;right:12px;top:5px;color:#c2a87c;opacity:.6;font-size:23px;}
+.catalog-book-line {display:flex;align-items:center;gap:12px;padding-right:24px;color:#6b5940;font-size:13px;line-height:1.5;}
+.catalog-book-check {width:13px;height:13px;border:1px solid #bba479;border-radius:2px;background:#fffdf6;position:relative;flex:none;}
+.catalog-book-check::after {content:'✓';position:absolute;left:-1px;top:-7px;font-size:17px;line-height:1;font-weight:700;color:#58766b;opacity:0;transform:scale(.7);animation:catalog-ledger-check-one-v1418 2.1s linear infinite;}
+.catalog-book-line:nth-of-type(2) .catalog-book-check::after {animation-name:catalog-ledger-check-two-v1418;}
+.catalog-book-line:nth-of-type(3) .catalog-book-check::after {animation-name:catalog-ledger-check-three-v1418;}
+.catalog-ledger-quill {position:absolute;z-index:2;right:4px;top:-30px;width:32px;height:64px;pointer-events:none;transform-origin:50% 88%;animation:catalog-quill-write-v1418 2.1s linear infinite;}
+@keyframes catalog-quill-write-v1418 {
+ 0%,5% {transform:translate3d(0,0,0) rotate(-8deg);}
+ 9% {transform:translate3d(0,0,0) rotate(1deg);}
+ 15% {transform:translate3d(0,0,0) rotate(-5deg);}
+ 23%,29% {transform:translate3d(0,0,0) rotate(2deg);}
+ 33% {transform:translate3d(0,32px,0) rotate(-8deg);}
+ 40% {transform:translate3d(0,32px,0) rotate(1deg);}
+ 47% {transform:translate3d(0,32px,0) rotate(-5deg);}
+ 55%,62% {transform:translate3d(0,32px,0) rotate(2deg);}
+ 66% {transform:translate3d(0,64px,0) rotate(-8deg);}
+ 72% {transform:translate3d(0,64px,0) rotate(1deg);}
+ 79% {transform:translate3d(0,64px,0) rotate(-5deg);}
+ 88%,94% {transform:translate3d(0,64px,0) rotate(2deg);}
+ 100% {transform:translate3d(0,0,0) rotate(-8deg);}
 }
-@media(max-width:860px){
-  .catalog-loader-featured{
-    grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto auto auto;
-    grid-template-areas:'kicker' 'copy' 'counter';
-    gap:12px;
-  }
-  .catalog-loader-featured>.catalog-counter-scene{width:100%;margin-top:4px;}
+@keyframes catalog-ledger-check-one-v1418 {
+ 0%,17% {opacity:0;transform:scale(.7);}
+ 21%,95% {opacity:1;transform:scale(1);}
+ 100% {opacity:0;transform:scale(.7);}
 }
-/* 裝備方案同步期間顯示等待／失敗狀態，不把「其他」當成唯一可選項 */
-.equipment-catalog-message{
-  width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;
-  padding:18px 20px;border:1px solid #d8c9ae;border-radius:10px;
-  background:#faf5eb;color:#5d513e;line-height:1.75;font-size:14px;
+@keyframes catalog-ledger-check-two-v1418 {
+ 0%,49% {opacity:0;transform:scale(.7);}
+ 53%,95% {opacity:1;transform:scale(1);}
+ 100% {opacity:0;transform:scale(.7);}
 }
-.equipment-catalog-message.is-error{background:#fff4ec;border-color:#d7b8a4;color:#87513c;}
-.equipment-catalog-spinner{
-  display:inline-block;flex:0 0 18px;height:18px;border-radius:50%;
-  border:2px solid #c8b18b;border-top-color:#174875;
-  animation:catalog-loader-spin 1s linear infinite;
+@keyframes catalog-ledger-check-three-v1418 {
+ 0%,81% {opacity:0;transform:scale(.7);}
+ 85%,95% {opacity:1;transform:scale(1);}
+ 100% {opacity:0;transform:scale(.7);}
 }
-@media(prefers-reduced-motion:reduce){
-  .catalog-counter-jar,.catalog-counter-bottle,.catalog-goods{
-    animation:none!important;opacity:1!important;transform:none!important;
-  }
-  .equipment-catalog-spinner{animation:none!important;}
+.catalog-loader-seal {display:flex;align-items:center;gap:10px;margin-top:14px;}
+.catalog-loader-seal-ring {width:17px;height:17px;flex:none;border-radius:50%;border:2px solid #c9ac78;border-right-color:transparent;animation:catalog-loader-spin 1.5s linear infinite;}
+.catalog-loader-seal-text {color:#705b3d;font-size:12px;}
+.catalog-placeholder-error {grid-column:1/-1;padding:30px;text-align:center;background:#faf6ef;border:1px solid #dacdaf;border-radius:9px;color:#58462d;}
+@keyframes catalog-loader-spin {to {transform:rotate(360deg);}}
+/* Counter lights are deliberately sparse. */
+.catalog-counter-sparkles {position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+.counter-glint {position:absolute;font-size:16px;line-height:1;color:#D4B477;opacity:0;text-shadow:0 0 5px #F4E6BE;animation:catalog-counter-glint-v1417 6s ease-in-out infinite;}
+.counter-glint.glint-one {top:23px;left:34%;animation-delay:0s;}
+.counter-glint.glint-two {top:47px;right:20%;animation-delay:2.5s;}
+@keyframes catalog-counter-glint-v1417 {
+ 0%,5% {opacity:0;transform:translate3d(0,5px,0) scale(.8);}
+ 10% {opacity:.85;transform:translate3d(0,0,0) scale(1);}
+ 17% {opacity:0;transform:translate3d(0,-12px,0) scale(.85);}
+ 18%,100% {opacity:0;transform:translate3d(0,-12px,0) scale(.85);}
 }
-
-
-/* V1.4.12 — Counter + potion colors align with the Angulus blue-and-gold storefront. */
-.catalog-counter-front{
-  color:#e8cc8d;
-  border-top:2px solid #c3a165;
-  background:repeating-linear-gradient(0deg,transparent 0px,transparent 6px,rgba(255,255,255,.032) 7px,transparent 9px),
-    linear-gradient(90deg,#102c4d 0%,#20517d 48%,#102c4d 100%);
-  box-shadow:inset 0 1px 0 rgba(255,222,159,.25),0 2px 5px rgba(12,39,70,.15);
+/* Equipment catalog loading/error state is independent of the product skeleton. */
+.equipment-catalog-message {width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:18px 20px;border:1px solid #d8c9ae;border-radius:10px;background:#faf5eb;color:#5d513e;line-height:1.75;font-size:14px;}
+.equipment-catalog-message.is-error {background:#fff4ec;border-color:#d7b8a4;color:#87513c;}
+.equipment-catalog-spinner {display:inline-block;flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #c8b18b;border-top-color:#174875;animation:catalog-loader-spin 1s linear infinite;}
+/* Product cards only mount after the loader has finished exiting. */
+.catalog-product-enter {animation:catalog-product-place 430ms cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--catalog-enter-delay,0s);}
+@keyframes catalog-product-place {from {opacity:0;transform:translateY(14px);}to {opacity:1;transform:translateY(0);}}
+.catalog-loader.catalog-loader-exit-v1414 {pointer-events:none;animation:catalog-v1414-scene-exit 250ms ease-in forwards;}
+@keyframes catalog-v1414-scene-exit {from {opacity:1;filter:none;transform:translateY(0);}to {opacity:0;filter:none;transform:translateY(-5px);}}
+.product-grid>.catalog-loader,.product-grid>.catalog-placeholder-error {grid-column:1/-1;}
+/* Responsive catalog loader, in one place: tablet / small tablet / mobile. */
+@media (max-width:860px) {
+ .catalog-loader-copy h3 {font-size:25px;}
+ .catalog-loader-featured {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:'kicker' 'copy' 'counter';gap:12px;}
+ .catalog-loader-featured>.catalog-counter-scene {width:100%;margin-top:4px;}
 }
-.catalog-counter-shelves{gap:9px;}
-.catalog-counter-bottle{width:22px;}
-.catalog-counter-bottle.bottle-strength,.goods-potion.potion-strength{background:linear-gradient(90deg,#9f3449,#ee6a72,#b7334e);}
-.catalog-counter-bottle.bottle-intelligence,.goods-potion.potion-intelligence{background:linear-gradient(90deg,#2a5dba,#79b6f2,#376bc4);}
-.catalog-counter-bottle.bottle-dexterity,.goods-potion.potion-dexterity{background:linear-gradient(90deg,#197f83,#76d7ca,#248f96);}
-.catalog-counter-bottle.bottle-mind,.goods-potion.potion-mind{background:linear-gradient(90deg,#925bb1,#e5a9db,#ac73bc);}
-.catalog-counter-bottle.bottle-strength{animation-delay:.7s;}
-.catalog-counter-bottle.bottle-intelligence{animation-delay:.88s;}
-.catalog-counter-bottle.bottle-dexterity{animation-delay:1.06s;}
-.catalog-counter-bottle.bottle-mind{animation-delay:1.24s;}
-.goods-potion.potion-strength{animation-delay:.55s;}
-.goods-potion.potion-intelligence{animation-delay:.71s;}
-.goods-potion.potion-dexterity{animation-delay:.87s;}
-.goods-potion.potion-mind{animation-delay:1.03s;}
-/* 現行商品依序上架動畫（V1.4.14 起沿用） */
-.catalog-product-enter{animation:catalog-product-place 430ms cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--catalog-enter-delay,0s);}
-@keyframes catalog-product-place{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.catalog-counter-shelves{gap:6px}.catalog-counter-jar{width:34px}.catalog-counter-bottle{width:20px}}
-@media(prefers-reduced-motion:reduce){.catalog-product-enter{animation:none!important;opacity:1!important;transform:none!important}}
-
-
-/* V1.4.14 — Strict scene-first, catalog-second handoff.
-   No product grid is mounted behind the dissolving loader. */
-.catalog-loader.catalog-loader-exit-v1414{
-  pointer-events:none;
-  animation:catalog-v1414-scene-exit 250ms ease-in forwards;
+@media (max-width:760px) {
+ .catalog-loader {grid-template-columns:minmax(0,1fr);}
+ .catalog-loader>.catalog-loader-shelf {display:none!important;}
+ .catalog-loader-featured {grid-column:1/-1;min-height:0;padding:18px;}
+ .catalog-loader-featured>.catalog-counter-scene {height:148px;margin-top:0;}
+ .catalog-loader-copy h3 {font-size:23px;}
+ .catalog-loader-copy .catalog-loader-lead {font-size:13px;line-height:1.7;}
+ .catalog-counter-shelves {gap:5px;}
+ .catalog-counter-jar {width:30px;}
+ .catalog-counter-bottle {width:21px;}
 }
-@keyframes catalog-v1414-scene-exit{
-  from{opacity:1;filter:none;transform:translateY(0)}
-  to{opacity:0;filter:none;transform:translateY(-5px)}
+@media (max-width:720px) {
+ .catalog-loader-card {padding:20px;min-height:190px;}
+ .catalog-loader-featured {padding:18px;}
+ .catalog-loader-shelf {min-height:0;}
 }
-@media(prefers-reduced-motion:reduce){
-  .catalog-loader.catalog-loader-exit-v1414{animation:none!important}
+@media (max-width:520px) {
+ .catalog-counter-jar {width:30px;}
+ .catalog-counter-bottle {width:21px;}
 }
-
-
-/* V1.4.17 — 工坊美術：行內 SVG 貨物、帳簿羽毛筆、低頻微光與手機精簡。 */
-.catalog-counter-jar,.catalog-counter-bottle,.catalog-goods{
- display:inline-flex;justify-content:center;align-items:flex-end;flex:none;
- background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0;
-}
-.catalog-counter-jar::before,.catalog-counter-jar::after,.catalog-counter-bottle::before,
-.goods-tea::after,.goods-cookies::after,.goods-potion::before,.goods-parcel::after{content:none!important;display:none!important;}
-.catalog-counter-jar{width:37px;height:56px;}
-.catalog-counter-jar.jar-two{height:51px;}
-.catalog-counter-jar.jar-three{height:60px;}
-.catalog-counter-bottle{width:25px;height:55px;}
-.catalog-goods.goods-tea{width:43px;height:49px;}
-.catalog-goods.goods-tea-small{width:34px;height:40px;}
-.catalog-goods.goods-cookies{width:49px;height:38px;}
-.catalog-goods.goods-potion{width:26px;height:50px;}
-.catalog-goods.goods-parcel{width:57px;height:41px;}
-.catalog-item-svg{display:block;width:100%;height:100%;max-width:100%;overflow:visible;pointer-events:none;}
- .catalog-ledger-quill{
- position:absolute;z-index:2;right:4px;top:-24px;width:32px;height:64px;
- pointer-events:none;transform-origin:50% 88%;
- animation:catalog-quill-write-v1418 2.1s linear infinite;
-}
-.catalog-book-line{padding-right:24px;}
-/* 0–32% 第一行、33–65% 第二行、66–96% 第三行；打勾在每次書寫後出現。 */
-@keyframes catalog-quill-write-v1418{
- 0%,5%{transform:translate3d(0,0,0) rotate(-8deg)}
- 9%{transform:translate3d(0,0,0) rotate(1deg)}
- 15%{transform:translate3d(0,0,0) rotate(-5deg)}
- 23%,29%{transform:translate3d(0,0,0) rotate(2deg)}
- 33%{transform:translate3d(0,32px,0) rotate(-8deg)}
- 40%{transform:translate3d(0,32px,0) rotate(1deg)}
- 47%{transform:translate3d(0,32px,0) rotate(-5deg)}
- 55%,62%{transform:translate3d(0,32px,0) rotate(2deg)}
- 66%{transform:translate3d(0,64px,0) rotate(-8deg)}
- 72%{transform:translate3d(0,64px,0) rotate(1deg)}
- 79%{transform:translate3d(0,64px,0) rotate(-5deg)}
- 88%,94%{transform:translate3d(0,64px,0) rotate(2deg)}
- 100%{transform:translate3d(0,0,0) rotate(-8deg)}
-}
-/* 保持勾選到本輪結束，收尾一起重置，避免動畫延遲造成週期漂移。 */
-@keyframes catalog-ledger-check-one-v1418{
- 0%,17%{opacity:0;transform:scale(.7)}
- 21%,95%{opacity:1;transform:scale(1)}
- 100%{opacity:0;transform:scale(.7)}
-}
-@keyframes catalog-ledger-check-two-v1418{
- 0%,49%{opacity:0;transform:scale(.7)}
- 53%,95%{opacity:1;transform:scale(1)}
- 100%{opacity:0;transform:scale(.7)}
-}
-@keyframes catalog-ledger-check-three-v1418{
- 0%,81%{opacity:0;transform:scale(.7)}
- 85%,95%{opacity:1;transform:scale(1)}
- 100%{opacity:0;transform:scale(.7)}
-}
-.catalog-counter-sparkles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
-.counter-glint{position:absolute;font-size:16px;line-height:1;color:#D4B477;opacity:0;text-shadow:0 0 5px #F4E6BE;animation:catalog-counter-glint-v1417 6s ease-in-out infinite;}
-.counter-glint.glint-one{top:23px;left:34%;animation-delay:0s;}
-.counter-glint.glint-two{top:47px;right:20%;animation-delay:2.5s;}
-@keyframes catalog-counter-glint-v1417{
- 0%,5%{opacity:0;transform:translate3d(0,5px,0) scale(.8)}
- 10%{opacity:.85;transform:translate3d(0,0,0) scale(1)}
- 17%{opacity:0;transform:translate3d(0,-12px,0) scale(.85)}
- 18%,100%{opacity:0;transform:translate3d(0,-12px,0) scale(.85)}
-}
-@media(max-width:760px){
- .catalog-loader{grid-template-columns:minmax(0,1fr);}
- .catalog-loader>.catalog-loader-shelf{display:none!important;}
- .catalog-loader-featured{grid-column:1/-1;min-height:0;padding:18px;}
- .catalog-loader-featured>.catalog-counter-scene{height:148px;margin-top:0;}
- .catalog-loader-copy h3{font-size:23px;}
- .catalog-loader-copy .catalog-loader-lead{font-size:13px;line-height:1.7;}
- .catalog-counter-shelves{gap:5px;}
- .catalog-counter-jar{width:30px;}
- .catalog-counter-bottle{width:21px;}
-}
-@media(prefers-reduced-motion:reduce){
- .catalog-ledger-quill{animation:none!important;transform:translate3d(0,0,0) rotate(-8deg)!important;}
- .catalog-book-check::after{animation:none!important;opacity:1!important;transform:scale(1)!important;}
- .counter-glint{animation:none!important;display:none!important;}
+@media (prefers-reduced-motion:reduce) {
+ .catalog-counter-jar,.catalog-counter-bottle,.catalog-goods {animation:none!important;opacity:1!important;transform:none!important;}
+ .catalog-book-check::after {animation:none!important;opacity:1!important;transform:scale(1)!important;}
+ .catalog-loader-seal-ring,.equipment-catalog-spinner {animation:none!important;}
+ .catalog-ledger-quill {animation:none!important;transform:translate3d(0,0,0) rotate(-8deg)!important;}
+ .counter-glint {animation:none!important;display:none!important;}
+ .catalog-product-enter,.catalog-loader.catalog-loader-exit-v1414 {animation:none!important;opacity:1!important;transform:none!important;}
 }
 
 /* ===================================================================
@@ -5085,7 +4741,7 @@ main.lookup-page.marble-area {
 #lookup-status.is-loading { display:flex;align-items:center;gap:9px; }
 #lookup-status.is-loading::before {
   content:'';display:inline-block;flex:none;width:24px;height:40px;
-  background-image:url("data:image/svg+xml,%3Csvg%20viewBox%3D%221.7%20-8.1%2040%2066%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%3Cdefs%3E%3ClinearGradient%20id%3D%22quillVane%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FBF5E8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23EBDDBF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%3Cpath%20d%3D%22M15.6%2040%20Q10.4%2034%2012.4%2028.4%20Q13.2%2021.5%2016.6%2016.2%20Q20.2%2010.2%2025.6%206.6%20Q29.8%203.6%2033.2%202.8%20Q33.4%206.2%2031.9%209.6%20Q30%2016%2027.4%2021.5%20Q24.6%2028%2021.9%2032.8%20Q19%2037.4%2015.6%2040Z%22%20fill%3D%22url%28%23quillVane%29%22%20stroke%3D%22%23B39463%22%20stroke-width%3D%22.9%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%3Cpath%20d%3D%22M12.6%2027.2%20L15.4%2028.6%20M14.6%2020%20L17.4%2021.6%22%20stroke%3D%22%23F5F4F0%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3Cg%20stroke%3D%22%23CDB68C%22%20stroke-width%3D%22.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M17.4%2035.6%20Q14.6%2033%2013%2030.6%22%2F%3E%3Cpath%20d%3D%22M19.4%2030.4%20Q16.2%2027.6%2014.2%2024.4%22%2F%3E%3Cpath%20d%3D%22M21.4%2025.6%20Q18.2%2022.6%2016.4%2019%22%2F%3E%3Cpath%20d%3D%22M23.6%2021%20Q20.8%2017.6%2019.6%2014%22%2F%3E%3Cpath%20d%3D%22M26%2016%20Q24%2012.6%2023.4%209.4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M19.6%2034%20Q21%2033.6%2022.2%2032.4%22%2F%3E%3Cpath%20d%3D%22M22%2028.6%20Q23.8%2028%2025.2%2026.4%22%2F%3E%3Cpath%20d%3D%22M24.6%2023%20Q26.4%2022.2%2027.6%2020.4%22%2F%3E%3Cpath%20d%3D%22M27.2%2017%20Q29%2016%2029.8%2014%22%2F%3E%0A%20%3C%2Fg%3E%0A%20%3Cpath%20d%3D%22M11.9%2053.4%20Q18.2%2026.5%2033%203.2%22%20fill%3D%22none%22%20stroke%3D%22%239C7B4E%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3Cpath%20d%3D%22M12.3%2051%20Q13.4%2045.5%2015.4%2039.8%22%20fill%3D%22none%22%20stroke%3D%22%23E9DAB9%22%20stroke-width%3D%22.7%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%3Cpath%20d%3D%22M10.9%2057.5%20L11%2050.3%20Q12.1%2048.5%2013.6%2049.3%20L14%2050.8%20Z%22%20fill%3D%22%23173C64%22%20stroke%3D%22%23173C64%22%20stroke-width%3D%22.6%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%3Cpath%20d%3D%22M12.3%2051.3%20L11.6%2055.3%22%20stroke%3D%22%237FA0C4%22%20stroke-width%3D%22.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;
+  background-image:url("assets/angulus-quill.svg");background-size:contain;background-repeat:no-repeat;background-position:center;
   transform-origin:50% 88%;animation:angulus-lookup-quill-write 2.1s ease-in-out infinite;
 }
 @keyframes angulus-lookup-quill-write {
@@ -5110,3 +4766,9 @@ main.lookup-page.marble-area {
 /* V1.4.21 — Equal-height step numbers and balanced tablet labels */
 #process .steps>div b{font-family:"Times New Roman",serif;}
 #process .steps>div small{text-wrap:balance;}
+
+
+/* V1.4.23 — Tablet process-card padding and ledger quill baseline alignment. */
+@media (min-width:761px) and (max-width:1000px) {
+  #process .steps>div { padding-left:8px; padding-right:8px; }
+}

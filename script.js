@@ -469,19 +469,7 @@ function renderProducts(){
        <span class="catalog-loader-card-title">工坊帳簿 · INVENTORY LEDGER</span>
        <div class="catalog-book">
         <span class="catalog-book-stamp">✦</span>
-        <svg class="catalog-ledger-quill" viewBox="1.7 -8.1 40 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
- <defs><linearGradient id="quillVane" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FBF5E8"/><stop offset="1" stop-color="#EBDDBF"/></linearGradient></defs>
- <path d="M15.6 40 Q10.4 34 12.4 28.4 Q13.2 21.5 16.6 16.2 Q20.2 10.2 25.6 6.6 Q29.8 3.6 33.2 2.8 Q33.4 6.2 31.9 9.6 Q30 16 27.4 21.5 Q24.6 28 21.9 32.8 Q19 37.4 15.6 40Z" fill="url(#quillVane)" stroke="#B39463" stroke-width=".9" stroke-linejoin="round"/>
- <path d="M12.6 27.2 L15.4 28.6 M14.6 20 L17.4 21.6" stroke="#F5F4F0" stroke-width="1.3" stroke-linecap="round"/>
- <g stroke="#CDB68C" stroke-width=".6" fill="none" stroke-linecap="round">
-  <path d="M17.4 35.6 Q14.6 33 13 30.6"/><path d="M19.4 30.4 Q16.2 27.6 14.2 24.4"/><path d="M21.4 25.6 Q18.2 22.6 16.4 19"/><path d="M23.6 21 Q20.8 17.6 19.6 14"/><path d="M26 16 Q24 12.6 23.4 9.4"/>
-  <path d="M19.6 34 Q21 33.6 22.2 32.4"/><path d="M22 28.6 Q23.8 28 25.2 26.4"/><path d="M24.6 23 Q26.4 22.2 27.6 20.4"/><path d="M27.2 17 Q29 16 29.8 14"/>
- </g>
- <path d="M11.9 53.4 Q18.2 26.5 33 3.2" fill="none" stroke="#9C7B4E" stroke-width="1.5" stroke-linecap="round"/>
- <path d="M12.3 51 Q13.4 45.5 15.4 39.8" fill="none" stroke="#E9DAB9" stroke-width=".7" stroke-linecap="round"/>
- <path d="M10.9 57.5 L11 50.3 Q12.1 48.5 13.6 49.3 L14 50.8 Z" fill="#173C64" stroke="#173C64" stroke-width=".6" stroke-linejoin="round"/>
- <path d="M12.3 51.3 L11.6 55.3" stroke="#7FA0C4" stroke-width=".5" stroke-linecap="round"/>
-</svg>
+        <img class="catalog-ledger-quill" src="assets/angulus-quill.svg" width="32" height="64" alt="" aria-hidden="true">
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>查閱商品清單</span></div>
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>核對貨架存貨</span></div>
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>確認最新價格</span></div>
