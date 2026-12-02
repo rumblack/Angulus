@@ -4736,8 +4736,14 @@ main.lookup-page.marble-area {
 #checkout-form #submit-order:disabled:hover { transform:none; box-shadow:none !important; }
 
 /* The same feather shape as the inventory ledger, in the lookup page. */
-#lookup-title { display:flex;align-items:center;justify-content:center;gap:10px; }
-#lookup-title .lookup-quill-svg { width:24px;height:40px;flex:none;transform:rotate(-12deg); }
+/* V1.4.26: center the title text independently of the decorative quill. */
+#lookup-title { display:block;text-align:center; }
+#lookup-title > span { display:inline-block;position:relative; }
+#lookup-title .lookup-quill-svg {
+  position:absolute;right:calc(100% + 10px);top:50%;
+  width:24px;height:40px;max-width:none;
+  transform:translateY(-50%) rotate(-12deg);pointer-events:none;
+}
 #lookup-status.is-loading { display:flex;align-items:center;gap:9px; }
 #lookup-status.is-loading::before {
   content:'';display:inline-block;flex:none;width:24px;height:40px;

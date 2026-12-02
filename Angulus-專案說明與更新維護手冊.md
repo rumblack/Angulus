@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.25（載入場景 CSS 整理與共用羽毛筆素材）**
+**目前封包：V1.4.26（委託查詢標題置中修正、首頁連結改為網站根網址）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -24,15 +24,15 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.25 正確部署方法（優先閱讀）
+## 二、目前 V1.4.26 正確部署方法（優先閱讀）
 
-**V1.4.25 新增素材：`assets/angulus-quill.svg`，必須一併上傳 GitHub Pages，否則三個羽毛筆位置將無法顯示。**
+**V1.4.25 起沿用素材：`assets/angulus-quill.svg`，請確認 GitHub Pages 已部署此檔，否則羽毛筆將無法顯示。**
 
 
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
-1. 先備份 GitHub Pages 目前的 `index.html`、`orders.html`、`script.js`、`styles.css`。
-2. 取本 ZIP 的 `index.html`、`orders.html`、`script.js`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔；一併新增 `assets/angulus-quill.svg`（不可遺漏）。
+1. 先備份 GitHub Pages 目前的 `index.html`、`orders.html`、`styles.css`。
+2. 取本 ZIP 的 `index.html`、`orders.html`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔；若先前尚未部署，亦須新增 `assets/angulus-quill.svg`。
 3. GitHub Pages 部署完成後，使用無痕視窗或強制重新整理測試。
 4. 驗證商品載入動畫、裝備訂製等待畫面及商品實際同步結果。
 
@@ -40,6 +40,12 @@
 
 
 
+
+### V1.4.26｜查單標題真正置中與首頁連結修正
+- 查詢頁「尋找我的委託」標題文字以卡片中央為基準；羽毛筆改為文字旁絕對定位的裝飾，不再參與文字置中計算。手機版沿用較小羽毛筆尺寸。
+- 首頁與查詢頁的品牌標誌、導覽列「首頁」，統一指向 `https://rumblack.github.io/Angulus/`；保留商品一覽、訂購流程、訂購申請等目標區段連結。
+- 僅更新 `index.html`、`orders.html`、`styles.css` 及本手冊；`script.js`、`order-lookup.js`、`config.js`、SVG 與 Google Apps Script 後端均不變。
+- 部署只需更新 3 個前端檔；不需要重新部署 GAS。
 
 ### V1.4.25｜B1～B6 載入場景樣式與共用美術整理
 - B1：將 V1.4.10～V1.4.23 分散的商品載入場景 CSS 整合成一段現行規則；保留商品進場/淡出、帳簿打勾、微光時間軸。
