@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.21（帳簿 A 款短桿羽毛筆、訂購流程連接線與字型調整）**
+**目前封包：V1.4.22（A 款短桿羽毛筆於全站使用位置統一）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -23,18 +23,26 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.21 正確部署方法（優先閱讀）
+## 二、目前 V1.4.22 正確部署方法（優先閱讀）
 
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
-1. 先備份 GitHub Pages 目前的 `index.html`、`orders.html`、`order-lookup.js`、`styles.css`。
-2. 取本 ZIP 的 `index.html`、`orders.html`、`order-lookup.js`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔。
+1. 先備份 GitHub Pages 目前的 `index.html`、`orders.html`、`script.js`、`styles.css`。
+2. 取本 ZIP 的 `index.html`、`orders.html`、`script.js`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔。
 3. GitHub Pages 部署完成後，使用無痕視窗或強制重新整理測試。
 4. 驗證商品載入動畫、裝備訂製等待畫面及商品實際同步結果。
 
 本版本保留已精簡的 `config.js`、訂單查詢頁、後端與原有訂單、報價及結算邏輯。整包上傳前，若線上版本有自訂變更，請先合併差異。
 
 
+
+### V1.4.22｜全站羽毛筆圖樣統一
+
+- 將「委託查詢」標題中的舊款羽毛筆替換為 V1.4.21 A 款短桿圖案。
+- 將查詢送出期間的等待羽毛筆（`#lookup-status.is-loading::before` CSS SVG）同步替換為相同圖案。
+- 首頁帳簿的羽毛筆保留原 A 款；原有書寫動畫、勾選節奏與減少動態效果設定均未修改。
+- 更新首頁、查詢頁版本與快取參數為 V1.4.22；後端程式未修改。
+- 前端部署：覆蓋 `index.html`、`orders.html`、`styles.css` 即可（`script.js` 在 V1.4.22 未變動）。
 
 ### V1.4.21｜帳簿短桿羽毛筆與訂購流程微調
 
