@@ -187,7 +187,7 @@ function save(){try{localStorage.setItem(localKey,JSON.stringify(cart));}catch(e
  */
 // V1.4.02：商品同步相關的客人提示（店主口吻）
 const CATALOG_MSG={
- loading:'店主正在清點貨架，同步最新的商品與價格……',
+ loading:'亞德里恩正在翻閱商品目錄，整理工坊貨架與最新報價……',
  notReady:'店主還在清點貨架，請等最新價格同步完成後再挑選。',
  failed:'暫時聯繫不上工坊的帳房。為了不讓你以舊價格成交，店主先暫停了接單，請稍候片刻再重新整理頁面。',
  invalid:'工坊帳簿的商品紀錄出了點狀況，店主暫停了接單。請稍後再來，或直接聯絡店主。',
@@ -326,7 +326,48 @@ function renderProducts(){
   $('products').setAttribute('aria-busy',String(!catalogFailed));
   $('products').innerHTML=catalogFailed
    ? '<div class="catalog-placeholder-error" role="status">商品與價格尚未同步成功，請稍後重新整理頁面。</div>'
-   : '<div class="catalog-skeleton" role="status" aria-label="正在取得最新商品資料">'+[0,1,2].map((_,i)=>'<div class="catalog-skeleton-card '+(i===0?'catalog-skeleton-featured':'')+'" aria-hidden="true"><div class="catalog-skeleton-line catalog-skeleton-tag"></div><div class="catalog-skeleton-line catalog-skeleton-title"></div><div class="catalog-skeleton-line catalog-skeleton-description"></div><div class="catalog-skeleton-line catalog-skeleton-price"></div></div>').join('')+'</div>';
+   : `<div class="catalog-loader" role="status" aria-label="亞德里恩正在整理工坊貨架並取得最新商品資料">
+      <article class="catalog-loader-card catalog-loader-featured">
+       <span class="catalog-loader-kicker">ANGULUS · ATELIER</span>
+       <div class="catalog-loader-copy">
+        <p class="catalog-loader-eyebrow">工坊正在同步最新商品</p>
+        <h3>工坊貨架整理中</h3>
+        <p class="catalog-loader-lead">亞德里恩正在翻閱商品目錄，整理常備貨架與今日報價，請稍候片刻。</p>
+       </div>
+       <div class="catalog-ledger" aria-hidden="true">
+        <div class="catalog-ledger-line"><span class="catalog-ledger-bullet"></span><span>核對高山茶與茶點清單</span></div>
+        <div class="catalog-ledger-line"><span class="catalog-ledger-bullet"></span><span>整理寶藥與常備貨架</span></div>
+        <div class="catalog-ledger-line"><span class="catalog-ledger-bullet"></span><span>確認今日最新委託報價</span></div>
+       </div>
+      </article>
+      <article class="catalog-loader-card catalog-loader-shelf" aria-hidden="true">
+       <span class="catalog-loader-card-title">展示架整理</span>
+       <div class="catalog-shelf">
+        <span class="catalog-shelf-item item-tall"></span>
+        <span class="catalog-shelf-item item-short"></span>
+        <span class="catalog-shelf-item item-square"></span>
+        <span class="catalog-shelf-item item-tall"></span>
+       </div>
+       <div class="catalog-shelf catalog-shelf-lower">
+        <span class="catalog-shelf-item item-square"></span>
+        <span class="catalog-shelf-item item-wide"></span>
+        <span class="catalog-shelf-item item-short"></span>
+       </div>
+      </article>
+      <article class="catalog-loader-card catalog-loader-shelf" aria-hidden="true">
+       <span class="catalog-loader-card-title">商品目錄查核</span>
+       <div class="catalog-search-list">
+        <span class="catalog-search-row row-long"></span>
+        <span class="catalog-search-row row-mid"></span>
+        <span class="catalog-search-row row-long"></span>
+        <span class="catalog-search-row row-short"></span>
+       </div>
+       <div class="catalog-loader-seal">
+        <span class="catalog-loader-seal-ring"></span>
+        <span class="catalog-loader-seal-text">同步最新報價中</span>
+       </div>
+      </article>
+     </div>`;
   return;
  }
  $('products').setAttribute('aria-busy','false');
