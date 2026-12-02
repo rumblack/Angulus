@@ -4835,8 +4835,10 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .catalog-book-stamp{position:absolute;right:12px;top:5px;color:#c2a87c;opacity:.6;font-size:23px;}
 .catalog-book-line{display:flex;align-items:center;gap:12px;color:#6b5940;font-size:13px;line-height:1.5;}
 .catalog-book-check{width:13px;height:13px;border:1px solid #bba479;border-radius:2px;background:#fffdf6;position:relative;flex:none;}
-.catalog-book-check::after{content:'✓';position:absolute;left:0;top:-4px;font-size:17px;font-weight:700;color:#58766b;animation:catalog-tick 2.1s ease-in-out infinite;}
-.catalog-book-line:nth-child(3) .catalog-book-check::after{animation-delay:.55s}.catalog-book-line:nth-child(4) .catalog-book-check::after{animation-delay:1.1s}
+/* V1.4.18：筆與勾選共用同一個 2.1s 循環、相同起點；不再使用 animation-delay。 */
+.catalog-book-check::after{content:'✓';position:absolute;left:0;top:-4px;font-size:17px;font-weight:700;color:#58766b;opacity:0;transform:scale(.7);animation:catalog-ledger-check-one-v1418 2.1s linear infinite;}
+.catalog-book-line:nth-of-type(2) .catalog-book-check::after{animation-name:catalog-ledger-check-two-v1418;}
+.catalog-book-line:nth-of-type(3) .catalog-book-check::after{animation-name:catalog-ledger-check-three-v1418;}
 .catalog-loader-seal{display:flex;align-items:center;gap:10px;margin-top:14px;}
 .catalog-loader-seal-ring{width:17px;height:17px;flex:none;border-radius:50%;border:2px solid #c9ac78;border-right-color:transparent;animation:catalog-loader-spin 1.5s linear infinite;}
 .catalog-loader-seal-text{color:#705b3d;font-size:12px;}
@@ -4983,17 +4985,40 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .catalog-ledger-quill{
  position:absolute;z-index:2;right:6px;top:-26px;width:29px;height:60px;
  pointer-events:none;transform-origin:50% 88%;
- animation:catalog-quill-write-v1417 2.1s ease-in-out infinite;
+ animation:catalog-quill-write-v1418 2.1s linear infinite;
 }
 .catalog-book-line{padding-right:24px;}
-@keyframes catalog-quill-write-v1417{
- 0%,15%{transform:translate3d(0,0,0) rotate(-8deg)}
- 20%,26%{transform:translate3d(0,0,0) rotate(2deg)}
+/* 0–32% 第一行、33–65% 第二行、66–96% 第三行；打勾在每次書寫後出現。 */
+@keyframes catalog-quill-write-v1418{
+ 0%,5%{transform:translate3d(0,0,0) rotate(-8deg)}
+ 9%{transform:translate3d(0,0,0) rotate(1deg)}
+ 15%{transform:translate3d(0,0,0) rotate(-5deg)}
+ 23%,29%{transform:translate3d(0,0,0) rotate(2deg)}
  33%{transform:translate3d(0,32px,0) rotate(-8deg)}
- 43%,48%{transform:translate3d(0,32px,0) rotate(2deg)}
- 57%{transform:translate3d(0,64px,0) rotate(-8deg)}
- 67%,75%{transform:translate3d(0,64px,0) rotate(2deg)}
- 91%,100%{transform:translate3d(0,0,0) rotate(-8deg)}
+ 40%{transform:translate3d(0,32px,0) rotate(1deg)}
+ 47%{transform:translate3d(0,32px,0) rotate(-5deg)}
+ 55%,62%{transform:translate3d(0,32px,0) rotate(2deg)}
+ 66%{transform:translate3d(0,64px,0) rotate(-8deg)}
+ 72%{transform:translate3d(0,64px,0) rotate(1deg)}
+ 79%{transform:translate3d(0,64px,0) rotate(-5deg)}
+ 88%,94%{transform:translate3d(0,64px,0) rotate(2deg)}
+ 100%{transform:translate3d(0,0,0) rotate(-8deg)}
+}
+/* 保持勾選到本輪結束，收尾一起重置，避免動畫延遲造成週期漂移。 */
+@keyframes catalog-ledger-check-one-v1418{
+ 0%,17%{opacity:0;transform:scale(.7)}
+ 21%,95%{opacity:1;transform:scale(1)}
+ 100%{opacity:0;transform:scale(.7)}
+}
+@keyframes catalog-ledger-check-two-v1418{
+ 0%,49%{opacity:0;transform:scale(.7)}
+ 53%,95%{opacity:1;transform:scale(1)}
+ 100%{opacity:0;transform:scale(.7)}
+}
+@keyframes catalog-ledger-check-three-v1418{
+ 0%,81%{opacity:0;transform:scale(.7)}
+ 85%,95%{opacity:1;transform:scale(1)}
+ 100%{opacity:0;transform:scale(.7)}
 }
 .catalog-counter-sparkles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
 .counter-glint{position:absolute;font-size:16px;line-height:1;color:#D4B477;opacity:0;text-shadow:0 0 5px #F4E6BE;animation:catalog-counter-glint-v1417 6s ease-in-out infinite;}
@@ -5018,5 +5043,6 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 }
 @media(prefers-reduced-motion:reduce){
  .catalog-ledger-quill{animation:none!important;transform:translate3d(0,0,0) rotate(-8deg)!important;}
+ .catalog-book-check::after{animation:none!important;opacity:1!important;transform:scale(1)!important;}
  .counter-glint{animation:none!important;display:none!important;}
 }
