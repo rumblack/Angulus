@@ -4920,3 +4920,34 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
   }
   .equipment-catalog-spinner{animation:none!important;}
 }
+
+
+/* V1.4.12 — Counter + potion colors align with the Angulus blue-and-gold storefront. */
+.catalog-counter-front{
+  color:#e8cc8d;
+  border-top:2px solid #c3a165;
+  background:repeating-linear-gradient(0deg,transparent 0px,transparent 6px,rgba(255,255,255,.032) 7px,transparent 9px),
+    linear-gradient(90deg,#102c4d 0%,#20517d 48%,#102c4d 100%);
+  box-shadow:inset 0 1px 0 rgba(255,222,159,.25),0 2px 5px rgba(12,39,70,.15);
+}
+.catalog-counter-shelves{gap:9px;}
+.catalog-counter-bottle{width:22px;}
+.catalog-counter-bottle.bottle-strength,.goods-potion.potion-strength{background:linear-gradient(90deg,#9f3449,#ee6a72,#b7334e);}
+.catalog-counter-bottle.bottle-intelligence,.goods-potion.potion-intelligence{background:linear-gradient(90deg,#2a5dba,#79b6f2,#376bc4);}
+.catalog-counter-bottle.bottle-dexterity,.goods-potion.potion-dexterity{background:linear-gradient(90deg,#197f83,#76d7ca,#248f96);}
+.catalog-counter-bottle.bottle-mind,.goods-potion.potion-mind{background:linear-gradient(90deg,#925bb1,#e5a9db,#ac73bc);}
+.catalog-counter-bottle.bottle-strength{animation-delay:.7s;}
+.catalog-counter-bottle.bottle-intelligence{animation-delay:.88s;}
+.catalog-counter-bottle.bottle-dexterity{animation-delay:1.06s;}
+.catalog-counter-bottle.bottle-mind{animation-delay:1.24s;}
+.goods-potion.potion-strength{animation-delay:.55s;}
+.goods-potion.potion-intelligence{animation-delay:.71s;}
+.goods-potion.potion-dexterity{animation-delay:.87s;}
+.goods-potion.potion-mind{animation-delay:1.03s;}
+/* Finish the opening ritual without a flash or a sudden container-height jump. */
+.catalog-loader-exit{animation:catalog-scene-fadeout 220ms ease-in forwards;pointer-events:none;}
+@keyframes catalog-scene-fadeout{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-6px)}}
+.catalog-product-enter{animation:catalog-product-place 430ms cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--catalog-enter-delay,0s);}
+@keyframes catalog-product-place{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.catalog-counter-shelves{gap:6px}.catalog-counter-jar{width:34px}.catalog-counter-bottle{width:20px}}
+@media(prefers-reduced-motion:reduce){.catalog-loader-exit,.catalog-product-enter{animation:none!important;opacity:1!important;transform:none!important}}
