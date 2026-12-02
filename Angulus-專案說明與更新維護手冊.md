@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.18（工坊帳簿羽毛筆與三行勾選同步修正）**  
+**目前封包：V1.4.20（羽毛筆圖案優化、帳簿勾選位置調整、流程連接線校正）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -23,17 +23,27 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.18 正確部署方法（優先閱讀）
+## 二、目前 V1.4.20 正確部署方法（優先閱讀）
 
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
-1. 先備份 GitHub Pages 目前的 `index.html`、`script.js`、`styles.css`。
-2. 取本 ZIP 的 `index.html`、`script.js`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔。
+1. 先備份 GitHub Pages 目前的 `index.html`、`orders.html`、`order-lookup.js`、`styles.css`。
+2. 取本 ZIP 的 `index.html`、`orders.html`、`order-lookup.js`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔。
 3. GitHub Pages 部署完成後，使用無痕視窗或強制重新整理測試。
 4. 驗證商品載入動畫、裝備訂製等待畫面及商品實際同步結果。
 
 本版本保留已精簡的 `config.js`、訂單查詢頁、後端與原有訂單、報價及結算邏輯。整包上傳前，若線上版本有自訂變更，請先合併差異。
 
+
+
+### V1.4.20｜主內容紙張底紋與查單工坊元素
+
+- 首頁僅在店舖資訊列下方的主內容 `.marble-area` 套用亮中央、暖金邊緣的淡紙張漸層，平鋪 3.5% 透明度的 Angulus 菱形 SVG 底紋；委託查詢頁內容區沿用，頁首、店舖資訊列與頁尾不更動。
+- 訂購流程四張卡片以金色細線及小菱形串起，手機（760px 以下）改成單欄上下連接；流程 SVG 圖示統一金棕線條，粗細約 1.2px。
+- 送出按鈕停用狀態改為低彩度深藍底與淡金字，保留禁止點擊及 hover 不浮動。
+- 委託查詢頁標題增加靜態羽毛筆 SVG；查詢期間 `#lookup-status.is-loading` 顯示小型羽毛筆並套用現有擺動動畫，`finally` 必定移除狀態。減少動態效果時靜止。
+- 只修改 `index.html`、`orders.html`、`styles.css`、`order-lookup.js` 和本手冊，後端及其他程式不變。
+- **部署：** 覆蓋上述四份前端檔案；無需更新 Apps Script。
 
 ### V1.4.18｜工坊帳簿動畫同步修正
 
@@ -242,3 +252,10 @@ Apps Script 的函式選單不能直接填參數，須建立臨時包裝函式�
 - 更新 `styles.css` 標頭版本、`index.html`、`orders.html` 版本與快取參數。
 - 未重排 CSS 結構，未修改 `script.js`、`config.js`、`order-lookup.js`、Apps Script 後端及職業圖示。
 - 驗證範圍：CSS 語法結構、JS 語法、修改以外檔案雜湊與 ZIP 內容；正式桌面／手機瀏覽器視覺驗收須部署後進行。
+
+
+### V1.4.20｜羽毛筆與流程裝飾校正
+- 優化首頁工坊帳簿與查詢頁使用的羽毛筆 SVG，提升羽片與筆尖細節。
+- 將工坊帳簿的勾選記號略為上移，改善垂直置中觀感。
+- 重新調整訂購流程卡片之間的金線與菱形連接件，修正未對齊的問題。
+- 更新首頁與查詢頁版本資訊為 V1.4.20。

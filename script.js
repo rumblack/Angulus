@@ -469,11 +469,17 @@ function renderProducts(){
        <span class="catalog-loader-card-title">工坊帳簿 · INVENTORY LEDGER</span>
        <div class="catalog-book">
         <span class="catalog-book-stamp">✦</span>
-        <svg class="catalog-ledger-quill" viewBox="0 0 40 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-         <path d="M10 39 Q-1 13 27 2 Q39 23 16 43 Z" fill="#F4E6CA" stroke="#B79A6C" stroke-width="1.2" stroke-linejoin="round"/>
-         <path d="M27 4 Q20 23 12 54" fill="none" stroke="#A88C62" stroke-width="1.2" stroke-linecap="round"/>
-         <path d="M12 53 L9 62 L15 58 L17 50 Z" fill="#173C64" stroke="#173C64" stroke-width="1.2" stroke-linejoin="round"/>
-         <path d="M16 42 L25 28 M13 35 L29 18 M11 28 L28 12" fill="none" stroke="#C7B48F" stroke-width=".9"/>
+        <svg class="catalog-ledger-quill" viewBox="0 0 44 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+         <path d="M13 43C4 31 5 15 17 7C23 3 31 3 37 7C41 18 38 31 28 41C24 45 20 49 17 56" fill="#F7EBD3" stroke="#B89964" stroke-width="1.2" stroke-linejoin="round"/>
+         <path d="M36 8C31 17 27 28 18 55" fill="none" stroke="#A78555" stroke-width="1.2" stroke-linecap="round"/>
+         <path d="M17 56L13 67L20 62L22 53Z" fill="#173C64" stroke="#173C64" stroke-width="1.2" stroke-linejoin="round"/>
+         <path d="M17 15C23 18 27 23 29 29" fill="none" stroke="#CEBC99" stroke-width="0.95" stroke-linecap="round"/>
+         <path d="M14 21C20 24 24 28 26 34" fill="none" stroke="#CEBC99" stroke-width="0.95" stroke-linecap="round"/>
+         <path d="M12 28C17 31 21 35 23 40" fill="none" stroke="#CEBC99" stroke-width="0.95" stroke-linecap="round"/>
+         <path d="M24 13C21 20 18 26 14 31" fill="none" stroke="#D7C6A5" stroke-width="0.9" stroke-linecap="round"/>
+         <path d="M29 18C25 24 21 30 17 35" fill="none" stroke="#D7C6A5" stroke-width="0.9" stroke-linecap="round"/>
+         <path d="M31 25C26 31 22 36 19 40" fill="none" stroke="#D7C6A5" stroke-width="0.9" stroke-linecap="round"/>
+         <path d="M14.5 64L18.4 59.4" fill="none" stroke="#E6D8BF" stroke-width="0.9" stroke-linecap="round"/>
         </svg>
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>查閱商品清單</span></div>
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>核對貨架存貨</span></div>

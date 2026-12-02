@@ -4836,7 +4836,7 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .catalog-book-line{display:flex;align-items:center;gap:12px;color:#6b5940;font-size:13px;line-height:1.5;}
 .catalog-book-check{width:13px;height:13px;border:1px solid #bba479;border-radius:2px;background:#fffdf6;position:relative;flex:none;}
 /* V1.4.18：筆與勾選共用同一個 2.1s 循環、相同起點；不再使用 animation-delay。 */
-.catalog-book-check::after{content:'✓';position:absolute;left:0;top:-4px;font-size:17px;font-weight:700;color:#58766b;opacity:0;transform:scale(.7);animation:catalog-ledger-check-one-v1418 2.1s linear infinite;}
+.catalog-book-check::after{content:'✓';position:absolute;left:-1px;top:-7px;font-size:17px;line-height:1;font-weight:700;color:#58766b;opacity:0;transform:scale(.7);animation:catalog-ledger-check-one-v1418 2.1s linear infinite;}
 .catalog-book-line:nth-of-type(2) .catalog-book-check::after{animation-name:catalog-ledger-check-two-v1418;}
 .catalog-book-line:nth-of-type(3) .catalog-book-check::after{animation-name:catalog-ledger-check-three-v1418;}
 .catalog-loader-seal{display:flex;align-items:center;gap:10px;margin-top:14px;}
@@ -4982,8 +4982,8 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .catalog-goods.goods-potion{width:26px;height:50px;}
 .catalog-goods.goods-parcel{width:57px;height:41px;}
 .catalog-item-svg{display:block;width:100%;height:100%;max-width:100%;overflow:visible;pointer-events:none;}
-.catalog-ledger-quill{
- position:absolute;z-index:2;right:6px;top:-26px;width:29px;height:60px;
+ .catalog-ledger-quill{
+ position:absolute;z-index:2;right:4px;top:-24px;width:32px;height:64px;
  pointer-events:none;transform-origin:50% 88%;
  animation:catalog-quill-write-v1418 2.1s linear infinite;
 }
@@ -5045,4 +5045,64 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
  .catalog-ledger-quill{animation:none!important;transform:translate3d(0,0,0) rotate(-8deg)!important;}
  .catalog-book-check::after{animation:none!important;opacity:1!important;transform:scale(1)!important;}
  .counter-glint{animation:none!important;display:none!important;}
+}
+
+/* ===================================================================
+   Angulus V1.4.20 — quill polish, ledger check alignment, corrected step connectors
+   Only main content is textured; header/store strip/footer remain plain.
+   =================================================================== */
+main#home > .marble-area,
+main.lookup-page.marble-area {
+  background-color:#F7F4EC !important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23A17D4F%22%20stroke-width%3D%221.5%22%20opacity%3D%220.035%22%3E%3Cpath%20d%3D%22M60%2018%20L96%2060%20L60%20102%20L24%2060%20Z%22%2F%3E%3Cpath%20d%3D%22M60%2018%20L60%20102%20M24%2060%20H96%20M43%2038%20L77%2082%20M77%2038%20L43%2082%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+    radial-gradient(ellipse at 50% 38%, #FFFDF8 0%, #FAF7F0 49%, #F4EDDF 100%) !important;
+  background-size:120px 120px, 100% 100% !important;
+  background-repeat:repeat, no-repeat !important;
+}
+
+/* A thin gold thread + rhombus connects steps 01 → 04. */
+#process .steps { position:relative; gap:22px; }
+#process .steps > div { isolation:isolate; overflow:visible; }
+#process .steps > div:not(:last-child)::after {
+  content:'';position:absolute;z-index:2;top:50%;left:calc(100% + 11px);
+  width:56px;height:12px;transform:translate(-50%,-50%);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2212%22%20viewBox%3D%220%200%2056%2012%22%3E%3Cpath%20d%3D%22M0%206H56%22%20stroke%3D%22%23C9AE7F%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%201L33%206L28%2011L23%206Z%22%20fill%3D%22%23C9AE7F%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+}
+#process .steps .step-icon { color:#A17D4F !important; stroke:#A17D4F; stroke-width:1.2px; }
+
+/* An inactive submission is a muted navy/gold, not a broken-looking grey. */
+#checkout-form #submit-order:disabled {
+  background:#8A9BB0 !important;
+  border-color:#C9B58E !important;
+  color:#F3E8CF !important;
+  cursor:not-allowed;
+}
+#checkout-form #submit-order:disabled:hover { transform:none; box-shadow:none !important; }
+
+/* The same feather shape as the inventory ledger, in the lookup page. */
+#lookup-title { display:flex;align-items:center;justify-content:center;gap:10px; }
+#lookup-title .lookup-quill-svg { width:24px;height:40px;flex:none;transform:rotate(-12deg); }
+#lookup-status.is-loading { display:flex;align-items:center;gap:9px; }
+#lookup-status.is-loading::before {
+  content:'';display:inline-block;flex:none;width:24px;height:40px;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2240%22%20viewBox%3D%220%200%2044%2072%22%3E%3Cpath%20d%3D%22M13%2043C4%2031%205%2015%2017%207C23%203%2031%203%2037%207C41%2018%2038%2031%2028%2041C24%2045%2020%2049%2017%2056%22%20fill%3D%22%23F7EBD3%22%20stroke%3D%22%23B89964%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M36%208C31%2017%2027%2028%2018%2055%22%20fill%3D%22none%22%20stroke%3D%22%23A78555%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M17%2056L13%2067L20%2062L22%2053Z%22%20fill%3D%22%23173C64%22%20stroke%3D%22%23173C64%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M17%2015C23%2018%2027%2023%2029%2029%22%20fill%3D%22none%22%20stroke%3D%22%23CEBC99%22%20stroke-width%3D%220.95%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%2021C20%2024%2024%2028%2026%2034%22%20fill%3D%22none%22%20stroke%3D%22%23CEBC99%22%20stroke-width%3D%220.95%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2028C17%2031%2021%2035%2023%2040%22%20fill%3D%22none%22%20stroke%3D%22%23CEBC99%22%20stroke-width%3D%220.95%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2013C21%2020%2018%2026%2014%2031%22%20fill%3D%22none%22%20stroke%3D%22%23D7C6A5%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M29%2018C25%2024%2021%2030%2017%2035%22%20fill%3D%22none%22%20stroke%3D%22%23D7C6A5%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M31%2025C26%2031%2022%2036%2019%2040%22%20fill%3D%22none%22%20stroke%3D%22%23D7C6A5%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14.5%2064L18.4%2059.4%22%20fill%3D%22none%22%20stroke%3D%22%23E6D8BF%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;
+  transform-origin:50% 88%;animation:angulus-lookup-quill-write 2.1s ease-in-out infinite;
+}
+@keyframes angulus-lookup-quill-write {
+  0%,100%{transform:rotate(-8deg)}
+  25%{transform:rotate(-1deg)}
+  50%{transform:rotate(-11deg)}
+  75%{transform:rotate(2deg)}
+}
+@media (max-width:760px) {
+  #process .steps { grid-template-columns:minmax(0,1fr) !important;gap:24px; }
+  #process .steps > div:not(:last-child)::after {
+    top:calc(100% + 12px);left:50%;width:12px;height:56px;
+    transform:translate(-50%,-50%);
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2256%22%20viewBox%3D%220%200%2012%2056%22%3E%3Cpath%20d%3D%22M6%200V56%22%20stroke%3D%22%23C9AE7F%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M1%2028L6%2023L11%2028L6%2033Z%22%20fill%3D%22%23C9AE7F%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+  }
+  #lookup-title .lookup-quill-svg { width:21px;height:36px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #lookup-status.is-loading::before { animation:none !important;transform:rotate(-8deg); }
 }

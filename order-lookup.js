@@ -78,12 +78,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   const character=q('lookup-character').value.trim();const code=q('lookup-code').value.trim().toLowerCase();
   if(!character||!/^[a-f0-9]{40}$/.test(code)){q('lookup-status').className='form-status error';txt(q('lookup-status'),'請備妥登記時的角色名稱與 40 碼委託查詢碼，再查閱紀錄。');q('lookup-retry').hidden=true;return;}
   active=true;q('lookup-submit').disabled=true;q('lookup-retry').hidden=true;q('lookup-result').hidden=true;
-  txt(q('lookup-status'),'正在翻閱 Angulus 的委託紀錄，尋找你的委託……');q('lookup-status').className='form-status';
+  txt(q('lookup-status'),'正在翻閱 Angulus 的委託紀錄，尋找你的委託……');q('lookup-status').className='form-status is-loading';
   try{const res=await lookupOrder(character,code);
    if(res?.found&&res.receipt){renderReceipt(res.receipt);txt(q('lookup-status'),'已尋得你的委託卷宗，收據與目前進度已呈列於下方。');}
    else{q('lookup-status').className='form-status error';txt(q('lookup-status'),res?.message||'工坊卷宗中尚未尋得相符紀錄。請核對角色名稱與查詢碼，或向店主詢問。');}
   }catch(err){q('lookup-status').className='form-status error';txt(q('lookup-status'),err.message);q('lookup-retry').hidden=!['timeout','network'].includes(err.kind);}
-  finally{active=false;q('lookup-submit').disabled=false;}
+  finally{active=false;q('lookup-submit').disabled=false;q('lookup-status').classList.remove('is-loading');}
  });
  q('lookup-retry').addEventListener('click',()=>{if(!active)q('lookup-form').requestSubmit();});
  q('clear-order-history').addEventListener('click',()=>{if(!confirm('確定清除這部裝置保存的委託查詢紀錄？清除後須自行輸入查詢碼。'))return;localStorage.removeItem(historyKey);renderHistory();});
