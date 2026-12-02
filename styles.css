@@ -1,5 +1,5 @@
 /*
- * Angulus — 統一樣式表 (V1.3.87)
+ * Angulus — 統一樣式表 (V1.4.16)
  * 依原始層疊順序整理；保留各種螢幕寬度、查詢收據及動畫規則。
  * 清除同選擇器中已被後續同屬性宣告覆蓋的舊設定。
  */
@@ -4797,7 +4797,7 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 /* V1.4.10b — 工坊備貨氛圍：純 CSS 場景，不載入過期商品資料 */
 .catalog-loader{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;font-family:'Noto Sans TC',sans-serif;}
 .catalog-loader-card{position:relative;box-sizing:border-box;min-height:208px;padding:22px 26px;border:1px solid #d8c9ae;border-radius:12px;background:linear-gradient(145deg,#fffdf8,#f7f0e5);box-shadow:0 6px 20px rgba(52,42,28,.055);overflow:hidden;}
-.catalog-loader-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,.8fr);gap:20px;align-items:center;min-height:205px;padding:27px 30px;}
+.catalog-loader-featured{grid-column:1/-1;min-height:205px;padding:27px 30px;}
 .catalog-loader-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #d5bd92;border-radius:99px;background:#f7efdf;color:#896b3e;font-size:11px;font-weight:700;letter-spacing:.08em;}
 .catalog-loader-kicker::before{content:'✧';color:#b18a50;}
 .catalog-loader-eyebrow{margin:14px 0 6px;color:#94754a;font-size:12px;letter-spacing:.08em;}
@@ -4806,21 +4806,21 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .catalog-counter-scene{position:relative;display:flex;flex-direction:column;justify-content:end;align-items:center;height:164px;padding:12px 15px 0;border-radius:9px;background:radial-gradient(circle at 50% -35%,#fffdfa 20%,#ebdfcc 100%);border:1px solid #e0cfb1;}
 .catalog-counter-note{position:absolute;top:13px;right:16px;font-size:11px;color:#90784f;letter-spacing:.1em;}
 .catalog-counter-shelves{display:flex;align-items:flex-end;justify-content:center;gap:13px;height:100px;width:100%;}
-.catalog-counter-jar{width:41px;height:52px;border:2px solid #bfaa80;border-radius:8px 8px 6px 6px;background:linear-gradient(100deg,#e9d9b4,#f7ecd3,#cfb98b);position:relative;box-shadow:1px 2px 3px #9e87634a;animation:catalog-place 2s ease-out both;}
+.catalog-counter-jar{width:41px;height:52px;border:2px solid #bfaa80;border-radius:8px 8px 6px 6px;background:linear-gradient(100deg,#e9d9b4,#f7ecd3,#cfb98b);position:relative;box-shadow:1px 2px 3px #9e87634a;animation:catalog-place-v1411 2s ease-out both;}
 .catalog-counter-jar::before{content:'';position:absolute;top:-9px;left:-3px;right:-3px;height:10px;background:#8b6846;border-radius:4px;}
 .catalog-counter-jar::after{content:'✧';position:absolute;inset:17px 0 auto;text-align:center;color:#93774e;font-size:15px;}
 .catalog-counter-jar.jar-two{height:45px;animation-delay:.25s}.catalog-counter-jar.jar-three{height:57px;animation-delay:.5s}
-.catalog-counter-bottle{position:relative;width:25px;height:52px;border:2px solid #b39c7a;border-radius:12px 12px 7px 7px;background:linear-gradient(90deg,#b7c9d2,#dceaf0,#8eafbf);animation:catalog-place 2s ease-out .7s both;}
+.catalog-counter-bottle{position:relative;width:25px;height:52px;border:2px solid #b39c7a;border-radius:12px 12px 7px 7px;background:linear-gradient(90deg,#b7c9d2,#dceaf0,#8eafbf);animation:catalog-place-v1411 2s ease-out .7s both;}
 .catalog-counter-bottle::before{content:'';position:absolute;top:-15px;left:6px;width:9px;height:15px;background:#7c6955;border-radius:2px 2px 0 0;}
 .catalog-counter-bottle.bottle-two{background:linear-gradient(90deg,#c9b1cd,#ead7ec,#b395c0);animation-delay:1s}
-.catalog-counter-front{display:flex;justify-content:space-between;align-items:center;width:100%;height:28px;margin-top:12px;padding:0 16px;color:#eadbc0;letter-spacing:.17em;font-family:'Cormorant Garamond',serif;font-size:15px;background:linear-gradient(90deg,#4b362b,#73523c,#4b362b);border-radius:3px 3px 7px 7px;}
+.catalog-counter-front{display:flex;justify-content:space-between;align-items:center;width:100%;height:28px;margin-top:12px;padding:0 16px;color:#eadbc0;letter-spacing:.17em;font-family:'Cormorant Garamond',serif;font-size:15px;border-radius:3px 3px 7px 7px;}
 .catalog-loader-card-title{display:inline-flex;align-items:center;gap:8px;color:#8b7049;font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:14px;}
 .catalog-loader-card-title::before{content:'';width:18px;height:1px;background:#b99a6b;}
 .catalog-loader-shelf{display:flex;flex-direction:column;justify-content:flex-start;min-height:226px;}
 .catalog-shop-shelf{padding:6px 12px 0;border-radius:6px;background:linear-gradient(0deg,#f2e7d6,#faf5ea);border:1px solid #e5d7c1;}
 .catalog-shop-top,.catalog-shop-bottom{display:flex;align-items:flex-end;justify-content:space-around;gap:12px;height:72px;padding:8px 8px 0;}
 .catalog-shop-bottom{height:54px}.catalog-shop-base{height:7px;background:linear-gradient(#bd9666,#8e6b45);border-bottom:2px solid #715438;border-radius:3px;}
-.catalog-goods{display:block;position:relative;flex:none;animation:catalog-place 1.45s ease-out both;}
+.catalog-goods{display:block;position:relative;flex:none;animation:catalog-place-v1411 1.45s ease-out both;}
 .goods-tea{width:43px;height:45px;background:linear-gradient(115deg,#d6c39d,#fbebc7,#c4aa7b);border:1px solid #b8a079;border-radius:5px;box-shadow:2px 2px 0 #b99f7540;animation-delay:.12s;}
 .goods-tea::after{content:'茶';position:absolute;top:12px;left:0;right:0;text-align:center;color:#937349;font-family:'Noto Serif TC',serif;font-size:14px;}
 .goods-tea-small{width:32px;height:39px;animation-delay:.8s}.goods-tea-small::after{top:9px;font-size:12px}
@@ -4828,8 +4828,6 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .goods-cookies::after{content:'✦';position:absolute;inset:4px 0 auto;color:#96784a;text-align:center;}
 .goods-potion{width:24px;height:43px;background:linear-gradient(90deg,#d6b16f,#f9e3a4,#c38c42);border:2px solid #bcaa8f;border-radius:8px 8px 5px 5px;animation-delay:.55s;}
 .goods-potion::before{content:'';position:absolute;left:6px;top:-12px;width:9px;height:11px;background:#8a6a4d;}
-.potion-violet{background:linear-gradient(90deg,#a68cb9,#ddc5e7,#9670aa);animation-delay:.7s}
-.potion-blue{background:linear-gradient(90deg,#819eaf,#c2d9e5,#7894a9);animation-delay:1.12s}
 .goods-parcel{width:57px;height:35px;background:linear-gradient(120deg,#e2c89c,#f4dfb8);border:2px solid #b69a6c;border-radius:4px;animation-delay:.95s;}
 .goods-parcel::after{content:'';position:absolute;left:50%;height:100%;border-left:6px solid #9a7750;}
 .catalog-shop-caption{font-size:11px;color:#82745f;text-align:center;margin-top:11px;letter-spacing:.04em;}
@@ -4843,10 +4841,9 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .catalog-loader-seal-ring{width:17px;height:17px;flex:none;border-radius:50%;border:2px solid #c9ac78;border-right-color:transparent;animation:catalog-loader-spin 1.5s linear infinite;}
 .catalog-loader-seal-text{color:#705b3d;font-size:12px;}
 .catalog-placeholder-error{grid-column:1/-1;padding:30px;text-align:center;background:#faf6ef;border:1px solid #dacdaf;border-radius:9px;color:#58462d;}
-@keyframes catalog-place{0%{opacity:0;transform:translateY(-13px)}65%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes catalog-tick{0%,18%{opacity:.2;transform:scale(.7)}40%,88%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(.7)}}
 @keyframes catalog-loader-spin{to{transform:rotate(360deg)}}
-@media(max-width:860px){.catalog-loader-featured{grid-template-columns:1fr;}.catalog-loader-copy h3{font-size:25px}}
+@media(max-width:860px){.catalog-loader-copy h3{font-size:25px}}
 @media(max-width:720px){.catalog-loader{grid-template-columns:1fr}.catalog-loader-card{padding:20px;min-height:190px}.catalog-loader-featured{padding:21px}.catalog-loader-copy h3{font-size:23px}.catalog-loader-lead{font-size:13px}.catalog-counter-scene{height:150px}.catalog-loader-shelf{min-height:0}}
 @media(prefers-reduced-motion:reduce){.catalog-goods,.catalog-counter-bottle,.catalog-counter-jar,.catalog-book-check::after,.catalog-loader-seal-ring{animation:none;opacity:1;transform:none}}
 .product-grid>.catalog-loader,.product-grid>.catalog-placeholder-error{grid-column:1/-1;}
