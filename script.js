@@ -6,7 +6,8 @@ const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n
 const packName=p=>p.pack?`${p.name}（${p.pack}）`:p.name;
 const moneyHtml=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n)+'<span class="gil">Gil</span>';
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let products=Array.isArray(config.products)?config.products.filter(p=>p&&p.id&&p.name&&p.price!==null):[];
+// 正式商品只由後端目錄提供；不再預先繪製 config.js 的舊商品資料。
+let products=[];
 let catalogReady=false;let catalogFailed=false;
 const catalogUrl=String(config.googleScriptUrl||'').trim();
 const localKey='sapphire-atelier-cart-v1';
@@ -320,6 +321,15 @@ function changeQuantity(id,delta){
 }
 function renderProducts(){
  const customTab=currentCategory==='客製化委託';const equipmentTab=currentCategory==='裝備訂製';$('products').hidden=customTab||equipmentTab;$('commission').hidden=!customTab;$('equipment').hidden=!equipmentTab;$('products').setAttribute('aria-label',currentCategory);if(customTab||equipmentTab)return;
+ // 目錄尚未返回時只呈現載入占位，絕不先顯示可能過期的商品／售價。
+ if(!catalogReady){
+  $('products').setAttribute('aria-busy',String(!catalogFailed));
+  $('products').innerHTML=catalogFailed
+   ? '<div class="catalog-placeholder-error" role="status">商品與價格尚未同步成功，請稍後重新整理頁面。</div>'
+   : '<div class="catalog-skeleton" role="status" aria-label="正在取得最新商品資料">'+[0,1,2].map((_,i)=>'<div class="catalog-skeleton-card '+(i===0?'catalog-skeleton-featured':'')+'" aria-hidden="true"><div class="catalog-skeleton-line catalog-skeleton-tag"></div><div class="catalog-skeleton-line catalog-skeleton-title"></div><div class="catalog-skeleton-line catalog-skeleton-description"></div><div class="catalog-skeleton-line catalog-skeleton-price"></div></div>').join('')+'</div>';
+  return;
+ }
+ $('products').setAttribute('aria-busy','false');
  const shown=products.filter(p=>p.price!==null&&categoryOf(p)===currentCategory);
  $('products').innerHTML=shown.map(p=>{
   const customItem=p.price===null;const qty=cart[p.id]||0;
