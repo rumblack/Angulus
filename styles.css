@@ -4971,3 +4971,18 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
  .catalog-loader.catalog-loader-overlay.catalog-loader-exit,
  .product-grid .product-card.catalog-product-enter{animation:none!important;opacity:1!important;transform:none!important;}
 }
+
+
+/* V1.4.14 — Strict scene-first, catalog-second handoff.
+   No product grid is mounted behind the dissolving loader. */
+.catalog-loader.catalog-loader-exit-v1414{
+  pointer-events:none;
+  animation:catalog-v1414-scene-exit 250ms ease-in forwards;
+}
+@keyframes catalog-v1414-scene-exit{
+  from{opacity:1;filter:none;transform:translateY(0)}
+  to{opacity:0;filter:none;transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .catalog-loader.catalog-loader-exit-v1414{animation:none!important}
+}
