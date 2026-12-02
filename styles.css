@@ -4961,3 +4961,62 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 @media(prefers-reduced-motion:reduce){
   .catalog-loader.catalog-loader-exit-v1414{animation:none!important}
 }
+
+
+/* V1.4.17 — 工坊美術：行內 SVG 貨物、帳簿羽毛筆、低頻微光與手機精簡。 */
+.catalog-counter-jar,.catalog-counter-bottle,.catalog-goods{
+ display:inline-flex;justify-content:center;align-items:flex-end;flex:none;
+ background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0;
+}
+.catalog-counter-jar::before,.catalog-counter-jar::after,.catalog-counter-bottle::before,
+.goods-tea::after,.goods-cookies::after,.goods-potion::before,.goods-parcel::after{content:none!important;display:none!important;}
+.catalog-counter-jar{width:37px;height:56px;}
+.catalog-counter-jar.jar-two{height:51px;}
+.catalog-counter-jar.jar-three{height:60px;}
+.catalog-counter-bottle{width:25px;height:55px;}
+.catalog-goods.goods-tea{width:43px;height:49px;}
+.catalog-goods.goods-tea-small{width:34px;height:40px;}
+.catalog-goods.goods-cookies{width:49px;height:38px;}
+.catalog-goods.goods-potion{width:26px;height:50px;}
+.catalog-goods.goods-parcel{width:57px;height:41px;}
+.catalog-item-svg{display:block;width:100%;height:100%;max-width:100%;overflow:visible;pointer-events:none;}
+.catalog-ledger-quill{
+ position:absolute;z-index:2;right:6px;top:-26px;width:29px;height:60px;
+ pointer-events:none;transform-origin:50% 88%;
+ animation:catalog-quill-write-v1417 2.1s ease-in-out infinite;
+}
+.catalog-book-line{padding-right:24px;}
+@keyframes catalog-quill-write-v1417{
+ 0%,15%{transform:translate3d(0,0,0) rotate(-8deg)}
+ 20%,26%{transform:translate3d(0,0,0) rotate(2deg)}
+ 33%{transform:translate3d(0,32px,0) rotate(-8deg)}
+ 43%,48%{transform:translate3d(0,32px,0) rotate(2deg)}
+ 57%{transform:translate3d(0,64px,0) rotate(-8deg)}
+ 67%,75%{transform:translate3d(0,64px,0) rotate(2deg)}
+ 91%,100%{transform:translate3d(0,0,0) rotate(-8deg)}
+}
+.catalog-counter-sparkles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+.counter-glint{position:absolute;font-size:16px;line-height:1;color:#D4B477;opacity:0;text-shadow:0 0 5px #F4E6BE;animation:catalog-counter-glint-v1417 6s ease-in-out infinite;}
+.counter-glint.glint-one{top:23px;left:34%;animation-delay:0s;}
+.counter-glint.glint-two{top:47px;right:20%;animation-delay:2.5s;}
+@keyframes catalog-counter-glint-v1417{
+ 0%,5%{opacity:0;transform:translate3d(0,5px,0) scale(.8)}
+ 10%{opacity:.85;transform:translate3d(0,0,0) scale(1)}
+ 17%{opacity:0;transform:translate3d(0,-12px,0) scale(.85)}
+ 18%,100%{opacity:0;transform:translate3d(0,-12px,0) scale(.85)}
+}
+@media(max-width:760px){
+ .catalog-loader{grid-template-columns:minmax(0,1fr);}
+ .catalog-loader>.catalog-loader-shelf{display:none!important;}
+ .catalog-loader-featured{grid-column:1/-1;min-height:0;padding:18px;}
+ .catalog-loader-featured>.catalog-counter-scene{height:148px;margin-top:0;}
+ .catalog-loader-copy h3{font-size:23px;}
+ .catalog-loader-copy .catalog-loader-lead{font-size:13px;line-height:1.7;}
+ .catalog-counter-shelves{gap:5px;}
+ .catalog-counter-jar{width:30px;}
+ .catalog-counter-bottle{width:21px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .catalog-ledger-quill{animation:none!important;transform:translate3d(0,0,0) rotate(-8deg)!important;}
+ .counter-glint{animation:none!important;display:none!important;}
+}

@@ -334,6 +334,52 @@ function changeQuantity(id,delta){
  const next=Math.max(0,Math.min(99,(cart[id]||0)+delta));if(next)cart[id]=next;else delete cart[id];
  save();renderProducts();renderCart();if(delta>0)pulseMobileOrderBar();
 }
+// V1.4.17 — 工坊貨物採用行內 SVG；外層 span 保留既有上架動畫時序。
+function catalogGoodsSvg(kind){
+ const outline='#A17D4F', highlight='#FDF5DE';
+ const wrap=(w,h,body)=>`<svg class="catalog-item-svg" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="${outline}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+ if(kind==='jar') return wrap(48,72,`
+  <path d="M8 17 Q8 13 12 13 H36 Q40 13 40 17 V61 Q40 66 35 66 H13 Q8 66 8 61 Z" fill="#E6D3AD"/>
+  <path d="M6 15 Q6 11 10 11 H38 Q42 11 42 15 V19 H6 Z" fill="#B69A6D"/>
+  <path d="M9 11 L11 7 H37 L39 11" fill="#E8D3A9"/>
+  <rect x="13" y="29" width="22" height="23" rx="3" fill="${highlight}"/>
+  <path d="M19 40 H29 M24 36 V45" stroke="#A98A57"/>
+  <path d="M12 21 V59" stroke="#FFF9E9" stroke-opacity=".75"/>
+ `);
+ if(kind==='tea') return wrap(56,70,`
+  <rect x="9" y="12" width="38" height="52" rx="5" fill="#E5D5B4"/>
+  <rect x="7" y="10" width="42" height="8" rx="3" fill="#BFA270"/>
+  <path d="M11 18 H45"/>
+  <rect x="15" y="28" width="26" height="25" rx="3" fill="${highlight}"/>
+  <path d="M28 34 Q16 42 28 49 Q39 41 28 34 Z" fill="#B7C6A4"/>
+  <path d="M28 49 L28 35" stroke="#8C9E76"/>
+  <path d="M12 24 V58" stroke="#FFFAEB"/>
+ `);
+ if(kind==='cookies') return wrap(62,56,`
+  <rect x="5" y="14" width="52" height="36" rx="7" fill="#E2D0A9"/>
+  <path d="M7 22 H55 M7 42 H55" stroke="#BEA177"/>
+  <rect x="13" y="25" width="36" height="14" rx="3" fill="${highlight}"/>
+  <path d="M23 32 Q31 25 39 32 Q31 39 23 32Z" fill="#D2B685"/>
+  <path d="M10 18 L14 16 M48 48 L52 46"/>
+ `);
+ if(kind==='parcel') return wrap(70,55,`
+  <path d="M7 17 L34 6 L62 17 V47 L35 52 L7 45 Z" fill="#E6D1A7"/>
+  <path d="M7 17 L35 29 L62 17 M35 29 V52"/>
+  <path d="M25 10 L52 21 L52 49 M21 12 L47 23" stroke="#A17D4F" stroke-width="3"/>
+  <path d="M35 28 Q26 15 34 13 Q43 16 35 28 M35 28 Q40 15 45 19 Q49 25 35 28" fill="#F1E2BF"/>
+ `);
+ const palette={strength:'#CA4B5F',intelligence:'#477FCB',dexterity:'#39A49C',mind:'#BE86C8'};
+ const fill=palette[kind]||palette.strength;
+ return wrap(46,78,`
+  <path d="M18 12 V22 Q18 26 12 31 Q7 35 7 43 V64 Q7 72 15 72 H31 Q39 72 39 64 V43 Q39 35 34 31 Q28 26 28 22 V12" fill="${fill}" stroke="#997951"/>
+  <rect x="16" y="6" width="14" height="13" rx="2" fill="#C9AD7D"/>
+  <path d="M17 9 H29 M17 13 H29" stroke="#9A7952" stroke-width=".7"/>
+  <path d="M12 42 Q12 37 16 33" stroke="#FFF8E9" stroke-width="3" stroke-opacity=".76"/>
+  <rect x="12" y="49" width="22" height="14" rx="3" fill="#FFF7E6" stroke="#C8AD86"/>
+  <path d="M23 53 L26 56 L23 59 L20 56 Z" fill="${fill}" stroke="none"/>
+ `);
+}
+
 // V1.4.14: Strict two-phase handoff. Do not mount any product cards underneath
 // the fading shop scene. Only mount the latest verified catalog after its fade ends.
 // This prevents another product view from flashing through gaps in the tableau.
@@ -392,9 +438,10 @@ function renderProducts(){
        </div>
        <div class="catalog-counter-scene" aria-hidden="true">
         <div class="catalog-counter-note">店主備貨中</div>
+        <div class="catalog-counter-sparkles" aria-hidden="true"><span class="counter-glint glint-one">✦</span><span class="counter-glint glint-two">✦</span></div>
         <div class="catalog-counter-shelves">
-         <span class="catalog-counter-jar jar-one"></span><span class="catalog-counter-jar jar-two"></span><span class="catalog-counter-jar jar-three"></span>
-         <span class="catalog-counter-bottle bottle-strength"></span><span class="catalog-counter-bottle bottle-intelligence"></span><span class="catalog-counter-bottle bottle-dexterity"></span><span class="catalog-counter-bottle bottle-mind"></span>
+         <span class="catalog-counter-jar jar-one">${catalogGoodsSvg('jar')}</span><span class="catalog-counter-jar jar-two">${catalogGoodsSvg('jar')}</span><span class="catalog-counter-jar jar-three">${catalogGoodsSvg('jar')}</span>
+         <span class="catalog-counter-bottle bottle-strength">${catalogGoodsSvg('strength')}</span><span class="catalog-counter-bottle bottle-intelligence">${catalogGoodsSvg('intelligence')}</span><span class="catalog-counter-bottle bottle-dexterity">${catalogGoodsSvg('dexterity')}</span><span class="catalog-counter-bottle bottle-mind">${catalogGoodsSvg('mind')}</span>
         </div>
         <div class="catalog-counter-front"><span>ANGULUS</span><span>✦</span></div>
        </div>
@@ -403,16 +450,16 @@ function renderProducts(){
        <span class="catalog-loader-card-title">今日貨架 · STOCKING SHELVES</span>
        <div class="catalog-shop-shelf">
         <div class="catalog-shop-top">
-         <span class="catalog-goods goods-tea" title="高山茶"></span>
-         <span class="catalog-goods goods-cookies" title="茶點"></span>
-         <span class="catalog-goods goods-potion potion-strength"></span>
-         <span class="catalog-goods goods-potion potion-mind"></span><span class="catalog-goods goods-potion potion-dexterity"></span>
+         <span class="catalog-goods goods-tea" title="高山茶">${catalogGoodsSvg('tea')}</span>
+         <span class="catalog-goods goods-cookies" title="茶點">${catalogGoodsSvg('cookies')}</span>
+         <span class="catalog-goods goods-potion potion-strength">${catalogGoodsSvg('strength')}</span>
+         <span class="catalog-goods goods-potion potion-mind">${catalogGoodsSvg('mind')}</span><span class="catalog-goods goods-potion potion-dexterity">${catalogGoodsSvg('dexterity')}</span>
         </div>
         <div class="catalog-shop-base"></div>
         <div class="catalog-shop-bottom">
-         <span class="catalog-goods goods-parcel"></span>
-         <span class="catalog-goods goods-tea goods-tea-small"></span>
-         <span class="catalog-goods goods-potion potion-intelligence"></span>
+         <span class="catalog-goods goods-parcel">${catalogGoodsSvg('parcel')}</span>
+         <span class="catalog-goods goods-tea goods-tea-small">${catalogGoodsSvg('tea')}</span>
+         <span class="catalog-goods goods-potion potion-intelligence">${catalogGoodsSvg('intelligence')}</span>
         </div>
         <div class="catalog-shop-base"></div>
        </div>
@@ -422,6 +469,12 @@ function renderProducts(){
        <span class="catalog-loader-card-title">工坊帳簿 · INVENTORY LEDGER</span>
        <div class="catalog-book">
         <span class="catalog-book-stamp">✦</span>
+        <svg class="catalog-ledger-quill" viewBox="0 0 40 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+         <path d="M10 39 Q-1 13 27 2 Q39 23 16 43 Z" fill="#F4E6CA" stroke="#B79A6C" stroke-width="1.2" stroke-linejoin="round"/>
+         <path d="M27 4 Q20 23 12 54" fill="none" stroke="#A88C62" stroke-width="1.2" stroke-linecap="round"/>
+         <path d="M12 53 L9 62 L15 58 L17 50 Z" fill="#173C64" stroke="#173C64" stroke-width="1.2" stroke-linejoin="round"/>
+         <path d="M16 42 L25 28 M13 35 L29 18 M11 28 L28 12" fill="none" stroke="#C7B48F" stroke-width=".9"/>
+        </svg>
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>查閱商品清單</span></div>
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>核對貨架存貨</span></div>
         <div class="catalog-book-line"><span class="catalog-book-check"></span><span>確認最新價格</span></div>

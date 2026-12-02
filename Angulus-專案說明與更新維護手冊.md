@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.15（清理舊設定與轉場樣式、修正版本資訊）**  
+**目前封包：V1.4.17（店主工坊美術、SVG 貨物與手機載入優化）**  
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -23,7 +23,7 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.15 正確部署方法（優先閱讀）
+## 二、目前 V1.4.17 正確部署方法（優先閱讀）
 
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
@@ -79,7 +79,17 @@ Apps Script 的函式選單不能直接填參數，須建立臨時包裝函式�
 
 - `checkAngulusDiscordV1408`：查看版本、訊息缺漏與稽核狀態。
 - `resyncDiscordOrders`：核對需要同步的 Discord 訊息；可能處理其他到期任務，請避免將它當作純讀取測試。
-- `setupAngulusDiscordV1408`：**僅初次安裝 V1.4.08 後端時執行**，不是 V1.4.15 前端更新步驟。
+- `setupAngulusDiscordV1408`：**僅初次安裝 V1.4.08 後端時執行**，不是 V1.4.16 前端更新步驟。
+
+### V1.4.17｜工坊載入美術、SVG 貨物與行動版精簡
+
+- 帳簿加入行內 SVG 羽毛筆，與 2.1 秒勾選節奏同步，在三行間移動並輕微擺動；羽毛筆只做視覺裝飾，不影響實際同步狀態。
+- 櫃台加入兩處每 6 秒獨立浮現一次的金色微光，錯開約 2.5 秒。
+- 櫃台三罐、四瓶寶藥，以及貨架的茶罐、點心、包裹、寶藥，改為同線條風格的內嵌 SVG；維持原本的 5 秒上架動畫與各自延遲。
+- 寶藥使用紅（剛力）、藍（智力）、青綠（巧力）、粉紫（意力）四色；櫃台保留深藍木紋與金色 ANGULUS 字樣。
+- 手機寬度不超過 760px 時，只顯示第一張櫃台卡片；桌面保留貨架與帳簿兩張輔助卡片。
+- 啟用「減少動態效果」時羽毛筆靜止、微光隱藏；同步成功時仍採 V1.4.14 的「場景退出後再顯示商品」方式。
+- 此版僅需更新 GitHub Pages 的 `index.html`、`orders.html`、`script.js`、`styles.css`；不用修改 Google Apps Script。
 
 ## 四、歷史版本變更紀錄（由舊至新）
 
@@ -212,3 +222,14 @@ Apps Script 的函式選單不能直接填參數，須建立臨時包裝函式�
 - 不清理其他 CSS 覆蓋、不移除 Formspree，不修改 `script.js` 邏輯、Google Apps Script、Discord 通知或任何後端資料。
 
 **部署提醒：** 本次 `config.js` 有變動，需將 `index.html`、`orders.html`、`config.js`、`styles.css` 覆蓋至 GitHub Pages。`script.js` 和 `order-lookup.js` 可沿用既有同內容檔案，整包上傳亦可。不需要重新部署 Apps Script。部署前備份既有檔案與自訂設定，尤其是 `config.js`。
+
+
+## V1.4.16｜CSS 基本整理（保持原有功能）
+
+- 僅刪除確認被 V1.4.11 配置覆蓋的載入卡片舊 Grid 欄位與相關尺寸覆寫。
+- 刪除已被 V1.4.12 深藍／金色櫃台背景取代的咖啡色背景宣告。
+- 刪除動態商品模板不再使用的 `potion-violet`、`potion-blue` 舊藥瓶樣式。
+- 移除被五秒循環 `catalog-place-v1411` 取代的初始 `catalog-place` 動畫定義；將原先引用更新為現行動畫名稱，保留上架錯開時間、減少動態效果與 V1.4.14 轉場。
+- 更新 `styles.css` 標頭版本、`index.html`、`orders.html` 版本與快取參數。
+- 未重排 CSS 結構，未修改 `script.js`、`config.js`、`order-lookup.js`、Apps Script 後端及職業圖示。
+- 驗證範圍：CSS 語法結構、JS 語法、修改以外檔案雜湊與 ZIP 內容；正式桌面／手機瀏覽器視覺驗收須部署後進行。
