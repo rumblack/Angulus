@@ -324,7 +324,7 @@ function setup(){// Keep document.title from HTML head, matching Open Graph prev
  initializeCheckoutEnhancements();$('checkout-form').addEventListener('submit',submitOrder);$('checkout-form').addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))clearCheckoutFieldError(e.target);});$('checkout-form').addEventListener('change',e=>{if(e.target.matches('input,select,textarea'))clearCheckoutFieldError(e.target);});initializePendingRecovery();showCatalogNotice('');loadManagedCatalog();if(location.hash==='#commission')currentCategory='客製化委託';renderFilters();renderProducts();renderCart();}
 function categories(){return shopTabs;}
 function categoryOf(p){if(p.price===null)return '客製化委託';const c=p.shopCategory||p.category;return shopTabs.includes(c)?c:'常駐商品';}
-function selectCategory(c){if(!shopTabs.includes(c))return;catalogEntryToken++;const host=$('products');if(host){host.style.height='';host.style.overflow='';host.style.transition='';}currentCategory=c;renderFilters();renderProducts();}
+function selectCategory(c){if(!shopTabs.includes(c))return;catalogEntryToken++;const host=$('products');if(host){host.style.minHeight='';host.style.height='';host.style.overflow='';host.style.transition='';}currentCategory=c;renderFilters();renderProducts();}
 function renderFilters(){
  $('filters').innerHTML=categories().map(c=>`<button type="button" role="tab" class="${c===currentCategory?'active':''}" data-cat="${safe(c)}" aria-selected="${c===currentCategory}" aria-controls="${c==='客製化委託'?'commission':c==='裝備訂製'?'equipment':'products'}">${safe(c)}</button>`).join('');
  $('filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>selectCategory(b.dataset.cat)));
@@ -334,8 +334,8 @@ function changeQuantity(id,delta){
  const next=Math.max(0,Math.min(99,(cart[id]||0)+delta));if(next)cart[id]=next;else delete cart[id];
  save();renderProducts();renderCart();if(delta>0)pulseMobileOrderBar();
 }
-// V1.4.12: One-time transition from stocktaking tableau to live product cards.
-// The source list is still authoritative: no placeholder prices are ever displayed.
+// V1.4.13: Lightweight first-load overlay. Avoid animating height or forced layout
+// after new product cards mount; only opacity/transform are animated.
 let catalogEntryToken=0;
 function transitionCatalogToProducts(){
  const host=$('products');
@@ -343,32 +343,33 @@ function transitionCatalogToProducts(){
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!loader||host.hidden||!catalogReady||reduced){renderProducts();return;}
  const token=++catalogEntryToken;
- const oldHeight=Math.ceil(host.getBoundingClientRect().height);
- // Keep the existing scene occupying its space while it fades away.
- host.style.height=oldHeight+'px';
- host.style.overflow='hidden';
+ // Measure the existing tableau once, before any DOM replacement.
+ const previousHeight=Math.ceil(host.getBoundingClientRect().height);
+ loader.remove();
+ renderProducts();
+ if(token!==catalogEntryToken||host.hidden)return;
+ const cards=Array.from(host.querySelectorAll('.product-card'));
+ // Keep the original space available. The real cards determine any extra height;
+ // no per-frame height calculation, transition or forced synchronous reflow.
+ host.style.minHeight=previousHeight+'px';
+ host.classList.add('catalog-transitioning');
+ loader.classList.add('catalog-loader-overlay');
+ loader.setAttribute('aria-hidden','true');
+ host.appendChild(loader);
+ cards.forEach((card,i)=>{
+  card.classList.add('catalog-product-enter');
+  card.style.setProperty('--catalog-enter-delay',Math.min(i,30)*0.05+'s');
+ });
  loader.classList.add('catalog-loader-exit');
- window.setTimeout(()=>{
+ const finish=()=>{
   if(token!==catalogEntryToken)return;
-  if(host.hidden){host.style.height='';host.style.overflow='';return;}
-  renderProducts();
-  const cards=Array.from(host.querySelectorAll('.product-card'));
-  cards.forEach((card,i)=>{
-   card.classList.add('catalog-product-enter');
-   card.style.setProperty('--catalog-enter-delay',Math.min(i,30)*0.05+'s');
-  });
-  const targetHeight=host.scrollHeight;
-  // height is animated, not abruptly switched to auto (which cannot transition).
-  host.style.transition='height 380ms ease';
-  host.style.height=oldHeight+'px';
-  void host.offsetHeight;
-  window.requestAnimationFrame(()=>{if(token===catalogEntryToken)host.style.height=targetHeight+'px';});
-  window.setTimeout(()=>{
-   if(token!==catalogEntryToken)return;
-   host.style.height='';host.style.overflow='';host.style.transition='';
-   cards.forEach(card=>card.style.removeProperty('--catalog-enter-delay'));
-  },Math.max(420,Math.min(cards.length,30)*50+480));
- },220);
+  loader.remove();
+  host.classList.remove('catalog-transitioning');
+  host.style.minHeight='';
+  cards.forEach(card=>{card.classList.remove('catalog-product-enter');card.style.removeProperty('--catalog-enter-delay');});
+ };
+ // A single clean-up, independent of how many cards or frame measurements.
+ window.setTimeout(finish,Math.max(650,Math.min(cards.length,30)*50+480));
 }
 function renderProducts(){
  const customTab=currentCategory==='客製化委託';const equipmentTab=currentCategory==='裝備訂製';$('products').hidden=customTab||equipmentTab;$('commission').hidden=!customTab;$('equipment').hidden=!equipmentTab;$('products').setAttribute('aria-label',currentCategory);if(customTab||equipmentTab)return;

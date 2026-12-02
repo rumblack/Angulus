@@ -4951,3 +4951,23 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 @keyframes catalog-product-place{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.catalog-counter-shelves{gap:6px}.catalog-counter-jar{width:34px}.catalog-counter-bottle{width:20px}}
 @media(prefers-reduced-motion:reduce){.catalog-loader-exit,.catalog-product-enter{animation:none!important;opacity:1!important;transform:none!important}}
+
+
+/* V1.4.13 — Composite-only loader-to-products transition; no animated height. */
+.product-grid.catalog-transitioning{position:relative;}
+.catalog-loader.catalog-loader-overlay{
+ position:absolute;inset:0 0 auto;z-index:3;width:100%;
+ pointer-events:none;will-change:opacity,transform;
+}
+.catalog-loader.catalog-loader-overlay.catalog-loader-exit{
+ animation:catalog-scene-fadeout 270ms ease-out forwards;
+}
+.product-grid .product-card.catalog-product-enter{
+ animation:catalog-product-place 420ms cubic-bezier(.2,.7,.25,1) both;
+ animation-delay:var(--catalog-enter-delay,0s);
+ will-change:opacity,transform;
+}
+@media(prefers-reduced-motion:reduce){
+ .catalog-loader.catalog-loader-overlay.catalog-loader-exit,
+ .product-grid .product-card.catalog-product-enter{animation:none!important;opacity:1!important;transform:none!important;}
+}
