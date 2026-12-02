@@ -112,6 +112,21 @@ function updateEquipmentSetChoices(){
 function renderEquipmentNameOptions(){
  const holder=$('equipment-name-options');
  if(!holder)return;
+ // V1.4.11：資料未完成同步時，不要讓「其他」被誤認為唯一訂製方案。
+ if(!catalogReady){
+  selectedEquipmentName='';selectedEquipmentSet='';
+  updateEquipmentSetChoices();
+  const msg=catalogFailed
+   ? '裝備方案暫時無法同步，請稍後重新整理頁面。'
+   : '店主正在核對裝備方案與最新報價，請稍候……';
+  holder.setAttribute('aria-busy',String(!catalogFailed));
+  holder.innerHTML='<div class="equipment-catalog-message '+(catalogFailed?'is-error':'is-loading')+'" role="status">'+
+   (catalogFailed?'':'<span class="equipment-catalog-spinner" aria-hidden="true"></span>')+
+   '<span>'+msg+'</span></div>';
+  $('equipment-name-hint').hidden=true;
+  return;
+ }
+ holder.removeAttribute('aria-busy');
  selectedEquipmentName='';selectedEquipmentSet='';
  $('equipment-details').placeholder='請填寫裝備等級、品質、特殊要求、希望交期或其他細節';
  updateEquipmentSetChoices();
@@ -198,16 +213,16 @@ const CATALOG_MSG={
 };
 function loadManagedCatalog(){
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(catalogUrl)){
-  catalogFailed=true;showCatalogNotice(CATALOG_MSG.notSet);return;
+  catalogFailed=true;showCatalogNotice(CATALOG_MSG.notSet);renderEquipmentNameOptions();return;
  }
  const callback='angulusCatalog_'+Math.random().toString(36).slice(2)+'_'+Date.now();
  const node=document.createElement('script');let settled=false;
  const clean=()=>{clearTimeout(timer);node.remove();try{delete window[callback];}catch(e){window[callback]=undefined;}};
- const fail=()=>{if(settled)return;settled=true;clean();catalogFailed=true;showCatalogNotice(CATALOG_MSG.failed);renderProducts();};
+ const fail=()=>{if(settled)return;settled=true;clean();catalogFailed=true;showCatalogNotice(CATALOG_MSG.failed);renderProducts();renderEquipmentNameOptions();};
  const timer=setTimeout(fail,12000);
  window[callback]=data=>{
   if(settled)return;settled=true;clean();
-  if(!data||data.ok!==true||!Array.isArray(data.products)){catalogFailed=true;showCatalogNotice(CATALOG_MSG.invalid);renderProducts();return;}
+  if(!data||data.ok!==true||!Array.isArray(data.products)){catalogFailed=true;showCatalogNotice(CATALOG_MSG.invalid);renderProducts();renderEquipmentNameOptions();return;}
   // V1.4.02：逐筆檢查，格式有誤的商品只隱藏該筆，不讓整間店停擺
   const ids=new Set();
   const accepted=data.products.filter(x=>{
@@ -216,7 +231,7 @@ function loadManagedCatalog(){
   });
   const skipped=data.products.length-accepted.length;
   if(skipped)console.warn(`Angulus：商品價格表有 ${skipped} 筆資料格式異常，已暫時隱藏。`);
-  if(!accepted.length){catalogFailed=true;showCatalogNotice(CATALOG_MSG.invalid);renderProducts();return;}
+  if(!accepted.length){catalogFailed=true;showCatalogNotice(CATALOG_MSG.invalid);renderProducts();renderEquipmentNameOptions();return;}
   const before=products;const prev=cart;const next={};const removed=[];
   products=accepted.map(x=>({...x,pack:String(x.pack||''),desc:String(x.desc||''),badge:String(x.badge||'')}));
   for(const [id,value] of Object.entries(prev)){
@@ -306,7 +321,7 @@ function setup(){// Keep document.title from HTML head, matching Open Graph prev
   custom.push({name:'【裝備訂製】'+name+'／'+setLabel,detail:`大類：${selectedEquipmentType}\n職業：${selectedEquipmentJob.name}（${selectedEquipmentJob.abbr}）\n訂製方式：${setLabel}\n數量：${qty} ${selectedEquipmentSet==='整套'?'套':'件／份'}\n${details}`,type:'裝備訂製',equipmentType:selectedEquipmentType,equipmentJob:selectedEquipmentJob.name,equipmentName:name,equipmentSet:name==='其他'?'其他':selectedEquipmentSet,quantity:qty});
   $('equipment-form').reset();selectedEquipmentName='';selectedEquipmentSet='';renderEquipmentNameOptions();status.textContent='裝備訂製已加入訂購申請單，待店主報價。';status.className='custom-status success';renderCart();
  });
- initializeCheckoutEnhancements();$('checkout-form').addEventListener('submit',submitOrder);$('checkout-form').addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))clearCheckoutFieldError(e.target);});$('checkout-form').addEventListener('change',e=>{if(e.target.matches('input,select,textarea'))clearCheckoutFieldError(e.target);});initializePendingRecovery();showCatalogNotice(CATALOG_MSG.loading);loadManagedCatalog();if(location.hash==='#commission')currentCategory='客製化委託';renderFilters();renderProducts();renderCart();}
+ initializeCheckoutEnhancements();$('checkout-form').addEventListener('submit',submitOrder);$('checkout-form').addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))clearCheckoutFieldError(e.target);});$('checkout-form').addEventListener('change',e=>{if(e.target.matches('input,select,textarea'))clearCheckoutFieldError(e.target);});initializePendingRecovery();showCatalogNotice('');loadManagedCatalog();if(location.hash==='#commission')currentCategory='客製化委託';renderFilters();renderProducts();renderCart();}
 function categories(){return shopTabs;}
 function categoryOf(p){if(p.price===null)return '客製化委託';const c=p.shopCategory||p.category;return shopTabs.includes(c)?c:'常駐商品';}
 function selectCategory(c){if(!shopTabs.includes(c))return;currentCategory=c;renderFilters();renderProducts();}

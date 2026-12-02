@@ -4850,3 +4850,73 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 @media(max-width:720px){.catalog-loader{grid-template-columns:1fr}.catalog-loader-card{padding:20px;min-height:190px}.catalog-loader-featured{padding:21px}.catalog-loader-copy h3{font-size:23px}.catalog-loader-lead{font-size:13px}.catalog-counter-scene{height:150px}.catalog-loader-shelf{min-height:0}}
 @media(prefers-reduced-motion:reduce){.catalog-goods,.catalog-counter-bottle,.catalog-counter-jar,.catalog-book-check::after,.catalog-loader-seal-ring{animation:none;opacity:1;transform:none}}
 .product-grid>.catalog-loader,.product-grid>.catalog-placeholder-error{grid-column:1/-1;}
+
+
+/* V1.4.11 — 商品載入：左側文字／右側櫃台，不讓標籤撐寬或畫面錯位 */
+.catalog-loader-featured{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(255px,.8fr);
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-areas:'kicker counter' 'copy counter';
+  align-items:start;
+  gap:10px 24px;
+}
+.catalog-loader-featured>.catalog-loader-kicker{
+  grid-area:kicker;
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  justify-self:start;
+  align-self:start;
+  box-sizing:border-box;
+  white-space:normal;
+}
+.catalog-loader-featured>.catalog-loader-copy{grid-area:copy;min-width:0;align-self:start;}
+.catalog-loader-featured>.catalog-counter-scene{
+  grid-area:counter;
+  justify-self:stretch;
+  align-self:center;
+  min-width:0;
+  box-sizing:border-box;
+}
+/* 商品上架 → 停留 → 淡出 → 重複，每輪五秒；不同商品仍錯開 */
+@keyframes catalog-place-v1411{
+  0%{opacity:0;transform:translateY(-13px)}
+  17%{opacity:1;transform:translateY(2px)}
+  24%,72%{opacity:1;transform:translateY(0)}
+  86%,100%{opacity:0;transform:translateY(9px)}
+}
+.catalog-counter-jar,.catalog-counter-bottle,.catalog-goods{
+  animation-name:catalog-place-v1411;
+  animation-duration:5s;
+  animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+  animation-fill-mode:both;
+}
+@media(max-width:860px){
+  .catalog-loader-featured{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    grid-template-areas:'kicker' 'copy' 'counter';
+    gap:12px;
+  }
+  .catalog-loader-featured>.catalog-counter-scene{width:100%;margin-top:4px;}
+}
+/* 裝備方案同步期間顯示等待／失敗狀態，不把「其他」當成唯一可選項 */
+.equipment-catalog-message{
+  width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;
+  padding:18px 20px;border:1px solid #d8c9ae;border-radius:10px;
+  background:#faf5eb;color:#5d513e;line-height:1.75;font-size:14px;
+}
+.equipment-catalog-message.is-error{background:#fff4ec;border-color:#d7b8a4;color:#87513c;}
+.equipment-catalog-spinner{
+  display:inline-block;flex:0 0 18px;height:18px;border-radius:50%;
+  border:2px solid #c8b18b;border-top-color:#174875;
+  animation:catalog-loader-spin 1s linear infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  .catalog-counter-jar,.catalog-counter-bottle,.catalog-goods{
+    animation:none!important;opacity:1!important;transform:none!important;
+  }
+  .equipment-catalog-spinner{animation:none!important;}
+}
