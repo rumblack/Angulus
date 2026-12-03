@@ -4571,12 +4571,11 @@ main.lookup-page.marble-area {
 
 /* V1.4.30 — persistent review dialog, mirrors original background receipt flow. */
 .confirm-paper.is-progress>.order-header{display:none;}
-.order-dialog-progress[hidden],.order-dialog-record[hidden],.order-dialog-record #order-dialog-code-wrap[hidden],
-.order-dialog-result-actions[hidden],.order-dialog-steps[hidden],#order-dialog-review-actions[hidden],#order-confirm-details[hidden]{display:none!important;}
+/* All hidden dialog descendants are handled by #order-confirm-dialog [hidden] below. */
 .order-dialog-progress{text-align:center;padding:8px 0 2px;}
 .order-dialog-stage-kicker{color:#927651;font:700 11px Georgia,serif;letter-spacing:.17em;}
 .order-dialog-stage-symbol{display:grid;place-items:center;margin:13px auto;color:#A17D4F;font-size:31px;width:58px;height:58px;border:1px solid #d4bb91;border-radius:50%;background:#fff8e9;}
-.order-dialog-stage-symbol.is-writing{animation:angulus-order-writing 2.1s ease-in-out infinite;}
+
 @keyframes angulus-order-writing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 .order-dialog-progress h3{margin:7px 0 9px;font-family:'Noto Serif TC',serif;color:#153e67;font-size:22px;}
 .order-dialog-stage-text{font-size:13px;line-height:1.8;color:#685b46;margin:0 auto 15px;max-width:48ch;overflow-wrap:anywhere;}
@@ -4588,17 +4587,17 @@ main.lookup-page.marble-area {
 
 .order-dialog-step.is-active{color:#174775;font-weight:700;}
 
-.order-dialog-record{margin:18px 0;text-align:left;border:1px solid #c7a771;border-radius:8px;background:#fff8e7;padding:14px 16px;}
+.order-dialog-record{margin:18px 0;text-align:left;border:1px solid #c7a771;border-radius:8px;background:#fff8e7;}
 .order-dialog-record label{display:block;color:#534b3b;font-weight:700;font-size:13px;margin:4px 0 9px;}
 .order-dialog-record-value{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;}
 .order-dialog-record-value strong,.order-dialog-record-value code{font-size:14px;color:#143f67;overflow-wrap:anywhere;word-break:break-all;min-width:0;flex:1;}
-.order-dialog-record-value .btn{font-size:12px;padding:8px 10px;flex:0 0 auto;}
-#order-dialog-code-wrap{border-top:1px solid #e5d6bd;padding-top:12px;margin-top:12px;}
+.order-dialog-record-value .btn{flex:0 0 auto;}
+
 .order-dialog-small{text-align:left;font-size:12px;color:#665a49;line-height:1.6;}
-.order-dialog-result-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
-.order-dialog-result-actions .btn{flex:1 1 170px;text-align:center;justify-content:center;}
-@media(max-width:540px){.order-confirm-dialog{max-height:90dvh}.confirm-paper{max-height:90dvh}.order-dialog-record-value .btn{flex:0 0 auto}.order-dialog-result-actions .btn{flex:1 1 100%;}}
-@media(prefers-reduced-motion:reduce){.order-dialog-stage-symbol.is-writing,.order-dialog-step.is-active>span{animation:none!important;}}
+.order-dialog-result-actions{display:flex;margin-top:18px;}
+.order-dialog-result-actions .btn{text-align:center;justify-content:center;}
+@media(max-width:540px){.order-confirm-dialog{max-height:90dvh}.confirm-paper{max-height:90dvh}.order-dialog-record-value .btn{flex:0 0 auto}}
+
 
 
 /* V1.4.31 — 送單彈窗視覺與狀態修正：保留背景原本的收件紀錄。 */
@@ -4606,9 +4605,9 @@ main.lookup-page.marble-area {
 .order-dialog-step .step-icon{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;font-size:11px;box-sizing:border-box;border:1.5px solid #cfc2a8;color:transparent;animation:none;line-height:1;}
 .order-dialog-step.is-done .step-icon{background:#3e806d;border-color:#3e806d;color:#fff;}
 .order-dialog-step.is-active .step-icon{border:2px solid #ead7ad;border-top-color:#b88d45;animation:catalog-loader-spin 1s linear infinite;color:transparent;}
-.order-dialog-step.is-active>span.step-icon{animation:catalog-loader-spin 1s linear infinite;}
+
 .order-dialog-step .step-label{flex:1;min-width:0;}
-.order-dialog-stage-symbol.is-writing{animation:none;}
+
 .order-dialog-stage-symbol img{width:30px;height:56px;margin-top:-6px;object-fit:contain;animation:angulus-order-writing 2.1s ease-in-out infinite;}
 [data-phase="success"] .order-dialog-stage-symbol{background:radial-gradient(circle,#fff6dc,#f3dfa9);border:2px solid #c9a35e;color:#8e6a2e;box-shadow:0 0 0 6px rgba(216,180,106,.18),0 0 22px rgba(216,180,106,.55);position:relative;}
 [data-phase="success"] .order-dialog-stage-symbol::before,[data-phase="success"] .order-dialog-stage-symbol::after{content:'✦';position:absolute;font-size:10px;color:#d4aa56;opacity:0;animation:angulus-success-sparkle .95s ease-out 1 both;}
@@ -4642,3 +4641,6 @@ main.lookup-page.marble-area {
 #order-dialog-done.is-text:hover{transform:none;box-shadow:none;}
 .order-dialog-close-note{margin:-4px 0 0;font-size:11.5px;color:#9a8a6e;text-align:center;line-height:1.65;}
 @media(prefers-reduced-motion:reduce){.order-dialog-stage-symbol img,.order-dialog-step.is-active .step-icon,.order-dialog-step.is-active>span.step-icon,.order-dialog-flow::after{animation:none!important;}.order-dialog-stage-symbol::before,.order-dialog-stage-symbol::after{display:none!important;}}
+
+/* V1.4.32 — Keep each four-character pending verification ID group intact on mobile. */
+[data-phase="uncertain"] #order-dialog-id{font:600 14px/1.6 Consolas,monospace;word-spacing:2px;word-break:normal;overflow-wrap:normal;}

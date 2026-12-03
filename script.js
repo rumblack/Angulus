@@ -539,7 +539,6 @@ function setOrderDialogPhase(phase, data={}){
  $('order-dialog-symbol').innerHTML=phase==='sending'
   ?'<img src="assets/angulus-quill.svg" alt="">'
   :(phase==='success'||phase==='formspree'?'✓':'!');
- $('order-dialog-symbol').classList.toggle('is-writing',phase==='sending');
  const steps=$('order-dialog-steps');
  steps.hidden=phase!=='sending';
  $('order-dialog-wait').hidden=phase!=='sending';

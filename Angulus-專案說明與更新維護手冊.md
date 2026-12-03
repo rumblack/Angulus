@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.31（送單彈窗狀態、插圖、成功憑證與按鈕層級修正）**
+**目前封包：V1.4.33（送單彈窗歷史樣式保守整理與全檔引用檢查）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -25,7 +25,7 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.31 正確部署方法（優先閱讀）
+## 二、目前 V1.4.33 正確部署方法（優先閱讀）
 
 **V1.4.25 起沿用素材：`assets/angulus-quill.svg`，請確認 GitHub Pages 已部署此檔，否則羽毛筆將無法顯示。**
 
@@ -35,7 +35,7 @@
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
 1. 備份線上現有的 `index.html`、`orders.html`、`script.js`、`styles.css`。
-2. 覆蓋 GitHub 儲存庫中的這四個檔案；其他前端設定、後端與既有 SVG 素材無須重傳。
+2. 覆蓋 GitHub 儲存庫中的以上四個檔案；其他前端設定、後端與既有 SVG 素材無須重傳。
 3. GitHub Pages 部署後以無痕視窗測試：商品清單、購物車、裝備訂製、委託查詢以及手機載入畫面。
 4. 確認 `assets/angulus-quill.svg` 和 `assets/potions/` 四個 SVG 仍存在。
 
@@ -43,6 +43,21 @@
 
 
 
+
+### V1.4.33｜送單彈窗保守清理與引用稽核
+- Chromium 隔離測試：390／760／900／1440px × 一般／減少動態 × 七種狀態，總計 56 組基準對照，抽查主要元件計算樣式和尺寸未見差異。
+- 以 V1.4.32 為基準，清理送單彈窗舊版 CSS 覆寫（不變動當前版面）。
+- 移除已由 V1.4.31 羽毛筆圖片動畫取代、且再無樣式作用的 `is-writing` 類別設定。
+- 消除送單彈窗舊版憑證內距、舊 flex 配置、步驟動畫重複宣告、原本已由通用 `[hidden]` 規則涵蓋的清單。
+- 保留商品、購物車、收單／回執核對、待核對、客戶資料儲存、Formspree、Discord 及 Google Apps Script 全部行為。
+- 原始碼引用檢查不能證明 Apps Script 的外部呼叫；後端檔案全部未動。
+- 版本快取更新至 V1.4.33。前端需覆蓋 `index.html`、`orders.html`、`script.js`、`styles.css`；無需重新部署 GAS。
+
+### V1.4.32｜手機版待核對識別碼換行修正
+- `styles.css` 針對 `data-phase="uncertain"` 的 `#order-dialog-id` 改用與查詢碼相同的等寬字型、尺寸和字距。
+- 加入 `word-break:normal` 以及 `overflow-wrap:normal`，讓以空格分隔的每四字元群組不會從中間斷開。
+- 不變更原始識別碼、顯示分組及複製行為；背景表單資訊與送單邏輯不變。
+- 僅需部署 `index.html`、`orders.html`、`styles.css`，不需重部署 GAS。
 
 ### V1.4.31｜送單彈窗完整狀態美術修正
 - 明確覆蓋 `[hidden]`，避免 `.btn` 等元件樣式顯示不應存在的按鈕。
