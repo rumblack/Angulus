@@ -368,16 +368,8 @@ function catalogGoodsSvg(kind){
   <path d="M25 10 L52 21 L52 49 M21 12 L47 23" stroke="#A17D4F" stroke-width="3"/>
   <path d="M35 28 Q26 15 34 13 Q43 16 35 28 M35 28 Q40 15 45 19 Q49 25 35 28" fill="#F1E2BF"/>
  `);
- const palette={strength:'#CA4B5F',intelligence:'#477FCB',dexterity:'#39A49C',mind:'#BE86C8'};
- const fill=palette[kind]||palette.strength;
- return wrap(46,78,`
-  <path d="M18 12 V22 Q18 26 12 31 Q7 35 7 43 V64 Q7 72 15 72 H31 Q39 72 39 64 V43 Q39 35 34 31 Q28 26 28 22 V12" fill="${fill}" stroke="#997951"/>
-  <rect x="16" y="6" width="14" height="13" rx="2" fill="#C9AD7D"/>
-  <path d="M17 9 H29 M17 13 H29" stroke="#9A7952" stroke-width=".7"/>
-  <path d="M12 42 Q12 37 16 33" stroke="#FFF8E9" stroke-width="3" stroke-opacity=".76"/>
-  <rect x="12" y="49" width="22" height="14" rx="3" fill="#FFF7E6" stroke="#C8AD86"/>
-  <path d="M23 53 L26 56 L23 59 L20 56 Z" fill="${fill}" stroke="none"/>
- `);
+ const potionKinds=new Set(['strength','intelligence','dexterity','mind']);
+ if(potionKinds.has(kind)) return `<img class="catalog-item-asset catalog-potion-asset" src="assets/potions/${kind}.svg?v=1.4.28" alt="" aria-hidden="true" decoding="async">`;
 }
 
 // V1.4.14: Strict two-phase handoff. Do not mount any product cards underneath

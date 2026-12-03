@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.26（委託查詢標題置中修正、首頁連結改為網站根網址）**
+**目前封包：V1.4.29（第二輪未使用 CSS 清理）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -16,6 +16,7 @@
 | `config.js` | 店舖前端設定與 Apps Script 端點配置 |
 | `assets/jobs/` | 33 張 FF14 職業圖示 |
 | `assets/angulus-quill.svg` | 首頁與查單頁共用的 A 款短桿羽毛筆 |
+| `assets/potions/` | 四種寶藥瓶獨立 SVG（力量、智力、靈巧、精神） |
 | `google-apps-script/Code.gs` | 接單、目錄及 Discord 相關後端入口 |
 | `google-apps-script/DiscordNotificationV1408.gs` | Discord 發送稽核、漏單檢測及有限重試 |
 | `google-apps-script/CatalogAutoId.gs` | 商品目錄編號輔助程式 |
@@ -24,22 +25,45 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.26 正確部署方法（優先閱讀）
+## 二、目前 V1.4.29 正確部署方法（優先閱讀）
 
 **V1.4.25 起沿用素材：`assets/angulus-quill.svg`，請確認 GitHub Pages 已部署此檔，否則羽毛筆將無法顯示。**
+
+**V1.4.27 新增寶藥素材：`assets/potions/strength.svg`、`intelligence.svg`、`dexterity.svg`、`mind.svg`。若未上傳，載入畫面的四種寶藥將無法顯示。**
 
 
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
-1. 先備份 GitHub Pages 目前的 `index.html`、`orders.html`、`styles.css`。
-2. 取本 ZIP 的 `index.html`、`orders.html`、`styles.css` 覆蓋 GitHub 儲存庫根目錄中的同名檔；若先前尚未部署，亦須新增 `assets/angulus-quill.svg`。
-3. GitHub Pages 部署完成後，使用無痕視窗或強制重新整理測試。
-4. 驗證商品載入動畫、裝備訂製等待畫面及商品實際同步結果。
+1. 備份線上現有的 `index.html`、`orders.html`、`styles.css`。
+2. 僅覆蓋 GitHub 儲存庫中的這三個檔案；其他前端 JS 與既有 SVG 素材無須重傳。
+3. GitHub Pages 部署後以無痕視窗測試：商品清單、購物車、裝備訂製、委託查詢以及手機載入畫面。
+4. 確認 `assets/angulus-quill.svg` 和 `assets/potions/` 四個 SVG 仍存在。
 
-本版本保留已精簡的 `config.js`、訂單查詢頁、後端與原有訂單、報價及結算邏輯。整包上傳前，若線上版本有自訂變更，請先合併差異。
+本版本僅刪除已確認沒有靜態或動態引用的舊版 CSS 類別；不調整功能邏輯與現行版面的有效宣告。
 
 
 
+
+### V1.4.29｜第二輪未使用 CSS 清理
+- 以 V1.4.28 為基準，交叉比對目前 HTML、`script.js`、`order-lookup.js` 及 `config.js`。
+- 只清除下列已不再使用的舊類別及其樣式：`brand-icon`、`photo-plaque`、`flourish`、`demo-disclaimer`、`commission-banner`、`commission-image`、`commission-text`、`btn-parchment`、`dialog-card`、`close-dialog`、`dialog-heading`、`text-badge`、`equipment-selection-summary`、`brand-gem`、`equipment-fixed-hint`。
+- 對包含多個選擇器的規則，只移除廢棄選擇器，保留仍在使用的 `.pin`、`.steps span`、`.order-header h2`、`.notes-head`、`.form-status` 等。
+- 保留動態產生的 `.role-*` 職業配色、`dialog` 元素與既有 `.order-confirm-dialog`，未清除可能透過 Apps Script 觸發器呼叫的函式。
+- JavaScript、GAS、SVG 原始素材及其快取版本皆未修改。只有 CSS、兩個 HTML 的版本資訊及本維護手冊更新。
+- 此為原始碼層級的保守清理；正式試算表、Discord 與線上完整操作流程未執行端對端測試。
+
+### V1.4.28｜使用者提供寶藥 SVG 原檔替換
+- 四款寶藥 SVG 按對應種類，直接複製使用者上傳的原始檔案，圖像位元組未經編修。
+- 替換 `assets/potions/strength.svg`、`intelligence.svg`、`dexterity.svg`、`mind.svg`。
+- `script.js` 的 SVG 快取參數改為 `?v=1.4.28`，避免 GitHub Pages 使用舊版素材。
+- 首頁與委託查詢頁版本號、檔案快取參數更新至 V1.4.28。
+- 沒有修改既有動畫節奏、CSS 排版、商品同步、查單與 Apps Script。
+
+### V1.4.27｜寶藥瓶外型改版與獨立 SVG 素材
+- 載入頁面四種寶藥瓶改為參考指定瓶型重新繪製，外觀更接近瓶身收腰、長頸與菱形飾帶的造型。
+- 將力量／智力／靈巧／精神四種寶藥拆成獨立 SVG 素材，新增於 `assets/potions/`。
+- 首頁載入場景與貨架中的寶藥，改為共用外部 SVG 檔案，不再由 `script.js` 行內輸出。
+- 更新首頁與查詢頁版本資訊為 V1.4.27。
 
 ### V1.4.26｜查單標題真正置中與首頁連結修正
 - 查詢頁「尋找我的委託」標題文字以卡片中央為基準；羽毛筆改為文字旁絕對定位的裝飾，不再參與文字置中計算。手機版沿用較小羽毛筆尺寸。

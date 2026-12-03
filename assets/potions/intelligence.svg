@@ -1,0 +1,35 @@
+<svg viewBox="0 0 46 78" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="intelligence potion">
+ <defs>
+  <clipPath id="body-int"><path d="M16.8 17.4 L5.4 23.2 Q4.6 24 5.1 24.8 L19 62.4 H27 L40.9 24.8 Q41.4 24 40.6 23.2 L29.2 17.4 Z"/></clipPath>
+  <linearGradient id="liq-int" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86B0E8"/><stop offset=".45" stop-color="#477FCB"/><stop offset="1" stop-color="#284F8E"/></linearGradient>
+  <linearGradient id="face-int" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".3"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".14"/></linearGradient>
+  <linearGradient id="gold-int" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DC9E"/><stop offset=".5" stop-color="#D2AA5E"/><stop offset="1" stop-color="#A9823F"/></linearGradient>
+  <linearGradient id="glass-int" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7E1EC"/></linearGradient>
+ </defs>
+ <ellipse cx="23" cy="71.4" rx="12" ry="4.4" fill="url(#glass-int)" stroke="#A17D4F" stroke-width="1.1"/>
+ <ellipse cx="23" cy="70.7" rx="8" ry="2.2" fill="#284F8E" fill-opacity=".3"/>
+ <path d="M19.6 62 Q20 65.4 17.8 67.2 H28.2 Q26 65.4 26.4 62 Z" fill="url(#glass-int)" stroke="#A17D4F" stroke-width="1" stroke-linejoin="round"/>
+ <path d="M16.8 17.4 L5.4 23.2 Q4.6 24 5.1 24.8 L19 62.4 H27 L40.9 24.8 Q41.4 24 40.6 23.2 L29.2 17.4 Z" fill="#F8F5F0"/>
+ <g clip-path="url(#body-int)">
+  <path d="M0 26.4 Q11.5 25.4 23 26.4 T46 26.4 V70 H0 Z" fill="url(#liq-int)"/>
+  <path d="M16.8 17.4 L23 21 L29.2 17.4 Z" fill="#F4E3B8" fill-opacity=".6"/>
+  <path d="M18.7 31 L23.0 40.4 L18.7 49.8 L14.399999999999999 40.4 Z" fill="#284F8E" fill-opacity=".7"/><path d="M27.3 31 L31.6 40.4 L27.3 49.8 L23.0 40.4 Z" fill="#284F8E" fill-opacity=".7"/>
+  <g fill="none" stroke="url(#gold-int)" stroke-width="1.2" stroke-linejoin="round"><path d="M18.7 31 L23.0 40.4 L18.7 49.8 L14.399999999999999 40.4 Z"/><path d="M27.3 31 L31.6 40.4 L27.3 49.8 L23.0 40.4 Z"/></g>
+  <path d="M9.4 31.6 L14.4 40.4 M36.6 31.6 L31.6 40.4" stroke="url(#gold-int)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M16.8 17.4 L5.4 23.2 Q4.6 24 5.1 24.8 L19 62.4 H27 L40.9 24.8 Q41.4 24 40.6 23.2 L29.2 17.4 Z" fill="url(#face-int)"/>
+  <path d="M13.6 24 L21 62.4 M32.4 24 L25 62.4 M20.6 17.4 L13.6 24 M25.4 17.4 L32.4 24 M5 24 H41 M23 24 V62.4" fill="none" stroke="#FFFFFF" stroke-opacity=".32" stroke-width=".7"/>
+ </g>
+ <path d="M16.8 17.4 L5.4 23.2 Q4.6 24 5.1 24.8 L19 62.4 H27 L40.9 24.8 Q41.4 24 40.6 23.2 L29.2 17.4 Z" fill="none" stroke="#A17D4F" stroke-width="1.2" stroke-linejoin="round"/>
+ <path d="M8.4 27 L18.2 53.6" fill="none" stroke-linejoin="round" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.7" stroke-linecap="round"/>
+ <path d="M8.6 22.4 L15.4 19" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>
+ <path d="M17.2 12 H28.8 L29.2 17.4 H16.8 Z" fill="url(#glass-int)" stroke="#A17D4F" stroke-width="1.1" stroke-linejoin="round"/>
+ <path d="M19.4 13.2 V16.4" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round"/>
+ <g transform="translate(23 12) scale(.95) translate(-23 -12)">
+ <rect x="15.8" y="9.6" width="14.4" height="2.8" rx="1.2" fill="url(#glass-int)" stroke="#A17D4F" stroke-width="1"/>
+ <path d="M14.6 10 Q12.8 2.2 23 1.4 Q33.2 2.2 31.4 10 Q23 11.4 14.6 10 Z" fill="url(#gold-int)" stroke="#8E6E3E" stroke-width=".9" stroke-linejoin="round"/>
+ <g fill="none" stroke="#9A7840" stroke-width=".55" stroke-linecap="round">
+  <path d="M17.8 8.2 Q18.4 5.4 20.8 5.8 Q22.2 7.4 20.6 8.4"/><path d="M25 8.2 Q24.8 5.2 27.4 5.4 Q28.8 7 27.2 8.4"/><path d="M21.2 3.6 Q23 2.6 24.8 3.6"/><path d="M22.2 8.8 Q23 7.4 23.8 8.8"/>
+ </g>
+ <path d="M16.6 7.6 Q16.8 3.8 20.6 3" fill="none" stroke="#FFF3CF" stroke-width=".8" stroke-linecap="round"/>
+ </g>
+</svg>

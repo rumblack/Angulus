@@ -79,22 +79,6 @@ img {
   white-space: nowrap;
 }
 
-.brand-icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  transform: rotate(45deg);
-  font-size: 29px;
-  color: #e9d4a4;
-  border-radius: 5px;
-}
-
-.brand-icon::first-letter {
-  transform: rotate(-45deg);
-}
-
 .brand strong {
   display: block;
   font: 700 25px "Noto Serif TC",serif;
@@ -176,20 +160,6 @@ img {
   border: 1px solid #c7aa72;
 }
 
-
-.photo-plaque {
-  position: absolute;
-  right: 15px;
-  bottom: 18px;
-  z-index: 1;
-  background: #0a2536be;
-  border: 1px solid #b98e51;
-  color: #f1dfbe;
-  padding: 7px 12px;
-  font: 600 12px "Cormorant Garamond",serif;
-  letter-spacing: .14em;
-}
-
 .marble-area {
   background-color: #f6f6f3;
   background-image: linear-gradient(113deg,transparent 0%,#d6d9dc35 43%,transparent 45%,transparent 76%,#c6cbcd23 77%,transparent 80%),radial-gradient(ellipse at 80% 20%,#d1d7d427,transparent 35%),linear-gradient(155deg,#fff,#f1f0ed 63%,#fff);
@@ -234,7 +204,7 @@ img {
   margin: 0 0 26px;
 }
 
-.section-heading small,.dialog-heading small {
+.section-heading small {
   font: 700 13px "Cormorant Garamond",serif;
   letter-spacing: .21em;
   color: #9c7a49;
@@ -248,11 +218,6 @@ img {
 
 .section-heading p {
   color: #777;
-}
-
-.flourish {
-  font-size: 29px;
-  color: #a18756;
 }
 
 .filters {
@@ -335,46 +300,10 @@ img {
   background: #e9d1a7;
 }
 
-.demo-disclaimer {
-  font-size: 11px;
-  color: #777;
-  text-align: center;
-  margin-top: 13px;
-}
-
-.commission-banner {
-  scroll-margin-top: 25px;
-  grid-template-columns: 38% 1fr;
-  color: white;
-  margin: 40px 0 37px;
-  border: 3px double #c9a367;
-  box-shadow: 0 8px 19px #152f3940;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
 .kicker {
   font: 700 14px "Cormorant Garamond",serif;
   letter-spacing: .16em;
   color: #e7c488;
-}
-
-.commission-text h2 {
-  font: 600 24px "Noto Serif TC",serif;
-  margin: 8px 0 12px;
-}
-
-.commission-text p {
-  font-size: 13px;
-  line-height: 1.9;
-  color: #e7edf1;
-}
-
-.btn-parchment {
-  background: #f2e4c7;
-  color: #493c2b;
-  font-size: 12px;
-  border: 1px solid #b6986a;
 }
 
 .steps div {
@@ -697,41 +626,6 @@ dialog::backdrop {
   background: #0a1b2bd2;
 }
 
-.dialog-card {
-  padding: 28px;
-  display: grid;
-  gap: 18px;
-}
-
-.close-dialog {
-  justify-self: end;
-  border: 0;
-  background: transparent;
-  font-size: 21px;
-}
-
-.dialog-heading {
-  text-align: center;
-}
-
-.dialog-heading h2 {
-  font: 700 28px "Noto Serif TC",serif;
-  margin: 5px;
-}
-
-.dialog-heading p {
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.dialog-card label {
-  font-size: 13px;
-}
-
-.dialog-card .btn {
-  width: 100%;
-}
-
 @media (max-width:1000px) {
   .content-grid {
     grid-template-columns: minmax(0,1fr) 310px;
@@ -763,12 +657,6 @@ dialog::backdrop {
   }
 
   .brand strong {
-    font-size: 20px;
-  }
-
-  .brand-icon {
-    width: 34px;
-    height: 34px;
     font-size: 20px;
   }
 
@@ -834,14 +722,6 @@ dialog::backdrop {
     margin-top: 5px;
   }
 
-  .commission-banner {
-    grid-template-columns: 1fr;
-  }
-
-  .commission-image {
-    min-height: 175px;
-  }
-
   .footer-inner {
     flex-direction: column;
     text-align: center;
@@ -895,10 +775,6 @@ dialog::backdrop {
     gap: 8px;
   }
 
-  .flourish {
-    font-size: 18px;
-  }
-
   .order-panel {
     padding: 29px 19px;
   }
@@ -911,29 +787,7 @@ dialog::backdrop {
 
 /* V1.3：純文字網站：不載入圖片、不使用影像背景或圖片圖示。保留色彩與 CSS 質感。 */
 
-
-.text-badge {
-  align-self: center;
-  background: #e9ddc7;
-  border: 1px solid #d1b992;
-  color: #614b2e;
-  font-size: 11px;
-  border-radius: 12px;
-  margin-bottom: 7px;
-}
-
-.commission-banner {
-  display: block;
-  min-height: unset;
-  padding: 0;
-  background: linear-gradient(115deg,#092b4c,#144e80);
-}
-
-.commission-text {
-  padding: 35px 38px;
-}
-
-.steps span,.brand-icon,.flourish,.pin,.commission-image {
+.steps span,.pin {
   display: none !important;
 }
 
@@ -962,15 +816,6 @@ footer {
 }
 
 @media (max-width:760px) {
-  
-
-  
-
-  
-
-  .commission-text {
-    padding: 24px 20px;
-  }
 }
 
 @media (max-width:390px) {
@@ -1121,15 +966,15 @@ footer {
   font-size: .6em;
 }
 
-.order-header .heading-icon,.dialog-heading .heading-icon,.notes-head .heading-icon {
+.order-header .heading-icon,.notes-head .heading-icon {
   background: rgba(255,251,242,.5);
 }
 
-.section-heading h2,.order-header h2,.dialog-heading h2,.notes-head,#checkout-form h3 {
+.section-heading h2,.order-header h2,.notes-head,#checkout-form h3 {
   gap: 0;
 }
 
-.order-header h2,.dialog-heading h2,.notes-head,#checkout-form h3 {
+.order-header h2,.notes-head,#checkout-form h3 {
   justify-content: flex-start;
 }
 
@@ -1194,12 +1039,6 @@ footer {
   top: 0;
   color: #7d6a48;
   font-size: .85em;
-}
-
-.text-badge::before {
-  content: "◇";
-  font-size: .9em;
-  color: #a27d47;
 }
 
 .product-card small:first-of-type::before {
@@ -1323,7 +1162,7 @@ label span:not(:only-child) {
   margin: 0 10px 0 0;
 }
 
-.section-heading h2,.order-header h2,.dialog-heading h2,.notes-head,#checkout-form h3 {
+.section-heading h2,.order-header h2,.notes-head,#checkout-form h3 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1331,15 +1170,6 @@ label span:not(:only-child) {
 
 #checkout-form h3,.notes-head {
   justify-content: flex-start;
-}
-
-.commission-text h2 {
-  display: flex;
-  align-items: center;
-}
-
-.commission-text .heading-icon {
-  color: #e7ca94;
 }
 
 #checkout-form .form-icon {
@@ -1387,22 +1217,7 @@ label span:not(:only-child) {
   line-height: 1.6;
 }
 
-.text-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  line-height: 1.25;
-  padding: 5px 10px;
-}
-
-.text-badge .ui-icon {
-  width: 13px;
-  height: 13px;
-  color: #957243;
-}
-
-.text-badge::before,.product-card small:first-of-type::before,.time::before,.add-product::before,.submit-btn::before,.kicker::before,.empty-cart p::before,.notes li::before {
+.product-card small:first-of-type::before,.time::before,.add-product::before,.submit-btn::before,.kicker::before,.empty-cart p::before,.notes li::before {
   content: none !important;
   display: none !important;
 }
@@ -1751,10 +1566,6 @@ label span:not(:only-child) {
 
 #checkout-form {
   position: relative;
-}
-
-.commission-banner {
-  margin-top: 32px;
 }
 
 /* Allow anchored cart to be visible without blocking the scroll */
@@ -2461,15 +2272,6 @@ main#home {
   resize: vertical;
 }
 
-.equipment-selection-summary {
-  font-size: 13px;
-  background: #e6edee;
-  border-left: 3px solid #28618b;
-  color: #16466d;
-  padding: 9px 12px;
-  margin: 0;
-}
-
 @media (max-width:460px) {
   .equipment-type-grid {
     grid-template-columns: 1fr;
@@ -3023,12 +2825,6 @@ main#home {
   color: #164a7d;
 }
 
-.brand-gem {
-  font-size: 28px;
-  color: #e4c58e;
-  line-height: 1;
-}
-
 @media (max-width:520px) {
   .receipt-metadata {
     gap: 14px;
@@ -3299,14 +3095,6 @@ main#home {
   flex: none;
 }
 
-.equipment-fixed-hint {
-  flex-basis: 100%;
-  margin: 0;
-  color: #806b4d;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
 @media (max-width:540px) {
   .equipment-fixed-purchase {
     padding: 13px;
@@ -3466,7 +3254,7 @@ body,button,input,select,textarea,.product-qty-btn,.quantity-btn,.footer-inner p
   line-height: 1.7;
 }
 
-.product-info .pack-tag,.order-panel small,.equipment-fixed-hint,.equipment-set-choice small,.equipment-name-hint,.form-status,.delivery-note {
+.product-info .pack-tag,.order-panel small,.equipment-set-choice small,.equipment-name-hint,.form-status,.delivery-note {
   font-size: 12px !important;
 }
 
@@ -4535,7 +4323,7 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 }
 
 /* ========================================================================
-   Angulus V1.4.25 — Catalog loader (consolidated V1.4.10–V1.4.23)
+   Angulus V1.4.27 — Catalog loader (potion assets externalized)
    SVG goods; 5s shelf cycle; 2.1s ledger; 6s sparse counter glow.
    Responsive overrides are grouped at the end of this component.
    ======================================================================== */
@@ -4596,6 +4384,8 @@ footer{background:linear-gradient(100deg,#0b2440,#123d72 50%,#0b2440)!important}
 .goods-potion.potion-dexterity {animation-delay:.87s;}
 .goods-potion.potion-mind {animation-delay:1.03s;}
 .catalog-item-svg {display:block;width:100%;height:100%;max-width:100%;overflow:visible;pointer-events:none;}
+.catalog-item-asset {display:block;width:100%;height:100%;max-width:100%;object-fit:contain;pointer-events:none;}
+.catalog-potion-asset {filter:drop-shadow(0 1px 1px rgba(125,102,59,.14));}
 .catalog-shop-caption {font-size:11px;color:#82745f;text-align:center;margin-top:11px;letter-spacing:.04em;}
 @keyframes catalog-place-v1411 {
  0% {opacity:0;transform:translateY(-13px);}
