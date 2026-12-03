@@ -520,6 +520,7 @@ let orderDialogPhase='review';
 function setOrderDialogPhase(phase, data={}){
  const dialog=$('order-confirm-dialog');if(!dialog)return;
  orderDialogPhase=phase;
+ dialog.dataset.phase=phase;
  const progress=$('order-dialog-progress'),review=$('order-confirm-details'),actions=$('order-dialog-review-actions');
  const processing=phase!=='review';
  progress.hidden=!processing;review.hidden=processing;actions.hidden=processing;
@@ -527,7 +528,7 @@ function setOrderDialogPhase(phase, data={}){
  if(!processing)return;
  const info={
   sending:['ORDER PROCESSING','店主正在登記委託','正在遞交申請並核對工坊收件紀錄，請勿重新送出。'],
-  success:['ORDER RECEIVED','委託已成功登記','工坊已確認收件，請保管委託編號與查詢碼。背景申請單也保留相同資訊。'],
+  success:['ORDER RECEIVED','委託已成功登記','工坊已確認收件，請保管下方的委託憑證。'],
   uncertain:['VERIFY RECEIPT','工坊尚未確認收件','目前無法確定委託是否已入帳。請勿重複送出；可以使用識別碼重新核對。背景保留核對提示。'],
   error:['SUBMISSION NOTICE','委託尚未送出','請檢查訊息並返回表單修改。原有商品和資料仍保留。'],
   formspree:['REQUEST SENT','委託已送出','備援服務已接受委託，請等候店主回覆。此模式不提供 Google 訂單查詢碼。']
@@ -535,25 +536,48 @@ function setOrderDialogPhase(phase, data={}){
  $('order-dialog-kicker').textContent=info[0]||'';
  $('order-dialog-stage-title').textContent=info[1]||'';
  $('order-dialog-stage-text').textContent=data.message||info[2]||'';
- $('order-dialog-symbol').textContent=phase==='success'||phase==='formspree'?'✓':phase==='sending'?'✦':'!';
+ $('order-dialog-symbol').innerHTML=phase==='sending'
+  ?'<img src="assets/angulus-quill.svg" alt="">'
+  :(phase==='success'||phase==='formspree'?'✓':'!');
  $('order-dialog-symbol').classList.toggle('is-writing',phase==='sending');
- const steps=$('order-dialog-steps');steps.hidden=phase==='error'||phase==='uncertain'||phase==='formspree';
- [1,2,3].forEach((n)=>{
+ const steps=$('order-dialog-steps');
+ steps.hidden=phase!=='sending';
+ $('order-dialog-wait').hidden=phase!=='sending';
+ $('order-dialog-summary').hidden=phase!=='success';
+ [1,2,3].forEach(n=>{
   const step=$('order-dialog-step-'+n);
-  step.classList.toggle('is-done',phase==='success'||(phase==='sending'&&data.submitted&&n===1));
-  step.classList.toggle('is-active',phase==='sending'&&(data.submitted?n===2:n===1));
+  step.classList.toggle('is-done',!!(phase==='success'||(phase==='sending'&&data.submitted&&n===1)));
+  step.classList.toggle('is-active',!!(phase==='sending'&&(data.submitted?n===2:n===1)));
+  step.querySelector('.step-icon').textContent=step.classList.contains('is-done')?'✓':'';
  });
+ $('order-dialog-step-1').querySelector('.step-label').textContent=
+  (phase==='sending'&&!data.submitted)?'遞交訂購申請單':'已遞交訂購申請單';
  const record=$('order-dialog-record'),id=$('order-dialog-id'),code=$('order-dialog-code');
  const receiptId=String(data.orderId||'');const queryCode=String(data.requestId||'');
  record.hidden=!receiptId&&!queryCode;
+ $('order-dialog-voucher-head').hidden=phase!=='success';
  $('order-dialog-id-label').textContent=phase==='uncertain'?'待核對識別碼':'委託編號';
- id.textContent=receiptId||queryCode;
+ id.dataset.raw=receiptId||queryCode;
+ id.textContent=phase==='uncertain'?id.dataset.raw.replace(/(.{4})(?=.)/g,'$1 '):id.dataset.raw;
  $('order-dialog-copy-id').hidden=!receiptId;
- const codeWrap=$('order-dialog-code-wrap');codeWrap.hidden=!queryCode||phase==='uncertain';code.textContent=codeWrap.hidden?'':queryCode;
+ const codeWrap=$('order-dialog-code-wrap');codeWrap.hidden=!queryCode||phase==='uncertain';
+ code.dataset.raw=codeWrap.hidden?'':queryCode;
+ code.textContent=codeWrap.hidden?'':queryCode.replace(/(.{4})(?=.)/g,'$1 ');
  const resultActions=$('order-dialog-result-actions');resultActions.hidden=phase==='sending';
- $('order-dialog-check-again').hidden=phase!=='uncertain';
+ const checkAgain=$('order-dialog-check-again');
+ checkAgain.hidden=phase!=='uncertain';
+ checkAgain.classList.toggle('submit-btn',phase==='uncertain');
+ checkAgain.classList.toggle('btn-light',phase!=='uncertain');
  $('order-dialog-lookup-link').hidden=phase!=='success'||!queryCode;
- $('order-dialog-done').textContent=phase==='error'?'返回修改':'關閉視窗（背景保留紀錄）';
+ $('order-dialog-done').textContent=phase==='error'?'返回修改':'關閉視窗';
+ $('order-dialog-done').classList.toggle('is-text',phase!=='error');
+ $('order-dialog-done').classList.toggle('submit-btn',phase==='error');
+ $('order-dialog-done').classList.toggle('btn-light',phase!=='error');
+ const closeNote=$('order-dialog-close-note');
+ closeNote.hidden=phase==='error'||phase==='sending';
+ closeNote.textContent=phase==='uncertain'
+  ?'關閉後，申請單上仍保留核對提示。':
+   phase==='success'?'關閉後，申請單上仍保留這份憑證。':'關閉後，背景申請單仍保留送出提示。';
 }
 function showOrderDialogFailure(message){setOrderDialogPhase('error',{message});}
 function showOrderDialogUncertain(message){const pending=loadPending();setOrderDialogPhase('uncertain',{message,requestId:pending?.requestId||''});}
@@ -788,8 +812,8 @@ function initializeCheckoutEnhancements(){
  const dialog=$('order-confirm-dialog');
  dialog.addEventListener('cancel',event=>{if(orderDialogPhase==='sending')event.preventDefault();});
  $('order-dialog-done').addEventListener('click',()=>{if(orderDialogPhase!=='sending')dialog.close();});
- $('order-dialog-copy-id').addEventListener('click',event=>copyOrderDialogValue($('order-dialog-id').textContent,event.currentTarget));
- $('order-dialog-copy-code').addEventListener('click',event=>copyOrderDialogValue($('order-dialog-code').textContent,event.currentTarget));
+ $('order-dialog-copy-id').addEventListener('click',event=>copyOrderDialogValue($('order-dialog-id').dataset.raw,event.currentTarget));
+ $('order-dialog-copy-code').addEventListener('click',event=>copyOrderDialogValue($('order-dialog-code').dataset.raw,event.currentTarget));
  $('order-dialog-check-again').addEventListener('click',()=>{
   if(orderDialogPhase==='sending')return;
   const pending=loadPending();if(!pending){showOrderDialogFailure('找不到待核對識別碼，請查看背景表單。');return;}
