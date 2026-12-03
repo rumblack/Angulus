@@ -4568,3 +4568,34 @@ main.lookup-page.marble-area {
 @media (min-width:761px) and (max-width:1000px) {
   #process .steps>div { padding-left:8px; padding-right:8px; }
 }
+
+/* V1.4.30 — persistent review dialog, mirrors original background receipt flow. */
+.confirm-paper.is-progress>.order-header{display:none;}
+.order-dialog-progress[hidden],.order-dialog-record[hidden],.order-dialog-record #order-dialog-code-wrap[hidden],
+.order-dialog-result-actions[hidden],.order-dialog-steps[hidden],#order-dialog-review-actions[hidden],#order-confirm-details[hidden]{display:none!important;}
+.order-dialog-progress{text-align:center;padding:8px 0 2px;}
+.order-dialog-stage-kicker{color:#927651;font:700 11px Georgia,serif;letter-spacing:.17em;}
+.order-dialog-stage-symbol{display:grid;place-items:center;margin:13px auto;color:#A17D4F;font-size:31px;width:58px;height:58px;border:1px solid #d4bb91;border-radius:50%;background:#fff8e9;}
+.order-dialog-stage-symbol.is-writing{animation:angulus-order-writing 2.1s ease-in-out infinite;}
+@keyframes angulus-order-writing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.order-dialog-progress h3{margin:7px 0 9px;font-family:'Noto Serif TC',serif;color:#153e67;font-size:22px;}
+.order-dialog-stage-text{font-size:13px;line-height:1.8;color:#685b46;margin:0 auto 15px;max-width:48ch;overflow-wrap:anywhere;}
+.order-dialog-steps{margin:18px 0;padding:14px 18px;text-align:left;background:#fff8ea;border:1px solid #dfcda9;border-radius:8px;}
+.order-dialog-step{display:flex;gap:10px;align-items:center;padding:8px 0;color:#887b6a;font-size:13px;}
+.order-dialog-step+ .order-dialog-step{border-top:1px solid #eee0c6;}
+.order-dialog-step>span{width:22px;text-align:center;color:#aa997b;font-size:18px;}
+.order-dialog-step.is-done{color:#3e685c;font-weight:700;}
+.order-dialog-step.is-done>span{color:#3e806d;}
+.order-dialog-step.is-active{color:#174775;font-weight:700;}
+.order-dialog-step.is-active>span{animation:catalog-loader-spin 1.7s linear infinite;}
+.order-dialog-record{margin:18px 0;text-align:left;border:1px solid #c7a771;border-radius:8px;background:#fff8e7;padding:14px 16px;}
+.order-dialog-record label{display:block;color:#534b3b;font-weight:700;font-size:13px;margin:4px 0 9px;}
+.order-dialog-record-value{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;}
+.order-dialog-record-value strong,.order-dialog-record-value code{font-size:14px;color:#143f67;overflow-wrap:anywhere;word-break:break-all;min-width:0;flex:1;}
+.order-dialog-record-value .btn{font-size:12px;padding:8px 10px;flex:0 0 auto;}
+#order-dialog-code-wrap{border-top:1px solid #e5d6bd;padding-top:12px;margin-top:12px;}
+.order-dialog-small{text-align:left;font-size:12px;color:#665a49;line-height:1.6;}
+.order-dialog-result-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
+.order-dialog-result-actions .btn{flex:1 1 170px;text-align:center;justify-content:center;}
+@media(max-width:540px){.order-confirm-dialog{max-height:90dvh}.confirm-paper{max-height:90dvh}.order-dialog-record-value .btn{flex:0 0 auto}.order-dialog-result-actions .btn{flex:1 1 100%;}}
+@media(prefers-reduced-motion:reduce){.order-dialog-stage-symbol.is-writing,.order-dialog-step.is-active>span{animation:none!important;}}

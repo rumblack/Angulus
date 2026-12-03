@@ -1,6 +1,6 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.29（第二輪未使用 CSS 清理）**
+**目前封包：V1.4.30（送單全程留在確認彈窗、背景收據同步保留）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
@@ -25,7 +25,7 @@
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.29 正確部署方法（優先閱讀）
+## 二、目前 V1.4.30 正確部署方法（優先閱讀）
 
 **V1.4.25 起沿用素材：`assets/angulus-quill.svg`，請確認 GitHub Pages 已部署此檔，否則羽毛筆將無法顯示。**
 
@@ -34,15 +34,23 @@
 
 **僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
 
-1. 備份線上現有的 `index.html`、`orders.html`、`styles.css`。
-2. 僅覆蓋 GitHub 儲存庫中的這三個檔案；其他前端 JS 與既有 SVG 素材無須重傳。
+1. 備份線上現有的 `index.html`、`orders.html`、`script.js`、`styles.css`。
+2. 覆蓋 GitHub 儲存庫中的這四個檔案；其他前端設定、後端與既有 SVG 素材無須重傳。
 3. GitHub Pages 部署後以無痕視窗測試：商品清單、購物車、裝備訂製、委託查詢以及手機載入畫面。
 4. 確認 `assets/angulus-quill.svg` 和 `assets/potions/` 四個 SVG 仍存在。
 
-本版本僅刪除已確認沒有靜態或動態引用的舊版 CSS 類別；不調整功能邏輯與現行版面的有效宣告。
+本版本擴充原本的訂購確認彈窗顯示，不移除背景既有送單結果、回執、查詢碼及待核對操作。送單中禁止透過 Esc 關閉彈窗，正式收件確認後顯示委託編號與查詢碼。
 
 
 
+
+### V1.4.30｜訂購確認視窗整合送出進度、收據及待核對
+- 確認視窗在送單後保持開啟，直接切換成送出中、成功、待核對或失敗狀態。
+- 背景表單既有 `form-status`、`receipt-message`、`lookup-confirmation`、`pending-actions` 全部保留並照常寫入。
+- 成功時顯示實際委託編號及查詢碼；待核對時顯示安全識別碼及重新核對按鈕，沿用 `check-pending` 的既有查詢。
+- 送單中阻止 Esc 關閉及重複送出；送單結束後可關閉視窗，背景資料仍存在。
+- 保留 Formspree 備援模式和後端程式，不需重新部署 GAS。
+- 正式端對端測試仍須在部署後使用測試訂單確認。
 
 ### V1.4.29｜第二輪未使用 CSS 清理
 - 以 V1.4.28 為基準，交叉比對目前 HTML、`script.js`、`order-lookup.js` 及 `config.js`。
