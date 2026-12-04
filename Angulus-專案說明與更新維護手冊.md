@@ -1,9 +1,29 @@
 # Angulus｜專案說明、版本更新與部署維護手冊
 
-**目前封包：V1.4.33（送單彈窗歷史樣式保守整理與全檔引用檢查）**
+**目前封包：V1.5.0（跨職業裝備套組、適用範圍與後端驗價）**
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
+
+
+## V1.5.0｜跨職業裝備套組（2026-12-04）
+
+- 以 V1.4.33 為基準。裝備訂製管理新增 K 欄「適用範圍」（單一職業／全製作採集／全巧匠／全大地），空白在後端視為單一職業。
+- `equipment-custom-000002` 設為「全製作採集」，保留原售價 3,500,000 Gil 以及原本的「下架」狀態。**欲在前台展示套組，需由店主另行將此方案改為「上架」**。
+- 方案文字調整：大全套 11 職工具（捕魚人僅釣竿，共 21 件）、大地／巧匠各十件裝備飾品（共 20 件）；雀翎固定整套「主副手」改為「主副工具」。
+- 前端新增跨職業套組卡，僅在對應大類有已上架的跨職業方案時顯示。單一職業與套組方案分流，套組單一名稱／方式自動選取；固定售價同方案重複購買合併數量。
+- Apps Script 目錄輸出 `scope`；接單依大類＋名稱＋訂製方式＋適用範圍查核上架與單價；跨職業套組在客製委託 F 欄填「全 11 職」等範圍，不寫單一職業。
+- Discord 收據沿用「製作採集／全 11 職」上下文；委託查詢讀取後端儲存的同一品項名稱。
+
+### V1.5.0 部署順序
+1. **備份**正式試算表和 Apps Script 專案。若本檔由 ChatGPT 更新過 Google 試算表，可略過再次執行升級函式；先確認 K 欄與三項文字。
+2. 在未更新線上試算表時，使用新版 `Code.gs` 的 `upgradeAngulusEquipmentScopes()` **執行一次**，新增 K 欄與下拉選單；具備重複執行保護，保留原價與上架狀態。不要執行 `initializeAngulus()`。
+3. 覆蓋 Apps Script 的 `Code.gs`，**更新現有 Web App 部署**。原付款、Discord、完成訂單隱藏等 `.gs` 檔案不需更動、觸發器不需重新安裝。
+4. 上傳 `index.html`、`orders.html`、`script.js`、`styles.css` 至 GitHub Pages。新版商品目錄與網頁的版本參數均為 1.5.0。
+5. 測試一筆一般職業及一筆跨職業訂單，核對購物車、試算表、Discord 與查單收據。**未經確認請勿在正式環境建立、通知或刪除測試訂單。**
+6. 欲上架大全套時，在「裝備訂製管理」將對應列 I 欄由「下架」切成「上架」；此動作與程式部署分開。
+
+---
 
 ## 一、專案目錄與用途
 
@@ -23,59 +43,75 @@
 | `google-apps-script/OrderGroupColors.gs` | 訂單分組色彩 |
 | `google-apps-script/OrderStatusColors.gs` | 訂單狀態色彩 |
 | `google-apps-script/PaymentStatusSync.gs` | 付款狀態同步 |
+| `google-apps-script/CompletedOrderVisibility.gs` | 跨表完成訂單隱藏／恢復及手動同步 |
 | `.nojekyll` | GitHub Pages 建置設定 |
 
-## 二、目前 V1.4.33 正確部署方法（優先閱讀）
+## 二、目前 V1.5.0 正確部署方法（優先閱讀）
 
 **V1.4.25 起沿用素材：`assets/angulus-quill.svg`，請確認 GitHub Pages 已部署此檔，否則羽毛筆將無法顯示。**
 
 **V1.4.27 新增寶藥素材：`assets/potions/strength.svg`、`intelligence.svg`、`dexterity.svg`、`mind.svg`。若未上傳，載入畫面的四種寶藥將無法顯示。**
 
 
-**僅更新前端，無須重部署 Apps Script、初始化試算表或修改 Discord。**
+**V1.4.32 歷史更新操作（首次安裝跨表隱藏時才需要）：** 只需在既有綁定的 Apps Script 專案**新增** `google-apps-script/CompletedOrderVisibility.gs`，執行 `setupAngulusCompletedVisibility()` 授權安裝型編輯觸發器，再執行 `syncAngulusCompletedVisibility()` 整理歷史資料。刷新試算表後可使用 `Angulus 訂單顯示` 選單。**不需再次執行 V1.4.30 升級函式，也不需要更新 Web App 部署。** 既有 `Code.gs`、`PaymentStatusSync.gs`、Discord 檔案均保持 V1.4.31 原樣。
 
-1. 備份線上現有的 `index.html`、`orders.html`、`script.js`、`styles.css`。
-2. 覆蓋 GitHub 儲存庫中的以上四個檔案；其他前端設定、後端與既有 SVG 素材無須重傳。
-3. GitHub Pages 部署後以無痕視窗測試：商品清單、購物車、裝備訂製、委託查詢以及手機載入畫面。
-4. 確認 `assets/angulus-quill.svg` 和 `assets/potions/` 四個 SVG 仍存在。
+---
 
-本版本擴充原本的訂購確認彈窗顯示，不移除背景既有送單結果、回執、查詢碼及待核對操作。送單中禁止透過 Esc 關閉彈窗，正式收件確認後顯示委託編號與查詢碼。
+**以下為 V1.4.30 歷史升級說明；如果此前已完成，請勿再次依此進行整體重新部署。**
 
+**V1.4.30 必須更新 Apps Script 並升級現有試算表：這不是純前端版本。**
 
+1. 先備份現有 Google 試算表，尤其 `商品明細` 及 `商品價格表`。
+2. 在試算表的「擴充功能 → Apps Script」更新 `google-apps-script/Code.gs` 與 `google-apps-script/DiscordNotificationV1408.gs`；其他 `.gs` 保持不變。
+3. 在 Apps Script 編輯器選擇 `upgradeAngulusItemSpecificationTotals`，**手動執行一次**。它會在「商品明細」F 欄（數量）與舊 G 欄（小計 Gil）之間插入「規格總數量」，原小計自動移到 H 欄；重複執行不會重複插欄。
+4. 升級函式會以**目前**「商品價格表」F 欄「每組數量／規格」為基準，替歷史商品明細尚未填值的資料試算規格總量；如歷史商品規格曾改動，請自行複核歷史列。無法解析規格（例如「依需求」）的商品，規格總量留白，不會虛構數值。
+5. 在 Apps Script 的網頁應用程式**更新既有部署為新版本**，避免正式網站仍呼叫舊版 `Code.gs`。
+6. GitHub Pages 更新 `index.html`、`orders.html` 的版本資訊即可；JS、CSS、SVG 無功能變更。若正式網站另有未合併修改，請先比對，勿直接覆蓋。
+7. 測試：新訂單 F 欄保持訂購組數、G 欄顯示規格總量、H 欄保持金額小計；確認舊訂單查詢與 Discord 通知正常。
 
+**範例：** 商品價格表 F 欄為 `999 杯`、訂購數量為 3，商品明細 G 欄儲存數字 `2997`，顯示為 `2,997 杯`（儲存為數值，便於統計）。
 
-### V1.4.33｜送單彈窗保守清理與引用稽核
-- Chromium 隔離測試：390／760／900／1440px × 一般／減少動態 × 七種狀態，總計 56 組基準對照，抽查主要元件計算樣式和尺寸未見差異。
-- 以 V1.4.32 為基準，清理送單彈窗舊版 CSS 覆寫（不變動當前版面）。
-- 移除已由 V1.4.31 羽毛筆圖片動畫取代、且再無樣式作用的 `is-writing` 類別設定。
-- 消除送單彈窗舊版憑證內距、舊 flex 配置、步驟動畫重複宣告、原本已由通用 `[hidden]` 規則涵蓋的清單。
-- 保留商品、購物車、收單／回執核對、待核對、客戶資料儲存、Formspree、Discord 及 Google Apps Script 全部行為。
-- 原始碼引用檢查不能證明 Apps Script 的外部呼叫；後端檔案全部未動。
-- 版本快取更新至 V1.4.33。前端需覆蓋 `index.html`、`orders.html`、`script.js`、`styles.css`；無需重新部署 GAS。
+**注意：** `商品明細` 欄位升級與新版 Apps Script 部署需一併完成。不要執行 `initializeAngulus()`，也不要從舊版本 `Code.gs` 覆蓋新版。
 
-### V1.4.32｜手機版待核對識別碼換行修正
-- `styles.css` 針對 `data-phase="uncertain"` 的 `#order-dialog-id` 改用與查詢碼相同的等寬字型、尺寸和字距。
-- 加入 `word-break:normal` 以及 `overflow-wrap:normal`，讓以空格分隔的每四字元群組不會從中間斷開。
-- 不變更原始識別碼、顯示分組及複製行為；背景表單資訊與送單邏輯不變。
-- 僅需部署 `index.html`、`orders.html`、`styles.css`，不需重部署 GAS。
+### V1.4.33｜完成訂單顯示同步新增「回執紀錄」
+- 以 V1.4.32 為基礎，第四張連動工作表新增「回執紀錄」。該表 **A 欄為請求識別碼，B 欄才是訂單編號**；系統會按每張工作表明確配置的訂單編號欄比對，執行前核對欄位標題，不會錯拿請求識別碼當訂單編號。
+- 總表狀態為「已完成」時，隱藏「訂單總表」「商品明細」「客製委託」「回執紀錄」所有相同訂單編號的列；非已完成則依既有追蹤紀錄恢復。對包含多筆回執的同訂單也同步處理。
+- **不改回執的任何儲存格內容，僅影響在 Google 試算表中的顯示**；回執查詢及 Apps Script 讀取維持原樣。Discord 通知／漏單／稽核紀錄一律不隱藏。
+- V1.4.32 舊的文件屬性追蹤識別碼 `ANGULUS_V1432_HIDDEN_ID_` **刻意沿用**，避免升級後失去既有完成訂單的自動恢復狀態。
+- 從 V1.4.32 升級：只覆蓋 `CompletedOrderVisibility.gs`，可重新執行 `setupAngulusCompletedVisibility()`（不新增多個同名觸發器），必須執行一次 `syncAngulusCompletedVisibility()` 整理歷史回執。前端只有版本顯示改動，不必重新上傳或重新部署 Web App。
+- 測試案例：同一訂單多筆回執、完成後隱藏、改回進行中時恢復、與 Discord 各表排除及欄位標題錯誤保護。
 
-### V1.4.31｜送單彈窗完整狀態美術修正
-- 明確覆蓋 `[hidden]`，避免 `.btn` 等元件樣式顯示不應存在的按鈕。
-- 修正 `classList.toggle` 使用明確布林值，改由 CSS 圓形狀態圖示區分已完成、進行中、未開始。
-- 送出中使用共用羽毛筆 SVG、金色動態光帶與等待提示；成功、待核對、失敗顯示對應顏色及符號。
-- 成功時收起三步驟，改成單行完成摘要；成功憑證加入深藍標頭、撕線與查詢碼分組顯示。
-- 顯示的查詢碼每四字元分組，複製時仍使用不含空格的 40 碼原文；待核對識別碼同樣分組顯示。
-- 結果操作改為主按鈕優先、次要關閉為文字按鈕，並提示關閉後背景紀錄仍保留。
-- 支援 `prefers-reduced-motion`，停用不必要動畫；保留背景收單、收據與待核對流程，不修改 GAS。
-- 部署只需更新 `index.html`、`orders.html`、`script.js`、`styles.css`；SVG 素材沿用 V1.4.30。
+### V1.4.32｜已完成訂單跨工作表隱藏與恢復
+- 新增 `google-apps-script/CompletedOrderVisibility.gs`，**不修改** `PaymentStatusSync.gs` 的簡易 `onEdit`、Discord 通知及其他已安裝觸發器。
+- 使用 `訂單總表` 的 `訂單狀態` 作為唯一依據：狀態為 `已完成` 時，依 A 欄 `訂單編號` 隱藏 `訂單總表`、`商品明細`、`客製委託` 的所有相關資料列；非 `已完成` 時，自動恢復本功能曾隱藏的相同訂單列。只改變顯示，不清除資料。
+- 不隱藏 `回執紀錄`、Discord 通知紀錄、Discord 漏單檢測、Discord 通知稽核等工作表；顧客查單仍可讀取已完成訂單。
+- 新增 `Angulus 訂單顯示 → 同步已完成訂單隱藏／恢復` 表單選單；也可在 Apps Script 手動執行 `syncAngulusCompletedVisibility()` 整理歷史訂單。
+- 使用文件屬性記錄本功能處理過的訂單編號，非已完成且未被本功能追蹤的訂單，**不會因全量同步而被強制重新顯示**。
+- 若相同訂單編號在總表出現互相衝突的狀態，為避免誤隱藏會跳過該編號並於執行紀錄警告。
 
-### V1.4.30｜訂購確認視窗整合送出進度、收據及待核對
-- 確認視窗在送單後保持開啟，直接切換成送出中、成功、待核對或失敗狀態。
-- 背景表單既有 `form-status`、`receipt-message`、`lookup-confirmation`、`pending-actions` 全部保留並照常寫入。
-- 成功時顯示實際委託編號及查詢碼；待核對時顯示安全識別碼及重新核對按鈕，沿用 `check-pending` 的既有查詢。
-- 送單中阻止 Esc 關閉及重複送出；送單結束後可關閉視窗，背景資料仍存在。
-- 保留 Formspree 備援模式和後端程式，不需重新部署 GAS。
-- 正式端對端測試仍須在部署後使用測試訂單確認。
+**首次安裝：**
+1. **先備份**目前 Google 試算表及 Apps Script 專案，並確認現場已使用 V1.4.31 後端。
+2. 在既有「Angulus 訂單管理」試算表的 `擴充功能 → Apps Script`，新增檔案 `CompletedOrderVisibility.gs`，貼上 ZIP 內同名完整程式；保留其他 `.gs`，不要刪除或覆寫 `PaymentStatusSync.gs`。
+3. 儲存，在函式選單執行 **`setupAngulusCompletedVisibility` 一次**並授權；它只安裝自己的試算表編輯觸發器，重複執行也不會堆疊。
+4. 執行 **`syncAngulusCompletedVisibility` 一次**，將歷史已完成訂單同步隱藏。刷新試算表，即可在 `Angulus 訂單顯示` 選單再次手動同步。
+5. 測試一筆可控訂單：改成 `已完成` → 三張工作表相同編號列隱藏；改回其他狀態 → 相關列顯示。建議在非營業測試資料上驗證，並檢查付款及 Discord 同步。
+6. **不需要重新部署 Apps Script Web App，也不需要上傳 GitHub Pages 的 JS/CSS**；如需同步頁面版本文字，可更新 `index.html`、`orders.html`。新功能使用既有試算表綁定指令碼的安裝型編輯觸發器，不在 Web App HTTP 入口執行。
+
+**注意：** Apps Script 程式／API 自動變更狀態不會觸發 Google Sheets 的 `onEdit`。這類訂單請執行選單中的全量同步。使用者手動隱藏的非已完成訂單列不會被強制顯示；隱藏列不等於封存或刪除訂單。
+
+### V1.4.31｜客製委託項目名稱對齊
+- Google 試算表「客製委託」C 欄「項目名稱」，自 C2 起改為**水平靠左、垂直置中、保留自動換行**；不更動既有資料、列高或其他欄位。
+- 接單程式 `Code.gs` 對新寫入項目名稱的 C 欄明確呼叫 `setHorizontalAlignment('left')` 及 `setVerticalAlignment('middle')`，避免繼承既有格式或重設為靠上。
+- 已透過已連線 Google 試算表套用到目前工作表 C2:C995；未替使用者部署正式 Apps Script。後續新增訂單持續套用需覆蓋 `Code.gs` 並更新既有 GAS 網頁應用程式部署。
+- 本次後端調整僅涉及儲存格格式，沒有改變商品、價格、數量、收據、Discord 或訂單欄位結構。
+
+### V1.4.30｜商品明細新增規格總數量
+- 「商品明細」A:H 改為：訂單編號、商品編號、分類、商品名稱、單價 Gil、數量、規格總數量、小計 Gil。
+- 新訂單依已驗證的商品主檔規格與訂購數量寫入 G 欄，舊小計移至 H 欄；金額計算、前台數量、Discord 訊息內容未變。
+- 新增可重複執行的 `upgradeAngulusItemSpecificationTotals()`，保留舊單價與小計，新增 G 欄並補入可解析的歷史資料。
+- 所有後端讀取商品明細的位置已同步更新，包括客戶查單與 Discord 舊訂單收據重建。
+- 若規格文字沒有開頭的正整數，規格總量留空；避免將不明規格假設為一個。
+- 本包沒有連線修改正式試算表或更新正式 GAS 部署，請依以上流程自行操作。
 
 ### V1.4.29｜第二輪未使用 CSS 清理
 - 以 V1.4.28 為基準，交叉比對目前 HTML、`script.js`、`order-lookup.js` 及 `config.js`。
