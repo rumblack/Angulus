@@ -530,7 +530,7 @@ function orderData(){
  return {shop:config.name||'Angulus',character:String(fd.get('character')||'').trim(),server:String(fd.get('server')||'').trim(),contact:String(fd.get('contact')||'').trim(),deliveryDate:String(fd.get('deliveryDate')||''),deliveryTime:String(fd.get('deliveryTime')||'').trim(),notes:String(fd.get('notes')||'').trim(),items,custom,estimated_gil:total,requires_quote:custom.some(x=>pricedCommissionSubtotal(x)===null),created_at:new Date().toISOString()};
 }
 function orderText(d){return [`【${d.shop}】訂購申請`,`角色名稱：${d.character}`,`伺服器：${d.server}`,`聯絡方式：${d.contact}`,`希望交貨：${d.deliveryDate||'未填寫'}`,`方便時段：${d.deliveryTime||'未填寫'}`,'','【固定商品】',...d.items.map(p=>`${p.name} × ${p.qty}｜${money(p.subtotal)}`),'',`委託小計：${money(d.estimated_gil)}`,...(d.requires_quote?['＊另含客製委託，總額待報價。']:[]),'','【客製委託】',...(d.custom.map((x,i)=>`${i+1}. ${x.name}\n${x.detail}`)),'','備註：'+(d.notes||'無'),'申請時間：'+d.created_at].join('\n');}
-async function submitOrderFormspree(e){e.preventDefault();if(!catalogReady){showCatalogNotice(CATALOG_MSG.notReady);return;}const s=$('form-status');s.className='form-status';if(!Object.keys(cart).length&&!custom.length){s.textContent='請先選擇商品或填寫委託。';s.classList.add('error');return;}const endpoint=String(config.formEndpoint||'').trim();if(!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)){s.classList.add('error');s.textContent='店主尚未設定線上收單服務，現階段無法送出。請聯絡店主；亦可先截圖委託內容。';return;}const d=orderData();const button=$('submit-order');checkoutBusy=true;button.disabled=true;button.textContent='正在傳送委託…';try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:d.character,email:d.contact.includes('@')?d.contact:undefined,character:d.character,server:d.server,contact:d.contact,deliveryDate:d.deliveryDate,deliveryTime:d.deliveryTime,message:orderText(d),order_json:JSON.stringify(d)})});if(!r.ok)throw Error('伺服器未接受此委託（HTTP '+r.status+'）');s.textContent='委託已傳送！請保留聯絡資訊並等候店主回覆。';cart={};custom=[];save();renderCart();renderProducts();$('checkout-form').reset();}catch(err){s.classList.add('error');s.textContent='送單失敗：'+err.message+'。商品仍留在訂購申請單中，請稍後再試。';}finally{checkoutBusy=false;refreshCheckoutButton();}}
+async function submitOrderFormspree(e){e.preventDefault();if(!catalogReady){showCatalogNotice(CATALOG_MSG.notReady);return;}const s=$('form-status');s.className='form-status';if(!Object.keys(cart).length&&!custom.length){s.textContent='請先選擇商品或填寫委託。';s.classList.add('error');finishConfirmationPhase('unconfirmed',s.textContent);return;}const endpoint=String(config.formEndpoint||'').trim();if(!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)){s.classList.add('error');s.textContent='店主尚未設定線上收單服務，現階段無法送出。請聯絡店主；亦可先截圖委託內容。';finishConfirmationPhase('unconfirmed',s.textContent);return;}const d=orderData();const button=$('submit-order');checkoutBusy=true;button.disabled=true;button.textContent='正在傳送委託…';try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:d.character,email:d.contact.includes('@')?d.contact:undefined,character:d.character,server:d.server,contact:d.contact,deliveryDate:d.deliveryDate,deliveryTime:d.deliveryTime,message:orderText(d),order_json:JSON.stringify(d)})});if(!r.ok)throw Error('伺服器未接受此委託（HTTP '+r.status+'）');s.textContent='委託已傳送！請保留聯絡資訊並等候店主回覆。';finishConfirmationPhase('success','收單服務已確認接受這筆委託。請保留聯絡資訊並等候店主回覆。');cart={};custom=[];save();renderCart();renderProducts();$('checkout-form').reset();}catch(err){s.classList.add('error');s.textContent='送單失敗：'+err.message+'。商品仍留在訂購申請單中，請稍後再試。';finishConfirmationPhase('unconfirmed','送單尚未確認：'+err.message+'。品項仍保留，請確認後再處理。');}finally{checkoutBusy=false;refreshCheckoutButton();}}
 document.addEventListener('DOMContentLoaded',setup);
 
 
@@ -540,6 +540,25 @@ document.addEventListener('DOMContentLoaded',setup);
 const receiptKey='angulus-last-uncertain-order';
 const angulusOrderHistoryKey='angulus-order-history-v1';
 let googleSubmitting=false;
+// V1.5.1: Keep the last-review dialog open until a verified receipt or an explicit unresolved result.
+let confirmationPhase='review';
+function setConfirmationPhase(phase,message=''){
+ const dialog=$('order-confirm-dialog');if(!dialog)return;
+ confirmationPhase=phase;
+ dialog.dataset.phase=phase;
+ const details=$('order-confirm-details');
+ const note=$('order-confirm-status');
+ const back=$('confirm-back'),send=$('confirm-send'),done=$('confirm-done');
+ if(details)details.hidden=phase!=='review';
+ if(note){note.hidden=phase==='review';note.className='confirm-status confirm-status-'+phase;note.textContent=message;note.setAttribute('role',phase==='unconfirmed'?'alert':'status');}
+ if(back)back.hidden=phase!=='review';
+ if(send){send.hidden=phase!=='review';send.disabled=phase!=='review';}
+ if(done){done.hidden=phase==='review'||phase==='submitting';done.textContent=phase==='success'?'完成':'關閉並保留待核對';}
+}
+function finishConfirmationPhase(phase,message){
+ const dialog=$('order-confirm-dialog');
+ if(dialog?.open&&confirmationPhase==='submitting')setConfirmationPhase(phase,message);
+}
 
 // V1.3.72 — submission readiness, with inline validation in the shop's visual language.
 let checkoutBusy=false;
@@ -638,21 +657,22 @@ function finishConfirmedOrder(result){
  if(pending&&pending.requestId){saveLookupHistory(orderCharacter,pending.requestId,result.orderId);presentLookupCode(pending.requestId);}
  cart={};custom=[];save();renderCart();renderProducts();$('checkout-form').reset();
  const s=$('form-status');s.className='form-status';s.textContent='委託已登記入冊！委託編號：'+result.orderId+'。請妥善保管查詢碼，靜候店主確認。';
+ finishConfirmationPhase('success','工坊已確認收到委託！委託編號：'+result.orderId+'。關閉彈窗後可在訂購申請單下方查看查詢碼，請妥善保管。');
  $('receipt-message').hidden=false;$('receipt-message').textContent='你的委託編號：'+result.orderId;
  receiptStore(null);refreshPendingActions();
 }
 async function submitOrderGoogle(e){
  e.preventDefault();const status=$('form-status');status.className='form-status';
  if(googleSubmitting)return;
- if(!catalogReady){status.classList.add('error');status.textContent=CATALOG_MSG.blocked;return;}
- if(!Object.keys(cart).length&&!custom.length){status.textContent='請先選擇商品或填寫委託。';status.classList.add('error');return;}
+ if(!catalogReady){status.classList.add('error');status.textContent=CATALOG_MSG.blocked;finishConfirmationPhase('unconfirmed',CATALOG_MSG.blocked);return;}
+ if(!Object.keys(cart).length&&!custom.length){status.textContent='請先選擇商品或填寫委託。';status.classList.add('error');finishConfirmationPhase('unconfirmed',status.textContent);return;}
  const url=String(config.googleScriptUrl||'').trim();
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)){
-  status.textContent='店主尚未完成 Google 委託接收設定，無法送出。請聯絡店主。';status.classList.add('error');return;
+  status.textContent='店主尚未完成 Google 委託接收設定，無法送出。請聯絡店主。';status.classList.add('error');finishConfirmationPhase('unconfirmed',status.textContent);return;
  }
  const uncertain=(()=>{try{return JSON.parse(localStorage.getItem(receiptKey)||'null');}catch(_){return null;}})();
  if(uncertain&&uncertain.requestId){
-  status.classList.add('error');status.textContent='先前遞交的委託尚待核對，請先查閱原委託紀錄或聯絡店主，避免重複遞交。';return;
+  status.classList.add('error');status.textContent='先前遞交的委託尚待核對，請先查閱原委託紀錄或聯絡店主，避免重複遞交。';finishConfirmationPhase('unconfirmed',status.textContent);return;
  }
  const button=$('submit-order');googleSubmitting=true;button.disabled=true;button.textContent='正在核對訂購申請單……';
  try{
@@ -662,11 +682,14 @@ async function submitOrderGoogle(e){
   receiptStore({requestId,character:payload.character,createdAt:Date.now()});refreshPendingActions();
   postToAppsScript(url,body);
   status.textContent='訂購申請單已遞交，工坊正在核對收件紀錄。請暫留此頁，切勿重複遞交。';
+  finishConfirmationPhase('submitting','工坊正在核對收件紀錄……請勿關閉頁面或重複遞交。');
   const confirmed=await confirmReceipt(url,requestId);
   if(confirmed){finishConfirmedOrder(confirmed);}else{
    status.classList.add('error');status.textContent='工坊尚未回傳委託收件確認。請勿立即重送；請將這組核對識別碼提供給店主：'+requestId+'，以核對是否已收件。你原先選購的品項仍會保留。';
+   finishConfirmationPhase('unconfirmed','尚未取得正式收件確認。請勿重新送單；請保留核對識別碼：'+requestId+'，聯絡店主核對。原選購品項仍保留。');
   }
- }catch(err){status.classList.add('error');status.textContent='委託收件尚未確認：'+err.message+'。請先聯絡店主核對，再考慮重新遞交。';}
+ }catch(err){status.classList.add('error');status.textContent='委託收件尚未確認：'+err.message+'。請先聯絡店主核對，再考慮重新遞交。';
+  finishConfirmationPhase('unconfirmed','收件尚未確認：'+err.message+'。請保留原選購品項並先核對待確認紀錄，不要直接重複送單。');}
  finally{googleSubmitting=false;refreshCheckoutButton();}
 }
 function submitOrder(e){
@@ -676,17 +699,18 @@ function submitOrder(e){
  if(!validateCheckoutFields())return;
  const dialog=$('order-confirm-dialog');
  renderConfirmation(orderData());
+ setConfirmationPhase('review');
  if(dialog&&!dialog.open)dialog.showModal();
 }
 function confirmedSubmit(){
  if(googleSubmitting||checkoutBusy||!catalogReady)return;
  const dialog=$('order-confirm-dialog');
  if(!hasOrderItems()||!validateCheckoutFields()){dialog?.close();refreshCheckoutButton();return;}
- dialog?.close();
+ setConfirmationPhase('submitting','正在傳送訂購申請單，並等待工坊確認收件……');
  const form=$('checkout-form');
  // 前端防灌單僅用來攔下自動填滿機器人的常見操作，不能取代後端防護。
  if(String(form.elements.namedItem('website')?.value||'').trim()){
-  const status=$('form-status');status.className='form-status success';status.textContent='已送出';return;
+  const status=$('form-status');status.className='form-status success';status.textContent='已送出';setConfirmationPhase('unconfirmed','系統未進行正式送單，請返回確認資料。');return;
  }
  saveCustomerPreference();
  if(config.orderBackend==='formspree')return submitOrderFormspree(new Event('submit'));
@@ -748,8 +772,12 @@ function applyReorderFromReceipt(){
 function initializeCheckoutEnhancements(){
  const date=$('checkout-form').elements.namedItem('deliveryDate');if(date){date.min=todayLocalISO();date.addEventListener('focus',()=>{date.min=todayLocalISO();});}
  loadCustomerPreference(); // 收據再訂一次待最新商品資料載入後才處理。
- $('confirm-back').addEventListener('click',()=>$('order-confirm-dialog').close());
+ const dialog=$('order-confirm-dialog');
+ $('confirm-back').addEventListener('click',()=>{if(confirmationPhase==='review')dialog.close();});
  $('confirm-send').addEventListener('click',confirmedSubmit);
+ $('confirm-done').addEventListener('click',()=>{if(confirmationPhase==='success'||confirmationPhase==='unconfirmed')dialog.close();});
+ dialog.addEventListener('cancel',e=>{if(confirmationPhase==='submitting')e.preventDefault();});
+ dialog.addEventListener('close',()=>{if(confirmationPhase!=='submitting')setConfirmationPhase('review');});
 }
 
 

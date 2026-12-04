@@ -4580,3 +4580,19 @@ main.lookup-page.marble-area {
 .equipment-bundle-btn:focus-visible{outline:3px solid #bd924c;outline-offset:2px;}
 @media(max-width:760px){.equipment-bundle-btn{align-items:flex-start;flex-direction:column;gap:6px;padding:14px 16px;}}
 @media(prefers-reduced-motion:reduce){.equipment-bundle-btn{transition:none;}}
+
+/* V1.5.1 — Keep the submission confirmation modal visible while awaiting a verified receipt. */
+.order-confirm-dialog .confirm-status{
+ margin:14px 0 0;padding:18px 16px;border:1px solid #cfbc95;border-radius:6px;
+ background:#fff8e9;color:#234664;font-size:14px;line-height:1.85;
+ overflow-wrap:anywhere;white-space:pre-wrap;text-align:left;
+}
+.order-confirm-dialog .confirm-status-submitting::before{
+ content:'';display:inline-block;width:13px;height:13px;margin-right:10px;vertical-align:-2px;
+ border:2px solid #cfbc95;border-top-color:#173c64;border-radius:50%;
+ animation:catalog-loader-spin 1s linear infinite;
+}
+.order-confirm-dialog .confirm-status-success{background:#f0f6ef;border-color:#a8c2a5;color:#275c40;}
+.order-confirm-dialog .confirm-status-unconfirmed{background:#fff3e9;border-color:#d8b39d;color:#81452f;}
+.order-confirm-dialog [hidden]{display:none!important;}
+@media(prefers-reduced-motion:reduce){.order-confirm-dialog .confirm-status-submitting::before{animation:none!important;}}
