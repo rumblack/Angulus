@@ -4656,3 +4656,19 @@ main.lookup-page.marble-area {
 @media(max-width:760px){.equipment-bundle-btn{align-items:flex-start;flex-direction:column;gap:6px;padding:14px 16px;}}
 @media(prefers-reduced-motion:reduce){.equipment-bundle-btn{transition:none;}}
 
+/* V1.5.3 — 裝備名稱／訂製方式選項依數量與螢幕自動排版（同商品區規則）
+   ・兩欄排列；數量為奇數時第一格橫跨整列；只有一項時佔滿整列
+   ・450px 以下改為單欄 */
+#equipment-name-options.equipment-name-options,
+#equipment-set-options.equipment-set-options,
+#equipment-set-options.equipment-set-options:has([data-equipment-set="宇宙工具專用"]:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+#equipment-name-options>.equipment-name-choice:first-child:nth-last-child(odd),
+#equipment-set-options>.equipment-set-choice:first-child:nth-last-child(odd){grid-column:1/-1}
+@media(max-width:450px){
+ #equipment-name-options.equipment-name-options,
+ #equipment-set-options.equipment-set-options,
+ #equipment-set-options.equipment-set-options:has([data-equipment-set="宇宙工具專用"]:not([hidden])){grid-template-columns:1fr!important}
+ #equipment-name-options>.equipment-name-choice,
+ #equipment-set-options>.equipment-set-choice{grid-column:auto}
+ #equipment-name-options>.equipment-name-choice{min-height:52px}
+}
