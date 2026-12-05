@@ -4672,3 +4672,15 @@ main.lookup-page.marble-area {
  #equipment-set-options>.equipment-set-choice{grid-column:auto}
  #equipment-name-options>.equipment-name-choice{min-height:52px}
 }
+
+/* V1.5.4 — 矮螢幕（高度 760px 以下）送單彈窗收緊，主按鈕不被擠到視窗外 */
+@media (max-height:760px){
+ #order-confirm-dialog .order-dialog-stage-symbol{width:46px;height:46px;margin:6px auto;font-size:24px}
+ #order-confirm-dialog #order-dialog-stage-title{margin:2px 0 4px}
+ #order-confirm-dialog .order-dialog-stage-text{margin-bottom:8px}
+ #order-confirm-dialog .order-dialog-summary{margin:0 0 8px}
+ #order-confirm-dialog .order-dialog-record>label{padding-top:8px}
+ #order-confirm-dialog .order-dialog-record>.order-dialog-record-value{padding-bottom:8px}
+ #order-confirm-dialog #order-dialog-code-wrap{padding-bottom:8px}
+ #order-confirm-dialog .order-dialog-result-actions{margin-top:10px;gap:4px}
+}
