@@ -1,0 +1,69 @@
+name: 檢查後發布
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: 檢查網站
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: 基本檢查
+        run: python tools/check-site.py .
+      - name: 安裝瀏覽器
+        run: |
+          sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+      - name: 瀏覽器檢查（假資料，不連正式後端）
+        run: python tools/check-browser.py . shots
+      - name: 保留失敗截圖
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: shots
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: 整理要發布的檔案
+        run: |
+          mkdir _site
+          cp *.html *.js *.css _site/
+          cp -r assets _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publish:
+    name: 發布到網站
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
