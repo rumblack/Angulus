@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - name: 確認公開儲存庫不含後端檔案
+        run: python tools/check-public-files.py
       - name: 基本檢查
         run: python tools/check-site.py .
       - name: 安裝瀏覽器

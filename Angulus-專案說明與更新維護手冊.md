@@ -4,6 +4,7 @@
 **文件整合範圍：原封包所有 9 份 Markdown 文件（README、更新紀錄、部署說明、各版本修正說明與檢查報告）。**
 
 > 此手冊整合原 ZIP 中的說明，不代表已替網站完成線上部署；如正式 GitHub Pages 或 Apps Script 曾另行改動，應先比對並備份。
+> **公開儲存庫上傳規則：** GitHub Pages 僅上傳前端的 HTML、JS、CSS 及 assets/ 素材。完整工作包中的 google-apps-script/、.gs 及 clasp 設定檔須留在私人備份，不可整包上傳至公開 GitHub。Git 忽略規則與發布前檢查可降低誤傳風險，但網頁手動上傳仍可能先將檔案公開；請在提交前核對清單。歷史版本下列後端路徑皆指私人備份或完整工作包，與正式 Apps Script 專案分開管理。
 
 
 ## V1.5.5｜店舖資訊與精選商品分類（2026-12-19）
@@ -443,7 +444,7 @@ Apps Script 的函式選單不能直接填參數，須建立臨時包裝函式�
 - A7、A8：更新手冊當前版本、`orders.html` 的 meta／快取參數／頁尾版本，並同步更新首頁頁尾版本與前端快取參數至 V1.4.15。
 - 不清理其他 CSS 覆蓋、不移除 Formspree，不修改 `script.js` 邏輯、Google Apps Script、Discord 通知或任何後端資料。
 
-**部署提醒：** 本次 `config.js` 有變動，需將 `index.html`、`orders.html`、`config.js`、`styles.css` 覆蓋至 GitHub Pages。`script.js` 和 `order-lookup.js` 可沿用既有同內容檔案，整包上傳亦可。不需要重新部署 Apps Script。部署前備份既有檔案與自訂設定，尤其是 `config.js`。
+**部署提醒：** 本次 `config.js` 有變動，需將 `index.html`、`orders.html`、`config.js`、`styles.css` 覆蓋至 GitHub Pages。`script.js` 和 `order-lookup.js` 可沿用既有同內容檔案，僅含前端檔案的部署包亦可上傳。不需要重新部署 Apps Script。部署前備份既有檔案與自訂設定，尤其是 `config.js`。
 
 
 ## V1.4.16｜CSS 基本整理（保持原有功能）

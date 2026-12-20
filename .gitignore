@@ -1,0 +1,6 @@
+# Google Apps Script backend belongs in a private backup / project.
+/google-apps-script/
+*.gs
+appsscript.json
+.clasp.json
+.clasprc.json
