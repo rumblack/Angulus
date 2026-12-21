@@ -505,9 +505,9 @@ function renderCart(){
  const entries=products.filter(p=>cart[p.id]>0&&p.price!==null);
  const count=entries.reduce((n,p)=>n+cart[p.id],0)+custom.reduce((n,x)=>n+(pricedCommissionSubtotal(x)!==null?Number(x.quantity||0):1),0);
  $('nav-count').textContent=count;
- const html=entries.map(p=>`<div class="cart-line"><div><strong>${safe(packName(p))}</strong><small>${money(p.price)} / 件</small></div><div class="cart-action"><strong>${money(p.price*cart[p.id])}</strong><div class="quantity-control" role="group" aria-label="${safe(p.name)}數量調整"><button class="quantity-btn" type="button" data-action="minus" data-id="${safe(p.id)}" aria-label="減少${safe(p.name)}數量">−</button><span class="quantity-value" aria-live="polite">${cart[p.id]}</span><button class="quantity-btn" type="button" data-action="plus" data-id="${safe(p.id)}" aria-label="增加${safe(p.name)}數量">＋</button></div></div></div>`).join('');
+ const html=entries.map(p=>`<div class="cart-line"><div><strong>${safe(p.name)}</strong><small>${p.pack?safe(p.pack)+'／組':money(p.price)+' / 件'}</small></div><div class="cart-action"><strong>${money(p.price*cart[p.id])}</strong><div class="quantity-control" role="group" aria-label="${safe(p.name)}數量調整"><button class="quantity-btn" type="button" data-action="minus" data-id="${safe(p.id)}" aria-label="減少${safe(p.name)}數量">−</button><span class="quantity-value" aria-live="polite">${cart[p.id]}</span><button class="quantity-btn" type="button" data-action="plus" data-id="${safe(p.id)}" aria-label="增加${safe(p.name)}數量">＋</button></div></div></div>`).join('');
  const customHtml=custom.map((x,i)=>{const price=pricedCommissionSubtotal(x);const controls=price!==null?`<div class="quantity-control" role="group" aria-label="${safe(x.name)}數量調整"><button class="quantity-btn" type="button" data-action="fixed-minus" data-index="${i}" aria-label="減少數量">−</button><span class="quantity-value">${Number(x.quantity)||0}</span><button class="quantity-btn" type="button" data-action="fixed-plus" data-index="${i}" aria-label="增加數量" ${Number(x.quantity)>=99?'disabled':''}>＋</button></div>`:`<button type="button" class="remove" data-action="remove-custom" data-index="${i}">移除</button>`;return `<div class="cart-line"><div><strong>${safe(x.name)}</strong><small>${safe(x.detail.slice(0,60))}</small></div><div class="cart-action"><strong>${price===null?'待報價':money(price)}</strong>${controls}</div></div>`;}).join('');
- $('cart-items').innerHTML=html+customHtml||'<div class="empty-cart">'+emptyCartIllustration+'<p>尚未選擇商品</p><small>請先挑選商品<br>並將需要的項目加入委託。</small></div>';
+ $('cart-items').innerHTML=html+customHtml||'<div class="empty-cart">'+emptyCartIllustration+'<p>尚未選擇商品</p><small>請從商品一覽加入需要的項目。</small></div>';
  $('cart-items').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const action=b.dataset.action;if(action==='remove-custom'){custom.splice(Number(b.dataset.index),1);}else if(action==='fixed-minus'||action==='fixed-plus'){
   const idx=Number(b.dataset.index),item=custom[idx];if(!item||pricedCommissionSubtotal(item)===null)return;
   const next=Math.max(0,Math.min(99,Number(item.quantity)+(action==='fixed-plus'?1:-1)));
@@ -517,10 +517,18 @@ function renderCart(){
  }else{const id=b.dataset.id;if(action==='plus'&&!catalogReady)return;cart[id]=Math.max(0,Math.min(99,(cart[id]||0)+(action==='plus'?1:-1)));if(!cart[id])delete cart[id];save();}renderCart();renderProducts();updateFixedEquipmentUI();if(action==='plus'||action==='fixed-plus')pulseMobileOrderBar();}));
  const regularTotal=entries.reduce((n,p)=>n+p.price*cart[p.id],0);
  const fixedEquipmentTotal=custom.reduce((sum,x)=>sum+(pricedCommissionSubtotal(x)||0),0);
- animateCartTotal(regularTotal+fixedEquipmentTotal);markNewCartLines();
+ const hasQuote=custom.some(x=>pricedCommissionSubtotal(x)===null);
+ const subtotal=regularTotal+fixedEquipmentTotal;
+ if(hasQuote&&!subtotal){
+  cancelAnimationFrame(totalAnimation);lastCartTotal=0;
+  $('cart-total').textContent='待報價';
+ }else animateCartTotal(subtotal);
+ document.querySelector('#order .total span').textContent=hasQuote&&subtotal?'已計價小計':'委託小計';
+ $('quote-note').textContent=hasQuote&&subtotal?'另有待報價項目，尚未計入小計。':'客製項目由店主另行報價。';
+ markNewCartLines();
  refreshMobileOrderBar(count,regularTotal+fixedEquipmentTotal);
  refreshCheckoutButton();
- $('quote-note').hidden=!custom.some(x=>pricedCommissionSubtotal(x)===null);
+ $('quote-note').hidden=!hasQuote;
 }
 function orderData(){
  const fd=new FormData($('checkout-form'));
@@ -819,7 +827,25 @@ function applyReorderFromReceipt(){
  if(request.hasCommissions)notices.push('裝備訂製及客製委託無法自動帶入，請重新填寫需求。');
  const status=$('form-status');status.className='form-status';status.textContent=notices.length?'已帶入可訂購商品。'+notices.join('；'):'已從舊收據帶入商品，請核對數量與目前價格。';
 }
+// 僅讓目前使用的欄位提供原有的 deliveryTime 值。
+function initializeDeliveryTimePicker(){
+ const slot=$('time-slot'),text=$('time-text');
+ function sync(){
+  const other=slot.value==='other';
+  $('other-time').hidden=!other;
+  text.disabled=!other;
+  text.required=other;
+  (other?slot:text).removeAttribute('name');
+  (other?text:slot).name='deliveryTime';
+  if(!other)clearCheckoutFieldError(text);
+ }
+ slot.addEventListener('change',sync);
+ slot.form.addEventListener('reset',()=>queueMicrotask(sync));
+ window.addEventListener('pageshow',sync);
+ sync();
+}
 function initializeCheckoutEnhancements(){
+ initializeDeliveryTimePicker();
  const date=$('checkout-form').elements.namedItem('deliveryDate');if(date){date.min=todayLocalISO();date.addEventListener('focus',()=>{date.min=todayLocalISO();});}
  loadCustomerPreference(); // 收據再訂一次待最新商品資料載入後才處理。
  $('confirm-back').addEventListener('click',()=>$('order-confirm-dialog').close());

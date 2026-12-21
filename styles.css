@@ -4733,3 +4733,51 @@ main.lookup-page.marble-area {
  #order-confirm-dialog #order-dialog-code-wrap{padding-bottom:8px}
  #order-confirm-dialog .order-dialog-result-actions{margin-top:10px;gap:4px}
 }
+
+/* V1.5.6 首頁訂購申請單 */
+#order{padding:21px 20px 22px!important;background:linear-gradient(150deg,#fffcf6,#f9f1df)!important;box-shadow:0 6px 20px #53381810!important;border-radius:13px!important;color:#132f49;container:formbox / inline-size}
+#order:before{inset:5px;border:1px solid #e7d5b1;border-radius:9px}
+#order .order-header{padding:0 0 12px;border-bottom:1px solid #c8a36a;margin:0}
+#order .order-header small{color:#835921;letter-spacing:.22em}
+#order .order-header h2{display:flex;align-items:center;justify-content:center;gap:13px;margin:4px 0 0;font:700 22px/1.4 "Noto Serif TC","Noto Serif CJK TC",serif!important;letter-spacing:.09em}
+#order .order-header h2:before,#order .order-header h2:after{content:"✦";font-size:15px;color:#966d30}
+#order .cart-items{min-height:0;margin:0;scrollbar-width:thin;scrollbar-color:#bea375 transparent}
+@media(min-width:761px){#order .cart-items{max-height:255px;overflow:auto}}
+#order .cart-line{padding:11px 3px!important;gap:5px;border-bottom:1px dashed #d4bf99}
+#order .cart-line>div:first-child{min-width:0;overflow-wrap:anywhere}
+#order .cart-line strong{font:700 15px/1.45 "Noto Serif TC","Noto Serif CJK TC",serif;color:#142f4a}
+#order .cart-line small{display:block;margin:5px 0 0;color:#675843}
+#order .cart-action{flex:none;display:grid;gap:4px;justify-items:end}
+#order .cart-action strong{font:700 16px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
+#order .quantity-control{margin:0;background:#fffcf6}
+#order .empty-cart{padding:10px 0}
+#order .empty-illustration{width:32px;height:26px}
+#order .total{margin:9px 0 0;padding:9px 12px;background:#f7eacb;border-block:1px solid #dcc18c;border-radius:4px;display:flex;align-items:center;justify-content:space-between;color:#6d4518;font-weight:600}
+#order #cart-total{font:700 23px/1.2 Georgia,"Noto Serif TC",serif!important;color:#123450!important;letter-spacing:0}
+#order #cart-total .gil{font-size:14px;margin-left:4px}
+#order #checkout-form{margin:0;padding:0;display:grid;gap:10px;border:none}
+#order #checkout-form h3{margin:6px 0 0;padding:0;border:none;display:flex;align-items:center;gap:9px!important;color:#132f49;font:700 17px/1.45 "Noto Serif TC","Noto Serif CJK TC",serif;letter-spacing:.08em}
+#order h3 i{font:italic 21px Georgia;color:#966127}
+#order h3:after{content:"";flex:1;height:1px;background:#cdb385}
+#order .pair{display:grid;grid-template-columns:1.05fr 1fr;gap:10px}
+#order #checkout-form label{min-width:0;margin:0;color:#23394a;line-height:1.5}
+#order #checkout-form :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-width:0;max-width:100%;min-height:38px;box-sizing:border-box;padding:7px 9px;background-color:#fffefb;border:1px solid #c7baa6;border-radius:5px;margin:4px 0 0;height:38px;font-size:14px!important;color:#16324b;box-shadow:0 1px 2px #674d2010}
+#order #checkout-form textarea{height:67px;min-height:60px}
+#order #checkout-form :is(input,textarea,select):focus{outline:2px solid #1b476c44;outline-offset:1px;border-color:#204767}
+#order #checkout-form [aria-invalid=true]{border-color:#ac332f!important}
+#order #checkout-form :is(.remember-customer,.agree){display:flex;align-items:flex-start;gap:7px;padding:0;font-size:12px!important}
+#order #checkout-form input[type=checkbox]{flex:none;width:16px;height:16px;margin:2px 0;accent-color:#123450}
+#order .delivery-note{color:#69583d;display:block;margin:5px 0 0}
+#order .rule{height:1px;background:#d4b67e;margin:6px 0;display:grid;place-items:center}
+#order .rule:after{content:"";width:7px;height:7px;transform:translateY(-3px) rotate(45deg);background:#906122;outline:3px solid #fbf4e5}
+#order #submit-order{border:1px solid #c49956;background:#103451;color:#fffaf0;min-height:46px;font-size:16px;letter-spacing:.12em}
+#order #submit-order:enabled:before{content:""!important;position:static!important;display:inline-block!important;width:19px;height:23px;background:url(assets/angulus-quill.svg) center/contain no-repeat;vertical-align:middle;margin-right:10px}
+#order #submit-order:hover:enabled{background:#205078}
+#order #form-status:empty{display:none!important}
+#order .quote-note{color:#835025}
+@container formbox (max-width:273px){#order .pair{grid-template-columns:1fr}}
+@media(max-width:760px){#order #checkout-form :is(input:not([type=checkbox]),select,textarea){font-size:16px!important}#order .quantity-btn{min-height:32px;min-width:32px}#order .pair{grid-template-columns:1fr}}
+
+#order #checkout-form h3 i{margin-right:3px}
+
+#order #other-time[hidden]{display:none!important} #order #time-slot{font-variant-numeric:tabular-nums;} #order #time-slot:has(option[value=""]:checked){color:#67625a}
