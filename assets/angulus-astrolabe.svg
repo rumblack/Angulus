@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+<style>
+.left{transform:translate(26px,314px)}
+.right{transform:translate(-47px,-220px) scale(1.41)}
+@media(max-width:1500px){.left{transform:translate(-46px,284px) scale(.92)}.right{transform:translate(8px,-200px) scale(1.22)}}
+@media(max-width:1280px){.left{transform:translate(-120px,230px)}.right{transform:translate(110px,-180px)}.ornament{opacity:.45}}
+@media(max-width:760px){.left{transform:translate(-75px,132px) scale(.63)}.right{transform:translate(78px,-85px) scale(.7)}.ornament{opacity:.3}}
+</style>
+<defs>
+<radialGradient id="ivory" cx="49%" cy="41%" r="76%">
+<stop stop-color="#fffdf8"/><stop offset=".72" stop-color="#faf5eb"/><stop offset="1" stop-color="#f5e8d6"/>
+</radialGradient>
+<path id="glint" d="M0-15Q.8-1.2 11 0Q.8 1.2 0 15Q-.8 1.2-11 0Q-.8-1.2 0-15" fill="#bd8a42" stroke="none"/>
+<path id="facet" d="M0-7 4 0 0 7-4 0Z" fill="#faf2e4"/>
+<g id="ray">
+<path d="M0-99 8-9 0 0-8-9Z" fill="#fcf7ec"/>
+<path d="M0-99V0L-8-9Z" fill="#ba8f4f" fill-opacity=".48" stroke="none"/>
+</g>
+<g id="cross"><use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(90)"/><use xlink:href="#ray" transform="rotate(180)"/><use xlink:href="#ray" transform="rotate(270)"/></g>
+<g id="ticks">
+<path d="M0-147v13" stroke-width="1.15"/>
+<path d="M0-147v4" transform="rotate(3)"/><path d="M0-147v4" transform="rotate(6)"/>
+<path d="M0-147v4" transform="rotate(9)"/><path d="M0-147v4" transform="rotate(12)"/>
+</g>
+<g id="sector"><use xlink:href="#ticks"/><use xlink:href="#ticks" transform="rotate(15)"/>
+<use xlink:href="#ticks" transform="rotate(30)"/><use xlink:href="#ticks" transform="rotate(45)"/>
+<use xlink:href="#ticks" transform="rotate(60)"/><use xlink:href="#ticks" transform="rotate(75)"/>
+<path d="M0-179V0M0-129 91-91 129 0" stroke-width=".48"/>
+<use xlink:href="#facet" y="-152"/><use xlink:href="#glint" transform="rotate(45) translate(0 -113) scale(.67)"/>
+<circle cy="-128" r="2.5" fill="#bc904c"/><circle cy="-165" r="1.5"/>
+</g>
+<g id="dial" fill="none" stroke="#b28a4e" stroke-width=".8" opacity=".57">
+<circle r="159" stroke-width=".55"/><circle r="153"/><circle r="147" stroke-width="1.25"/>
+<circle r="139" stroke-dasharray="1 4"/><circle r="129"/><circle r="115" stroke-width=".45"/>
+<circle r="98"/><circle r="92" stroke-width=".45"/><circle r="78" stroke-dasharray="1 5"/>
+<circle r="47" stroke-width=".55"/><circle r="32"/>
+<use xlink:href="#sector"/><use xlink:href="#sector" transform="rotate(90)"/><use xlink:href="#sector" transform="rotate(180)"/><use xlink:href="#sector" transform="rotate(270)"/>
+<use xlink:href="#cross" transform="rotate(45) scale(.62)"/><use xlink:href="#cross"/>
+<circle r="10" fill="#faf2de"/><circle r="5.5"/><circle r="2" fill="#ad7736"/>
+</g>
+<g id="sky">
+<g fill="none" stroke="#bd945a" stroke-width=".85" opacity=".44">
+<path d="M-203-448Q285-250 100 74T138 505"/>
+<path d="M269-442C-52-242-117 92 28 354S193 528 331 611"/>
+<path d="M-132 364Q-13-139 301-266" stroke-dasharray="2 6"/>
+<path d="M-160 240Q35 259 237-11" stroke-width=".55"/>
+<circle cx="108" cy="-199" r="4"/><circle cx="47" cy="254" r="3"/>
+</g>
+<use xlink:href="#dial"/>
+<g opacity=".73">
+<use xlink:href="#glint" transform="translate(107 -199) scale(1.12)"/>
+<use xlink:href="#glint" transform="translate(56 -235) scale(.47)"/>
+<use xlink:href="#glint" transform="translate(128 163) scale(.5)"/>
+<use xlink:href="#glint" transform="translate(47 254) scale(1.22)"/>
+<use xlink:href="#glint" transform="translate(89 279) scale(.35)"/>
+<use xlink:href="#glint" transform="translate(77 432) scale(.7)"/>
+<g fill="#c09354"><circle cx="128" cy="-259" r="1.9"/><circle cx="15" cy="-209" r="1.6"/><circle cx="108" cy="210" r="2"/><circle cx="84" cy="336" r="1.5"/></g>
+</g></g></defs>
+<rect width="100%" height="100%" fill="url(#ivory)"/>
+<g class="ornament">
+<g class="left"><use xlink:href="#sky"/></g>
+<svg x="100%" y="100%" width="1" height="1" overflow="visible"><g class="right"><use xlink:href="#sky" transform="rotate(180)"/></g></svg>
+<svg x="100%" width="1" height="1" overflow="visible"><g transform="translate(-91 89)" opacity=".6"><use xlink:href="#glint"/><use xlink:href="#glint" transform="translate(42 46) scale(.42)"/><path d="M-222-106Q-14-98 104 109" stroke="#bc955a" fill="none" stroke-width=".8"/></g></svg>
+</g></svg>
