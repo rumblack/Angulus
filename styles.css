@@ -4738,7 +4738,7 @@ main.lookup-page.marble-area {
 #order .order-header h2{display:flex;align-items:center;justify-content:center;gap:13px;margin:4px 0 0;font:700 22px/1.4 "Noto Serif TC","Noto Serif CJK TC",serif!important;letter-spacing:.09em}
 #order .order-header h2:before,#order .order-header h2:after{content:"✦";font-size:15px;color:#966d30}
 #order .cart-items{min-height:0;margin:0;scrollbar-width:thin;scrollbar-color:#bea375 transparent}
-@media(min-width:761px){#order .cart-items{max-height:255px;overflow:auto}}
+@media(min-width:761px){#order .cart-items{max-height:clamp(320px,48vh,480px);overflow:auto;scrollbar-gutter:stable}}
 #order .cart-line{padding:11px 3px!important;gap:5px;border-bottom:1px dashed #d4bf99}
 #order .cart-line>div:first-child{min-width:0;overflow-wrap:anywhere}
 #order .cart-line strong{font:700 15px/1.45 "Noto Serif TC","Noto Serif CJK TC",serif;color:#142f4a}
@@ -4795,4 +4795,18 @@ main.lookup-page.marble-area {
 @media (max-width: 760px) {
   .brand .logo-mark { width: 34px; height: 34px; }
   .brand .logo-wordmark { height: 19px; }
+}
+
+/* V1.6.1 訂購明細 */
+#cart-more,#order .cart-line .detail-toggle{border:0;background:transparent;color:#795620;cursor:pointer;font:600 13px/1.6 "Noto Sans TC",sans-serif}
+#cart-more:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;position:relative;width:100%;padding:5px 0}
+#cart-more::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:13px;background:linear-gradient(transparent,#fcf8ef);pointer-events:none}
+#cart-more svg{color:#a07632}
+#order .cart-line .detail-toggle{padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+#order .cart-line .commission-detail,.confirm-detail{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#order .cart-line .is-folded{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.confirm-detail{display:block;margin-top:4px;font-size:13px;font-weight:400;color:#675843}
+.confirm-row:has(.confirm-detail) strong{max-width:clamp(88px,25vw,160px)}
+@media(max-width:760px){
+ .mobile-order-summary>span#mobile-order-total{white-space:normal;overflow-wrap:anywhere;font-size:clamp(13px,3.8vw,16px)}
 }

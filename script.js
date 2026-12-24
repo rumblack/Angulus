@@ -285,12 +285,23 @@ function loadManagedCatalog(){
 }
 function showCatalogNotice(message){const el=$('catalog-notice');if(!el)return;el.hidden=!message;el.textContent=message;}
 
-function refreshMobileOrderBar(count,total){
+// 顯示金額與實際收單資料分開。固定價裝備也屬已計價項目。
+function priceSummary(total,hasQuote,hasPriced){
+ const mixed=hasQuote&&hasPriced, pending=hasQuote&&!hasPriced;
+ const label=mixed?'已計價小計':'委託小計';
+ const value=pending?'待報價':money(total);
+ const note=mixed?'另有待報價項目，尚未計入小計。':pending?'委託金額由店主另行報價。':'';
+ return {label,value,note,pending,mobile:mixed?label+' '+value:value};
+}
+function orderSummary(d){
+ return priceSummary(d.estimated_gil,d.requires_quote,d.items.length>0||d.custom.some(x=>pricedCommissionSubtotal(x)!==null));
+}
+function refreshMobileOrderBar(count,summary){
  const bar=$('mobile-order-bar');if(!bar)return;
  bar.hidden=count<=0;
  const distinct=products.filter(p=>cart[p.id]>0&&p.price!==null).length+custom.length;
  $('mobile-order-count').textContent=`${distinct} 項・${count} 件`;
- $('mobile-order-total').textContent=money(total);
+ $('mobile-order-total').textContent=summary.mobile;
 }
 function pulseMobileOrderBar(){
  const bar=$('mobile-order-bar');if(!bar||bar.hidden)return;
@@ -298,6 +309,7 @@ function pulseMobileOrderBar(){
 }
 
 function setup(){// Keep document.title from HTML head, matching Open Graph preview metadata.
+ setupCartViewport();
  const orderPanel=$('order');
  if(orderPanel&&'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
@@ -506,7 +518,7 @@ function renderCart(){
  const count=entries.reduce((n,p)=>n+cart[p.id],0)+custom.reduce((n,x)=>n+(pricedCommissionSubtotal(x)!==null?Number(x.quantity||0):1),0);
  $('nav-count').textContent=count;
  const html=entries.map(p=>`<div class="cart-line"><div><strong>${safe(p.name)}</strong><small>${p.pack?safe(p.pack)+'／組':money(p.price)+' / 件'}</small></div><div class="cart-action"><strong>${money(p.price*cart[p.id])}</strong><div class="quantity-control" role="group" aria-label="${safe(p.name)}數量調整"><button class="quantity-btn" type="button" data-action="minus" data-id="${safe(p.id)}" aria-label="減少${safe(p.name)}數量">−</button><span class="quantity-value" aria-live="polite">${cart[p.id]}</span><button class="quantity-btn" type="button" data-action="plus" data-id="${safe(p.id)}" aria-label="增加${safe(p.name)}數量">＋</button></div></div></div>`).join('');
- const customHtml=custom.map((x,i)=>{const price=pricedCommissionSubtotal(x);const controls=price!==null?`<div class="quantity-control" role="group" aria-label="${safe(x.name)}數量調整"><button class="quantity-btn" type="button" data-action="fixed-minus" data-index="${i}" aria-label="減少數量">−</button><span class="quantity-value">${Number(x.quantity)||0}</span><button class="quantity-btn" type="button" data-action="fixed-plus" data-index="${i}" aria-label="增加數量" ${Number(x.quantity)>=99?'disabled':''}>＋</button></div>`:`<button type="button" class="remove" data-action="remove-custom" data-index="${i}">移除</button>`;return `<div class="cart-line"><div><strong>${safe(x.name)}</strong><small>${safe(x.detail.slice(0,60))}</small></div><div class="cart-action"><strong>${price===null?'待報價':money(price)}</strong>${controls}</div></div>`;}).join('');
+ const customHtml=custom.map((x,i)=>{const price=pricedCommissionSubtotal(x);const controls=price!==null?`<div class="quantity-control" role="group" aria-label="${safe(x.name)}數量調整"><button class="quantity-btn" type="button" data-action="fixed-minus" data-index="${i}" aria-label="減少數量">−</button><span class="quantity-value">${Number(x.quantity)||0}</span><button class="quantity-btn" type="button" data-action="fixed-plus" data-index="${i}" aria-label="增加數量" ${Number(x.quantity)>=99?'disabled':''}>＋</button></div>`:`<button type="button" class="remove" data-action="remove-custom" data-index="${i}">移除</button>`;return `<div class="cart-line"><div><strong>${safe(x.name)}</strong><small class="commission-detail">${safe(x.detail)}</small></div><div class="cart-action"><strong>${price===null?'待報價':money(price)}</strong>${controls}</div></div>`;}).join('');
  $('cart-items').innerHTML=html+customHtml||'<div class="empty-cart">'+emptyCartIllustration+'<p>尚未選擇商品</p><small>請從商品一覽加入需要的項目。</small></div>';
  $('cart-items').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const action=b.dataset.action;if(action==='remove-custom'){custom.splice(Number(b.dataset.index),1);}else if(action==='fixed-minus'||action==='fixed-plus'){
   const idx=Number(b.dataset.index),item=custom[idx];if(!item||pricedCommissionSubtotal(item)===null)return;
@@ -519,14 +531,15 @@ function renderCart(){
  const fixedEquipmentTotal=custom.reduce((sum,x)=>sum+(pricedCommissionSubtotal(x)||0),0);
  const hasQuote=custom.some(x=>pricedCommissionSubtotal(x)===null);
  const subtotal=regularTotal+fixedEquipmentTotal;
- if(hasQuote&&!subtotal){
+ const summary=priceSummary(subtotal,hasQuote,entries.length>0||fixedEquipmentTotal>0);
+ if(summary.pending){
   cancelAnimationFrame(totalAnimation);lastCartTotal=0;
-  $('cart-total').textContent='待報價';
+  $('cart-total').textContent=summary.value;
  }else animateCartTotal(subtotal);
- document.querySelector('#order .total span').textContent=hasQuote&&subtotal?'已計價小計':'委託小計';
- $('quote-note').textContent=hasQuote&&subtotal?'另有待報價項目，尚未計入小計。':'客製項目由店主另行報價。';
- markNewCartLines();
- refreshMobileOrderBar(count,regularTotal+fixedEquipmentTotal);
+ document.querySelector('#order .total span').textContent=summary.label;
+ $('quote-note').textContent=summary.note;
+ markNewCartLines(entries);
+ refreshMobileOrderBar(count,summary);
  refreshCheckoutButton();
  $('quote-note').hidden=!hasQuote;
 }
@@ -537,7 +550,7 @@ function orderData(){
  const total=items.reduce((v,p)=>v+p.subtotal,0)+custom.reduce((v,p)=>v+(pricedCommissionSubtotal(p)||0),0);
  return {shop:config.name||'Angulus',character:String(fd.get('character')||'').trim(),server:String(fd.get('server')||'').trim(),contact:String(fd.get('contact')||'').trim(),deliveryDate:String(fd.get('deliveryDate')||''),deliveryTime:String(fd.get('deliveryTime')||'').trim(),notes:String(fd.get('notes')||'').trim(),items,custom,estimated_gil:total,requires_quote:custom.some(x=>pricedCommissionSubtotal(x)===null),created_at:new Date().toISOString()};
 }
-function orderText(d){return [`【${d.shop}】訂購申請`,`角色名稱：${d.character}`,`伺服器：${d.server}`,`聯絡方式：${d.contact}`,`希望交貨：${d.deliveryDate||'未填寫'}`,`方便時段：${d.deliveryTime||'未填寫'}`,'','【固定商品】',...d.items.map(p=>`${p.name} × ${p.qty}｜${money(p.subtotal)}`),'',`委託小計：${money(d.estimated_gil)}`,...(d.requires_quote?['＊另含客製委託，總額待報價。']:[]),'','【客製委託】',...(d.custom.map((x,i)=>`${i+1}. ${x.name}\n${x.detail}`)),'','備註：'+(d.notes||'無'),'申請時間：'+d.created_at].join('\n');}
+function orderText(d){const summary=orderSummary(d);return [`【${d.shop}】訂購申請`,`角色名稱：${d.character}`,`伺服器：${d.server}`,`聯絡方式：${d.contact}`,`希望交貨：${d.deliveryDate||'未填寫'}`,`方便時段：${d.deliveryTime||'未填寫'}`,'','【固定商品】',...d.items.map(p=>`${p.name} × ${p.qty}｜${money(p.subtotal)}`),'',`${summary.label}：${summary.value}`,...(summary.note?['＊'+summary.note]:[]),'','【客製委託】',...(d.custom.map((x,i)=>`${i+1}. ${x.name}\n${x.detail}`)),'','備註：'+(d.notes||'無'),'申請時間：'+d.created_at].join('\n');}
 // V1.4.30 — Mirror the existing background submission flow in the review dialog.
 // Background status, receipt, query code and pending recovery remain the source of truth.
 let orderDialogPhase='review';
@@ -793,19 +806,24 @@ function saveCustomerPreference(){
   localStorage.setItem(CUSTOMER_KEY,JSON.stringify({character:form.elements.namedItem('character').value.trim(),server:form.elements.namedItem('server').value,contact:form.elements.namedItem('contact').value.trim()}));
  }catch(e){}
 }
-function appendConfirmRow(parent,title,value){
+function appendConfirmRow(parent,title,value,detail){
  const row=document.createElement('div');row.className='confirm-row';
  const name=document.createElement('span');name.textContent=title;
+ if(detail){
+  const desc=document.createElement('small');desc.className='confirm-detail';
+  desc.textContent=detail;name.appendChild(desc);
+ }
  const text=document.createElement('strong');text.textContent=String(value||'未填寫');
  row.append(name,text);parent.appendChild(row);
 }
 function renderConfirmation(data){
  const target=$('order-confirm-details');target.replaceChildren();
  const heading=document.createElement('h3');heading.textContent='選購內容';target.appendChild(heading);
- const entries=[...data.items.map(x=>({name:packName(products.find(p=>p.id===x.id)||{name:x.name}),qty:x.qty,price:x.subtotal})),...data.custom.map(x=>({name:x.name,qty:Math.max(1,Number(x.quantity)||1),price:pricedCommissionSubtotal(x)}))];
- entries.forEach(x=>appendConfirmRow(target,`${x.name} × ${x.qty}`,x.price===null?'待報價':money(x.price)));
- appendConfirmRow(target,'委託小計',money(data.estimated_gil));
- if(data.requires_quote)appendConfirmRow(target,'其他委託','含待報價項目，最終金額以店主確認為準');
+ const entries=[...data.items.map(x=>({name:packName(products.find(p=>p.id===x.id)||{name:x.name}),qty:x.qty,price:x.subtotal})),...data.custom.map(x=>({name:x.name,qty:Math.max(1,Number(x.quantity)||1),price:pricedCommissionSubtotal(x),detail:x.detail}))];
+ entries.forEach(x=>appendConfirmRow(target,`${x.name} × ${x.qty}`,x.price===null?'待報價':money(x.price),x.detail));
+ const summary=orderSummary(data);
+ appendConfirmRow(target,summary.label,summary.value);
+ if(summary.note)appendConfirmRow(target,'報價說明',summary.note);
  const personal=document.createElement('h3');personal.textContent='訂購人資訊';target.appendChild(personal);
  [['角色名稱',data.character],['所屬伺服器',data.server],['聯絡方式',data.contact],['希望交貨日期',data.deliveryDate],['方便交易時段',data.deliveryTime]].forEach(([k,v])=>{if(v||['角色名稱','所屬伺服器','聯絡方式'].includes(k))appendConfirmRow(target,k,v);});
 }
@@ -881,12 +899,74 @@ function bumpChangedQuantities(){
   lastShownQty[id]=qty;
  });
 }
-function markNewCartLines(){
- const lines=[...document.querySelectorAll('#cart-items .cart-line')];
- // 使用穩定的品項名稱，比對這次新加入的商品，不重複觸發既有品項動畫。
- const keys=lines.map(line=>line.querySelector('strong')?.textContent||'');
- if(lastCartKeys&&!reduceMotion)lines.forEach((line,i)=>{if(!lastCartKeys.includes(keys[i]))line.classList.add('is-new');});
+const expandedDetails=new WeakSet();
+let cartResize;
+function updateCartHint(){
+ const box=$('cart-items'),more=$('cart-more');
+ const overflow=box.scrollHeight>box.clientHeight+1;
+ box.tabIndex=overflow?0:-1;
+ more.hidden=!overflow||box.scrollTop+box.clientHeight>=box.scrollHeight-2;
+}
+function measureCart(){
+ const box=$('cart-items');
+ box.querySelectorAll('.detail-toggle').forEach(button=>{
+  const detail=button.previousElementSibling;
+  button.hidden=detail.classList.contains('is-folded')&&detail.scrollHeight<=detail.clientHeight+1;
+ });
+ updateCartHint();
+}
+function setupCartViewport(){
+ const box=$('cart-items');
+ box.addEventListener('scroll',updateCartHint,{passive:true});
+ $('cart-more').addEventListener('click',()=>{
+  box.focus({preventScroll:true});
+  box.scrollBy({top:box.clientHeight*.8,behavior:reduceMotion?'instant':'smooth'});
+ });
+ if('ResizeObserver' in window)cartResize=new ResizeObserver(measureCart);
+ else window.addEventListener('resize',measureCart);
+ document.fonts?.ready.then(measureCart);
+}
+function markNewCartLines(entries){
+ const box=$('cart-items'),lines=[...box.querySelectorAll('.cart-line')];
+ // 商品以 ID、委託以物件識別，允許加入多筆同名委託。
+ const keys=[...entries.map(p=>p.id),...custom];
+ cartResize?.disconnect();cartResize?.observe(box);
+ let added;
+ lines.forEach((line,i)=>{
+  const item=custom[i-entries.length];
+  if(item&&item.type!=='裝備訂製'){
+   const detail=line.querySelector('.commission-detail');
+   detail.id='cart-detail-'+i;
+   const toggle=document.createElement('button');
+   toggle.type='button';toggle.className='detail-toggle';
+   toggle.setAttribute('aria-controls',detail.id);
+   function display(open){
+    detail.classList.toggle('is-folded',!open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'收合':'展開完整內容';
+   }
+   display(expandedDetails.has(item));
+   toggle.addEventListener('click',()=>{
+    if(expandedDetails.has(item))expandedDetails.delete(item);else expandedDetails.add(item);
+    display(expandedDetails.has(item));measureCart();
+   });
+   detail.after(toggle);
+  }
+  cartResize?.observe(line);
+  if(lastCartKeys&&!lastCartKeys.includes(keys[i])){
+   added=line;
+   if(!reduceMotion)line.classList.add('is-new');
+  }
+ });
  lastCartKeys=keys;
+ measureCart();
+ if(added&&box.scrollHeight>box.clientHeight){
+  const top=added.offsetTop,bottom=top+added.offsetHeight;
+  if(top<box.scrollTop||bottom>box.scrollTop+box.clientHeight){
+   box.scrollTop=top<box.scrollTop||added.offsetHeight>=box.clientHeight?top:bottom-box.clientHeight;
+   updateCartHint();
+  }
+ }
 }
 function animateCartTotal(total){
  const el=$('cart-total');if(!el)return;
